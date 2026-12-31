@@ -27,7 +27,7 @@
 :root{color-scheme:light dark;--azul:#1735e6;--cielo:#a9baff;--tinta:#0b1333;--gris:#4f5878;--fondo:#fff;--alto:#f0f1f5;--linea:#dfe3ee;--dato:#1735e6;--sello:#1735e6;--sale:cubic-bezier(.16,1,.3,1);--lado:clamp(18px,4.200vw,64px)}
 @media(prefers-color-scheme:dark){:root{--tinta:#eef1ff;--gris:#a9b1cf;--fondo:#0a0f24;--alto:#151b37;--linea:#273056;--dato:#a9baff;--sello:#7f95ff}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:104px}
+html{scroll-behavior:smooth;scroll-padding-top:0px}
 html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 body{background:var(--fondo);color:var(--tinta);font:400 18px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
@@ -38,26 +38,54 @@ a{color:inherit;text-underline-offset:.2em}img{display:block;max-width:100%}ul,o
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:0;border-radius:14px;background:var(--azul);color:#fff;font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;cursor:pointer;transition:scale .16s var(--sale),background-color .2s}
 .boton:hover{background:#0f27b8}.boton:active{scale:.97}.boton.claro{background:#fff;color:var(--azul)}.boton.claro:hover{background:#e4e9ff}.boton.hueco{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}.boton.hueco:hover{background:#ffffff1f}
 
-nav{position:fixed;z-index:9;top:18px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;height:60px;padding:0 8px 0 20px;border-radius:20px;width:max-content;max-width:calc(100% - 24px);box-shadow:0 0 0 1px rgb(11 19 51/.08),0 14px 40px -12px rgb(11 19 51/.35);isolation:isolate}
-nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--fondo) 80%,transparent)}
-nav.lg-css-glass{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
-@media(prefers-reduced-transparency:reduce){nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav::before{background:var(--fondo)}}
-nav .marca{font-size:25px;margin:4px 16px 0 0}
-nav a,nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:none;font:600 15px Archivo,sans-serif;color:var(--tinta);text-decoration:none;cursor:pointer}
-nav a:hover,nav button:hover{background:color-mix(in srgb,var(--tinta) 9%,transparent)}nav .lleno,nav .lleno:hover{background:var(--azul);color:#fff;margin-left:6px}
+/* La cabecera es el lomo de un libro. El menú, el cajón de fichas que sale de él. */
+:root{--lomo:84px}
+body{padding-left:var(--lomo)}
+.lomo{position:fixed;z-index:9;inset:0 auto 0 0;width:var(--lomo);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 14px;background:var(--azul);color:#fff;--sello:#a9baff}
+.lomo a,.lomo button{display:flex;align-items:center;justify-content:center;width:60px;min-height:52px;padding:0;border:0;border-radius:14px;background:none;color:inherit;font:700 16px/1 Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.lomo a:hover,.lomo button:hover{background:#ffffff24}.lomo :focus-visible{outline-color:#fff;outline-offset:-3px}
+.lomo .abrir{flex-direction:column;gap:5px;min-height:60px}
+.abrir i{width:26px;height:3px;border-radius:2px;background:#fff;transition:transform .35s var(--sale),opacity .2s}
+.abierto .abrir i:first-child{transform:translateY(8px) rotate(45deg)}.abierto .abrir i:nth-child(2){opacity:0}.abierto .abrir i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.lomo .titulo{flex:1;min-height:0;width:100%}.lomo .titulo:hover{background:none}
+.titulo .s{flex:none;height:39px;rotate:-90deg}
+.lomo .codigo{flex-direction:column;gap:0;min-height:76px;position:relative}.gato{width:25px;height:25px;fill:currentColor}.estrella{width:13px;height:13px;fill:currentColor}
+.codigo .estrella{display:none}.codigo b{margin-top:7px;font-size:14px}
+.lomo .baja{background:#fff;color:var(--azul);min-height:60px}.lomo .baja:hover{background:#e4e9ff}.baja svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lee{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cajon{position:fixed;inset:0 auto 0 var(--lomo);width:min(880px,100vw - var(--lomo));height:100dvh;max-height:none;margin:0;border:0;padding:clamp(28px,5vh,56px) clamp(20px,3.4vw,56px);overflow:auto;background:var(--fondo);color:var(--tinta);border-radius:0 72px 0 0;box-shadow:40px 0 90px -30px rgb(11 19 51/.5);
+  translate:-104% 0;transition:translate .32s cubic-bezier(.4,0,1,1),overlay .32s allow-discrete,display .32s allow-discrete}
+#cajon:popover-open{translate:0;transition:translate .55s var(--sale),overlay .55s allow-discrete,display .55s allow-discrete}
+@starting-style{#cajon:popover-open{translate:-104% 0}}
+#cajon::backdrop{inset:0 0 0 84px;background:rgb(11 19 51/.45);opacity:0;transition:opacity .32s,overlay .32s allow-discrete,display .32s allow-discrete}#cajon:popover-open::backdrop{opacity:1}@starting-style{#cajon:popover-open::backdrop{opacity:0}}
+.signatura{font-size:clamp(34px,4.4vw,62px);font-weight:800;line-height:.95;letter-spacing:-.055em;max-width:9ch;margin-bottom:clamp(20px,4vh,44px)}
+#cajon ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,44px)}
+#cajon li a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:104px;padding:11px 0;border-top:1px solid var(--linea);text-decoration:none}
+.mini{display:grid;place-items:center;width:72px;height:80px;overflow:hidden;border-radius:4px 24px 4px 4px;background:var(--azul);color:#fff}.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mini em{font-style:normal;font-weight:800;font-size:27px;letter-spacing:-.05em}.mini .gato{width:36px;height:36px}
+#cajon li b{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.035em;line-height:1.1}#cajon li small{display:block;margin-top:5px;font-size:15px;line-height:1.35;color:var(--gris)}#cajon strong b{font-size:16px}#cajon strong{display:flex;align-items:center;gap:6px;color:var(--dato)}
+#cajon li i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--alto);transition:background-color .2s}#cajon li i::after{content:"";width:9px;height:9px;margin-left:-4px;border:solid var(--gris);border-width:2.5px 2.5px 0 0;rotate:45deg}
+#cajon li a:is(:hover,:focus-visible) i{background:var(--azul)}#cajon li a:is(:hover,:focus-visible) i::after{border-color:#fff}#cajon li a:hover b{color:var(--dato)}
+#cajon .mini{transition:translate .35s var(--sale)}#cajon li a:hover .mini{translate:0 -5px}
+.otro{min-height:44px;margin-top:20px;padding:0;border:0;background:none;color:var(--dato);font:600 17px Archivo,sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,72px);min-height:min(100svh,980px);padding:120px var(--lado) var(--lado);background:var(--azul);color:#fff;overflow:clip}
-.hero h1{font-size:clamp(58px,9.400vw,164px);letter-spacing:-.065em;line-height:.84}
-.hero p{max-width:34ch;margin:28px 0 30px;font-size:clamp(18px,1.500vw,23px);line-height:1.35}
-.botones{display:flex;flex-wrap:wrap;gap:10px}.hero small{display:block;margin-top:18px;font-size:15px;color:#dfe5ff}
-.lamina{--x:62%;position:relative;align-self:center;margin:0;padding:clamp(12px,1.200vw,20px);padding-bottom:0;border-radius:8px 56px 8px 8px;background:#fff;color:#0b1333;box-shadow:0 40px 80px -30px #000a4a}
-.vista{position:relative;aspect-ratio:4/4.300;overflow:hidden;border-radius:4px 44px 4px 4px;touch-action:pan-y;cursor:ew-resize}
-.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+/* La portada: la foto entera, copia a un lado y original al otro, y la ficha azul que sale del lomo. */
+.hero{position:relative;min-height:max(100svh,640px);display:grid;align-items:end;color:#fff;overflow:clip;background:#1a1408}
+.lamina{--x:73%;position:absolute;inset:0;margin:0;color:#0b1333}
+.vista{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:ew-resize}
+.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
 .vista .copia{image-rendering:pixelated;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.vista i{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.500px;background:#fff}
-.vista input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.vista:has(:focus-visible){outline:3px solid #fff;outline-offset:-8px}
-.lamina figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:14px 4px 18px;font-size:16px;font-variant-numeric:tabular-nums}
-.lamina s{color:#555d7a;margin-right:8px}.lamina b{color:#1735e6}.lamina span.d{color:#555d7a}
+.vista i{position:absolute;inset:0 auto 0 var(--x);width:4px;margin-left:-2px;background:#fff}
+.vista i::after{content:"";position:absolute;left:50%;top:32%;width:56px;height:56px;translate:-50% -50%;border-radius:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231735e6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/30px no-repeat}
+.vista input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.vista:has(:focus-visible){outline:4px solid #fff;outline-offset:-10px}
+.lamina figcaption{position:absolute;right:0;bottom:0;display:flex;gap:14px;padding:16px 24px;border-radius:24px 0 0 0;background:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+.lamina s{color:#555d7a}.lamina b{color:#1735e6}.lamina .d{color:#555d7a}
+.portada{position:relative;width:min(47vw,700px);padding:clamp(28px,4vw,60px) clamp(28px,4vw,64px) clamp(24px,3vw,44px) clamp(14px,2vw,32px);border-radius:0 clamp(60px,7vw,110px) 0 0;background:var(--azul)}
+.portada h1{font-size:clamp(54px,min(7.6vw,15svh),138px);letter-spacing:-.065em;line-height:.84}
+html[lang=es] .portada h1{font-size:clamp(46px,min(6.2vw,12.5svh),112px)}
+.portada p{max-width:34ch;margin:clamp(16px,3svh,28px) 0 clamp(18px,3svh,30px);font-size:clamp(18px,1.45vw,22px);line-height:1.35}
+.botones{display:flex;flex-wrap:wrap;gap:10px}.portada small{display:block;margin-top:14px;font-size:15px;color:#dfe5ff}
+.js .portada{animation:sale .8s var(--sale) backwards}@keyframes sale{from{translate:-100% 0}}
 
 section{padding:clamp(84px,11vw,176px) var(--lado) 0}
 .cabeza{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
@@ -115,36 +143,57 @@ summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px;border:s
 .obras{display:grid;gap:12px;margin-top:14px}.obras li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;overflow-wrap:anywhere}.obras img{width:44px;height:44px;object-fit:cover;border-radius:5px}.obras b{display:block;font-weight:600;color:var(--tinta)}
 
 @media(max-width:1100px){#galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+  :root{--lomo:0px}html{scroll-padding-top:40px}
+  .lomo{inset:0 0 auto 0;width:auto;height:64px;flex-direction:row;gap:2px;padding:0 8px}.lomo a,.lomo button{width:auto;min-width:48px;min-height:48px;padding:0 8px}.lomo .abrir{min-height:48px}
+  .lomo .titulo{flex:1;justify-content:start}.titulo .s{height:26px;rotate:none}.lomo .codigo{flex-direction:row;gap:6px;min-height:48px}.codigo b{margin:0}.lomo .baja{min-height:44px;min-width:52px}.lomo .cambia{display:none}.baja svg{width:23px}
+  #cajon::backdrop{inset:64px 0 0 0}#cajon{inset:64px 0 0 0;width:100%;height:calc(100dvh - 64px);border-radius:0;translate:0 -110%}@starting-style{#cajon:popover-open{translate:0 -110%}}
+  .hero{padding-top:max(46svh,300px)}.lamina{bottom:auto;height:max(50svh,330px);top:64px}.portada{width:auto;padding:30px var(--lado) 34px;margin-right:0}.vista i::after{top:50%}
+  .lamina figcaption{bottom:auto;top:0;padding:9px 14px;font-size:15px;border-radius:0 0 0 16px;gap:9px}.hero{min-height:0;background:var(--azul)}
+}
 @media(max-width:760px){
-  nav .seccion{display:none}nav{padding-left:16px}nav .marca{margin-right:4px}
-  .hero,.cabeza,.panel,.quejas div,.lineas,.tres,#galeria{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-top:112px}.vista{aspect-ratio:4/3}
+  #cajon ul{grid-template-columns:minmax(0,1fr)}#cajon li a{min-height:88px;padding:8px 0}.mini{width:60px;height:68px}#cajon li a{grid-template-columns:60px minmax(0,1fr) auto}.signatura{margin-bottom:14px}
+  .cabeza,.panel,.quejas div,.lineas,.tres,#galeria{grid-template-columns:minmax(0,1fr)}
   .panel .pliego{width:min(260px,70vw)}.quejas p{grid-area:auto}.instala li{grid-template-columns:52px minmax(0,1fr)}.instala p{grid-column:2}.boton{flex:1 1 auto}.suma{flex-wrap:wrap;padding:16px}.suma p{flex:1 1 100%}.tela{height:440px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav data-refract="18" aria-label="Serapeo">
-  <span class="marca"><svg class="s" role="img" aria-label="Serapeo" viewBox="0 0 3958 916"><g transform="translate(-81.6 -75.3) scale(8.3659)" fill="none" stroke-width="21"><path stroke="currentColor" d="M86 19.5H35.5a15.25 15.25 0 0 0 0 30.5H51"/><path stroke="var(--sello)" d="M49 50h15.5a15.25 15.25 0 0 1 0 30.5H14"/></g><path transform="translate(679.5 686.0)" fill="currentColor" d="M320.3 12Q230.4 12 167 -17.5Q103.7 -47 70.5 -108Q37.4 -169 37.4 -263.5Q37.4 -357.5 70.3 -418.2Q103.2 -479 164.9 -509Q226.6 -539.1 313.8 -539.1Q400.2 -539.1 459.8 -510Q519.5 -481 550.3 -420.9Q581.2 -360.8 581.2 -266.3V-231.4H202.6Q203.5 -189.4 215.1 -160Q226.8 -130.6 252.1 -115.7Q277.4 -100.8 318.6 -100.8Q343.8 -100.8 363 -106.8Q382.2 -112.8 395.3 -124.3Q408.4 -135.7 415 -152Q421.6 -168.2 421.6 -188.3H581.2Q581.2 -140 563.5 -102.4Q545.7 -64.9 511.7 -39.5Q477.8 -14.2 429.6 -1.1Q381.3 12 320.3 12ZM204 -321.7H414Q414 -348.2 407.3 -367.7Q400.7 -387.1 388.2 -400.2Q375.8 -413.3 358.2 -419.6Q340.5 -425.8 318.2 -425.8Q282.4 -425.8 258.4 -413.9Q234.3 -402 221.4 -379Q208.5 -356.1 204 -321.7ZM631.3 0V-527.1H766.4L778.1 -445.7H785.1Q796.7 -473.4 814.5 -494.7Q832.2 -515.9 857.4 -527.8Q882.6 -539.6 913.9 -539.6Q932.1 -539.6 947 -536.1Q961.8 -532.5 968.8 -529V-385.7H917.2Q885.6 -385.7 862.4 -377.2Q839.2 -368.7 824.4 -351.6Q809.5 -334.4 802.3 -309.3Q795.1 -284.2 795.1 -251.4V0ZM1134.7 12Q1102.4 12 1070.9 5.4Q1039.4 -1.2 1013.7 -17.5Q988 -33.9 972.9 -62.8Q957.8 -91.8 957.8 -136Q957.8 -192.7 982.1 -229Q1006.4 -265.3 1051.8 -285.6Q1097.2 -305.8 1161.5 -313.8Q1225.8 -321.7 1305.9 -321.7V-355.5Q1305.9 -377.9 1297 -393.5Q1288.1 -409 1270.4 -417.6Q1252.8 -426.2 1223.9 -426.2Q1197.8 -426.2 1178.4 -420Q1159 -413.7 1149.1 -402.3Q1139.2 -390.9 1139.2 -374.8V-366.2H978.8Q977.8 -370.7 977.8 -374.6Q977.8 -378.5 977.8 -383.8Q977.8 -431 1007.3 -465.9Q1036.7 -500.8 1092.1 -520Q1147.4 -539.1 1225.1 -539.1Q1297.6 -539.1 1352.6 -521.3Q1407.5 -503.4 1438.6 -466.2Q1469.8 -428.9 1469.8 -369.4V-144.2Q1469.8 -126.8 1479.1 -116.9Q1488.5 -107 1503.1 -107H1537.3V-6.2Q1526.2 -0.5 1502.6 5.5Q1479 11.5 1446.1 11.5Q1412.5 11.5 1386.8 3.3Q1361.2 -4.9 1344.7 -20.4Q1328.3 -35.8 1321.7 -56.7H1315.2Q1296 -36.8 1270.3 -21.1Q1244.7 -5.5 1211.3 3.3Q1177.9 12 1134.7 12ZM1195.6 -101Q1219.6 -101 1239.9 -108.1Q1260.1 -115.2 1274.8 -127.7Q1289.5 -140.2 1297.7 -158Q1305.9 -175.8 1305.9 -196.9V-232.3Q1248.8 -232.3 1207.7 -224.2Q1166.6 -216.1 1144.8 -199.3Q1123 -182.5 1123 -155.6Q1123 -136.5 1132.4 -124.4Q1141.7 -112.2 1158.1 -106.6Q1174.5 -101 1195.6 -101ZM1554.8 186V-527.1H1689L1702.8 -454.4H1709.8Q1736.9 -498.6 1778.3 -518.9Q1819.8 -539.1 1870.8 -539.1Q1938.5 -539.1 1986.9 -509.3Q2035.3 -479.5 2061.3 -418.2Q2087.4 -356.9 2087.4 -262.5Q2087.4 -169.6 2061.1 -108.6Q2034.8 -47.6 1986.9 -17.8Q1939 12 1874 12Q1842.3 12 1814.2 5.1Q1786.1 -1.8 1763.7 -16.7Q1741.2 -31.6 1725.2 -53.9H1718.7V186ZM1819.7 -115.8Q1857.1 -115.8 1879.6 -130.9Q1902 -145.9 1911.8 -174.9Q1921.7 -203.8 1921.7 -245.8V-281Q1921.7 -323.4 1911.8 -352.5Q1902 -381.7 1879.6 -396.5Q1857.1 -411.3 1819.7 -411.3Q1784.2 -411.3 1761.5 -394.4Q1738.8 -377.6 1728.2 -347.1Q1717.6 -316.6 1717.6 -275.5V-252.1Q1717.6 -221.8 1723.5 -196.7Q1729.4 -171.7 1741.7 -153.7Q1754.1 -135.7 1773.6 -125.7Q1793.1 -115.8 1819.7 -115.8ZM2395.3 12Q2305.4 12 2242 -17.5Q2178.7 -47 2145.5 -108Q2112.4 -169 2112.4 -263.5Q2112.4 -357.5 2145.3 -418.2Q2178.2 -479 2239.9 -509Q2301.6 -539.1 2388.8 -539.1Q2475.2 -539.1 2534.8 -510Q2594.5 -481 2625.3 -420.9Q2656.2 -360.8 2656.2 -266.3V-231.4H2277.6Q2278.5 -189.4 2290.1 -160Q2301.8 -130.6 2327.1 -115.7Q2352.4 -100.8 2393.6 -100.8Q2418.8 -100.8 2438 -106.8Q2457.2 -112.8 2470.3 -124.3Q2483.4 -135.7 2490 -152Q2496.6 -168.2 2496.6 -188.3H2656.2Q2656.2 -140 2638.5 -102.4Q2620.7 -64.9 2586.7 -39.5Q2552.8 -14.2 2504.6 -1.1Q2456.3 12 2395.3 12ZM2279 -321.7H2489Q2489 -348.2 2482.3 -367.7Q2475.7 -387.1 2463.2 -400.2Q2450.8 -413.3 2433.2 -419.6Q2415.5 -425.8 2393.2 -425.8Q2357.4 -425.8 2333.4 -413.9Q2309.3 -402 2296.4 -379Q2283.5 -356.1 2279 -321.7ZM2961.5 12Q2873.3 12 2810.7 -18Q2748.1 -48.1 2714.7 -109.4Q2681.4 -170.6 2681.4 -263.5Q2681.4 -357.5 2714.7 -418.2Q2748.1 -479 2810.7 -509Q2873.3 -539.1 2961.5 -539.1Q3050.1 -539.1 3112.8 -509Q3175.4 -479 3208.8 -418.2Q3242.1 -357.5 3242.1 -263.5Q3242.1 -170.6 3208.8 -109.4Q3175.4 -48.1 3112.8 -18Q3050.1 12 2961.5 12ZM2961.5 -107Q3002.4 -107 3027.8 -122.8Q3053.3 -138.6 3064.9 -169.3Q3076.5 -200 3076.5 -244.6V-282Q3076.5 -326.5 3064.9 -357.5Q3053.3 -388.5 3027.8 -404.3Q3002.4 -420.1 2961.5 -420.1Q2920.5 -420.1 2895.4 -404.3Q2870.2 -388.5 2858.6 -357.5Q2847 -326.5 2847 -282V-244.6Q2847 -200 2858.6 -169.3Q2870.2 -138.6 2895.4 -122.8Q2920.5 -107 2961.5 -107Z"/></svg></span>
-  <a class="seccion" href="documents" data-ir><span lang="es">Documentos</span><span lang="en">Documents</span></a>
-  <a class="seccion" href="try" data-ir><span lang="es">Probar</span><span lang="en">Try it</span></a>
-  <a class="seccion" href="install" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
-  <button type="button" id="cambia"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
-  <a class="lleno" href="https://github.com/eyverode/serapeo/releases/latest/download/serapeo.zip" data-descarga><span lang="es">Descargar</span><span lang="en">Download</span></a>
+<header class="lomo">
+  <button type="button" class="abrir" popovertarget="cajon" aria-expanded="false"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="lee"><span lang="es">Menú</span><span lang="en">Menu</span></span></button>
+  <a class="titulo" href="./"><svg class="s" role="img" aria-label="Serapeo" viewBox="0 0 3958 916"><g transform="translate(-81.6 -75.3) scale(8.3659)" fill="none" stroke-width="21"><path stroke="currentColor" d="M86 19.5H35.5a15.25 15.25 0 0 0 0 30.5H51"/><path stroke="var(--sello)" d="M49 50h15.5a15.25 15.25 0 0 1 0 30.5H14"/></g><path transform="translate(679.5 686.0)" fill="currentColor" d="M320.3 12Q230.4 12 167 -17.5Q103.7 -47 70.5 -108Q37.4 -169 37.4 -263.5Q37.4 -357.5 70.3 -418.2Q103.2 -479 164.9 -509Q226.6 -539.1 313.8 -539.1Q400.2 -539.1 459.8 -510Q519.5 -481 550.3 -420.9Q581.2 -360.8 581.2 -266.3V-231.4H202.6Q203.5 -189.4 215.1 -160Q226.8 -130.6 252.1 -115.7Q277.4 -100.8 318.6 -100.8Q343.8 -100.8 363 -106.8Q382.2 -112.8 395.3 -124.3Q408.4 -135.7 415 -152Q421.6 -168.2 421.6 -188.3H581.2Q581.2 -140 563.5 -102.4Q545.7 -64.9 511.7 -39.5Q477.8 -14.2 429.6 -1.1Q381.3 12 320.3 12ZM204 -321.7H414Q414 -348.2 407.3 -367.7Q400.7 -387.1 388.2 -400.2Q375.8 -413.3 358.2 -419.6Q340.5 -425.8 318.2 -425.8Q282.4 -425.8 258.4 -413.9Q234.3 -402 221.4 -379Q208.5 -356.1 204 -321.7ZM631.3 0V-527.1H766.4L778.1 -445.7H785.1Q796.7 -473.4 814.5 -494.7Q832.2 -515.9 857.4 -527.8Q882.6 -539.6 913.9 -539.6Q932.1 -539.6 947 -536.1Q961.8 -532.5 968.8 -529V-385.7H917.2Q885.6 -385.7 862.4 -377.2Q839.2 -368.7 824.4 -351.6Q809.5 -334.4 802.3 -309.3Q795.1 -284.2 795.1 -251.4V0ZM1134.7 12Q1102.4 12 1070.9 5.4Q1039.4 -1.2 1013.7 -17.5Q988 -33.9 972.9 -62.8Q957.8 -91.8 957.8 -136Q957.8 -192.7 982.1 -229Q1006.4 -265.3 1051.8 -285.6Q1097.2 -305.8 1161.5 -313.8Q1225.8 -321.7 1305.9 -321.7V-355.5Q1305.9 -377.9 1297 -393.5Q1288.1 -409 1270.4 -417.6Q1252.8 -426.2 1223.9 -426.2Q1197.8 -426.2 1178.4 -420Q1159 -413.7 1149.1 -402.3Q1139.2 -390.9 1139.2 -374.8V-366.2H978.8Q977.8 -370.7 977.8 -374.6Q977.8 -378.5 977.8 -383.8Q977.8 -431 1007.3 -465.9Q1036.7 -500.8 1092.1 -520Q1147.4 -539.1 1225.1 -539.1Q1297.6 -539.1 1352.6 -521.3Q1407.5 -503.4 1438.6 -466.2Q1469.8 -428.9 1469.8 -369.4V-144.2Q1469.8 -126.8 1479.1 -116.9Q1488.5 -107 1503.1 -107H1537.3V-6.2Q1526.2 -0.5 1502.6 5.5Q1479 11.5 1446.1 11.5Q1412.5 11.5 1386.8 3.3Q1361.2 -4.9 1344.7 -20.4Q1328.3 -35.8 1321.7 -56.7H1315.2Q1296 -36.8 1270.3 -21.1Q1244.7 -5.5 1211.3 3.3Q1177.9 12 1134.7 12ZM1195.6 -101Q1219.6 -101 1239.9 -108.1Q1260.1 -115.2 1274.8 -127.7Q1289.5 -140.2 1297.7 -158Q1305.9 -175.8 1305.9 -196.9V-232.3Q1248.8 -232.3 1207.7 -224.2Q1166.6 -216.1 1144.8 -199.3Q1123 -182.5 1123 -155.6Q1123 -136.5 1132.4 -124.4Q1141.7 -112.2 1158.1 -106.6Q1174.5 -101 1195.6 -101ZM1554.8 186V-527.1H1689L1702.8 -454.4H1709.8Q1736.9 -498.6 1778.3 -518.9Q1819.8 -539.1 1870.8 -539.1Q1938.5 -539.1 1986.9 -509.3Q2035.3 -479.5 2061.3 -418.2Q2087.4 -356.9 2087.4 -262.5Q2087.4 -169.6 2061.1 -108.6Q2034.8 -47.6 1986.9 -17.8Q1939 12 1874 12Q1842.3 12 1814.2 5.1Q1786.1 -1.8 1763.7 -16.7Q1741.2 -31.6 1725.2 -53.9H1718.7V186ZM1819.7 -115.8Q1857.1 -115.8 1879.6 -130.9Q1902 -145.9 1911.8 -174.9Q1921.7 -203.8 1921.7 -245.8V-281Q1921.7 -323.4 1911.8 -352.5Q1902 -381.7 1879.6 -396.5Q1857.1 -411.3 1819.7 -411.3Q1784.2 -411.3 1761.5 -394.4Q1738.8 -377.6 1728.2 -347.1Q1717.6 -316.6 1717.6 -275.5V-252.1Q1717.6 -221.8 1723.5 -196.7Q1729.4 -171.7 1741.7 -153.7Q1754.1 -135.7 1773.6 -125.7Q1793.1 -115.8 1819.7 -115.8ZM2395.3 12Q2305.4 12 2242 -17.5Q2178.7 -47 2145.5 -108Q2112.4 -169 2112.4 -263.5Q2112.4 -357.5 2145.3 -418.2Q2178.2 -479 2239.9 -509Q2301.6 -539.1 2388.8 -539.1Q2475.2 -539.1 2534.8 -510Q2594.5 -481 2625.3 -420.9Q2656.2 -360.8 2656.2 -266.3V-231.4H2277.6Q2278.5 -189.4 2290.1 -160Q2301.8 -130.6 2327.1 -115.7Q2352.4 -100.8 2393.6 -100.8Q2418.8 -100.8 2438 -106.8Q2457.2 -112.8 2470.3 -124.3Q2483.4 -135.7 2490 -152Q2496.6 -168.2 2496.6 -188.3H2656.2Q2656.2 -140 2638.5 -102.4Q2620.7 -64.9 2586.7 -39.5Q2552.8 -14.2 2504.6 -1.1Q2456.3 12 2395.3 12ZM2279 -321.7H2489Q2489 -348.2 2482.3 -367.7Q2475.7 -387.1 2463.2 -400.2Q2450.8 -413.3 2433.2 -419.6Q2415.5 -425.8 2393.2 -425.8Q2357.4 -425.8 2333.4 -413.9Q2309.3 -402 2296.4 -379Q2283.5 -356.1 2279 -321.7ZM2961.5 12Q2873.3 12 2810.7 -18Q2748.1 -48.1 2714.7 -109.4Q2681.4 -170.6 2681.4 -263.5Q2681.4 -357.5 2714.7 -418.2Q2748.1 -479 2810.7 -509Q2873.3 -539.1 2961.5 -539.1Q3050.1 -539.1 3112.8 -509Q3175.4 -479 3208.8 -418.2Q3242.1 -357.5 3242.1 -263.5Q3242.1 -170.6 3208.8 -109.4Q3175.4 -48.1 3112.8 -18Q3050.1 12 2961.5 12ZM2961.5 -107Q3002.4 -107 3027.8 -122.8Q3053.3 -138.6 3064.9 -169.3Q3076.5 -200 3076.5 -244.6V-282Q3076.5 -326.5 3064.9 -357.5Q3053.3 -388.5 3027.8 -404.3Q3002.4 -420.1 2961.5 -420.1Q2920.5 -420.1 2895.4 -404.3Q2870.2 -388.5 2858.6 -357.5Q2847 -326.5 2847 -282V-244.6Q2847 -200 2858.6 -169.3Q2870.2 -138.6 2895.4 -122.8Q2920.5 -107 2961.5 -107Z"/></svg></a>
+  <a class="codigo" href="https://github.com/eyverode/serapeo"><svg class="gato" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="lee"><span lang="es">Código fuente</span><span lang="en">Source code</span></span><svg class="estrella" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2l-4.5 2.4.9-5L.8 6.1l5-.7z"/></svg><b data-cuenta><span lang="es">Estrella</span><span lang="en">Star</span></b></a>
+  <button type="button" class="cambia"><span lang="es"><span aria-label="Switch to English">EN</span></span><span lang="en"><span aria-label="Cambiar a español">ES</span></span></button>
+  <a class="baja" href="https://github.com/eyverode/serapeo/releases/latest/download/serapeo.zip" data-descarga><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="lee"><span lang="es">Descargar</span><span lang="en">Download</span></span></a>
+</header>
+<nav id="cajon" popover aria-label="Serapeo">
+  <p class="signatura"><span lang="es">Todo lo que hay aquí</span><span lang="en">Everything in here</span></p>
+  <ul>
+    <li><a href="documents" data-ir><span class="mini"><em>PDF</em></span><span><b><span lang="es">Documentos</span><span lang="en">Documents</span></b><small><span lang="es">Scribd, Google Docs, Drive, SlideShare, arXiv</span><span lang="en">Scribd, Google Docs, Drive, SlideShare, arXiv</span></small></span><i aria-hidden="true"></i></a></li>
+    <li><a href="try" data-ir><span class="mini"><img src="assets/muro/webb.webp" alt="" loading="lazy"></span><span><b><span lang="es">Pruébalo</span><span lang="en">Try it</span></b><small><span lang="es">18 originales</span><span lang="en">18 originals</span></small></span><i aria-hidden="true"></i></a></li>
+    <li><a href="film" data-ir><span class="mini"><svg class="gato" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L14 8z"/></svg></span><span><b><span lang="es">Película</span><span lang="en">Film</span></b><small><span lang="es">MP4, 26 segundos</span><span lang="en">MP4, 26 seconds</span></small></span><i aria-hidden="true"></i></a></li>
+    <li><a href="panel" data-ir><span class="mini"><img src="assets/panel-foto.webp" alt="" loading="lazy"></span><span><b><span lang="es">El panel</span><span lang="en">The panel</span></b><small><span lang="es">Tres capturas reales</span><span lang="en">Three real screenshots</span></small></span><i aria-hidden="true"></i></a></li>
+    <li><a href="install" data-ir><span class="mini"><em>5</em></span><span><b><span lang="es">Instalar</span><span lang="en">Install</span></b><small><span lang="es">Cinco pasos, una sola vez</span><span lang="en">Five steps, just once</span></small></span><i aria-hidden="true"></i></a></li>
+    <li><a href="limits" data-ir><span class="mini"><em>?</em></span><span><b><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></b><small><span lang="es">Qué no baja y qué pasa con tus datos</span><span lang="en">What it can’t download, and your data</span></small></span><i aria-hidden="true"></i></a></li>
+    <li><a href="https://github.com/eyverode/serapeo"><span class="mini"><svg class="gato" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span><span><b><span lang="es">Código fuente</span><span lang="en">Source code</span></b><small><span lang="es">eyverode/serapeo, licencia MIT</span><span lang="en">eyverode/serapeo, MIT licence</span></small></span><strong><svg class="estrella" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2l-4.5 2.4.9-5L.8 6.1l5-.7z"/></svg><b data-cuenta><span lang="es">Estrella</span><span lang="en">Star</span></b></strong></a></li>
+    <li><a href="https://github.com/eyverode/serapeo/issues"><span class="mini"><em>!</em></span><span><b><span lang="es">Avisar de un error</span><span lang="en">Report a bug</span></b><small><span lang="es">En GitHub</span><span lang="en">On GitHub</span></small></span><i aria-hidden="true"></i></a></li>
+  </ul>
+  <button type="button" class="cambia otro"><span lang="es">Read it in English</span><span lang="en">Leer en español</span></button>
 </nav>
 
 <main>
 <div class="hero">
-  <div>
+  <figure class="lamina">
+    <div class="vista"><img src="assets/original.webp" srcset="assets/original-m.webp 1200w, assets/original.webp 2400w" sizes="(max-width:900px) 160vw, 100vw" width="2400" height="1597" fetchpriority="high" alt="Espejo del telescopio James Webb y un técnico / James Webb telescope mirror and a technician"><img class="copia" src="assets/copia.webp" width="280" height="186" alt=""><i></i><input type="range" min="0" max="100" value="73" aria-label="Comparar la copia con el original / Compare the copy and the original"></div>
+    <figcaption><s>400 × 266</s><b>4256 × 2832</b><span class="d"><span lang="es">JPG, 10,1 MB</span><span lang="en">JPG, 10.1 MB</span></span></figcaption>
+  </figure>
+  <div class="portada">
     <h1><span lang="es">Quédate con el original.</span><span lang="en">Keep the original.</span></h1>
     <p><span lang="es">La página te enseña una copia pequeña. Serapeo encuentra la foto, el vídeo o el documento que hay detrás y te lo guarda.</span><span lang="en">The page shows you a small copy. Serapeo finds the photo, video or document behind it and saves it for you.</span></p>
     <div class="botones"><a class="boton claro" href="https://github.com/eyverode/serapeo/releases/latest/download/serapeo.zip" data-descarga><span lang="es">Descargar Serapeo</span><span lang="en">Download Serapeo</span></a></div>
     <small><span lang="es">Gratis y sin cuenta, para Chrome y Edge.</span><span lang="en">Free, no account, for Chrome and Edge.</span></small>
   </div>
-  <figure class="lamina">
-    <div class="vista"><img src="assets/nitida.webp" width="1200" height="800" alt="Espejo del telescopio James Webb y un técnico / James Webb telescope mirror and a technician"><img class="copia" src="assets/vista.webp" width="141" height="94" alt=""><i></i><input type="range" min="0" max="100" value="62" aria-label="Comparar la copia con el original / Compare the copy and the original"></div>
-    <figcaption><span><s>400 × 266</s><b>4256 × 2832</b></span><span class="d"><span lang="es">JPG, 10,1 MB, 11 veces más ancha</span><span lang="en">JPG, 10.1 MB, 11 times wider</span></span></figcaption>
-  </figure>
 </div>
 
 <section id="documents" tabindex="-1" style="outline:none">
@@ -163,14 +212,14 @@ summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px;border:s
   <div class="suma"><p aria-live="polite" id="suma"></p><button class="boton claro" type="button" id="todos"></button></div>
 </section>
 
-<section id="pelicula"><div class="cabeza"><h2><span lang="es">La copia y el original, en 26 segundos</span><span lang="en">The copy and the original, in 26 seconds</span></h2></div><div class="cine"><video data-sonido controls muted playsinline preload="none" poster="film-en.jpg" src="film-en.mp4" aria-label="Serapeo: the small copy a page shows is struck out and its original takes its place"><track kind="subtitles" srclang="en" label="English" src="film-en.en.vtt"><track kind="subtitles" srclang="zh" label="简体中文" src="film-en.zh.vtt"><track kind="subtitles" srclang="de" label="Deutsch" src="film-en.de.vtt"><track kind="subtitles" srclang="es" label="Español" src="film-en.es.vtt"><track kind="subtitles" srclang="fr" label="Français" src="film-en.fr.vtt"><track kind="subtitles" srclang="ja" label="日本語" src="film-en.ja.vtt"><track kind="subtitles" srclang="ko" label="한국어" src="film-en.ko.vtt"><track kind="subtitles" srclang="pt" label="Português" src="film-en.pt.vtt"><track kind="subtitles" srclang="ru" label="Русский" src="film-en.ru.vtt"></video></div></section>
+<section id="film" tabindex="-1" style="outline:none"><div class="cabeza"><h2><span lang="es">La copia y el original, en 26 segundos</span><span lang="en">The copy and the original, in 26 seconds</span></h2></div><div class="cine"><video data-sonido controls muted playsinline preload="none" poster="film-en.jpg" src="film-en.mp4" aria-label="Serapeo: the small copy a page shows is struck out and its original takes its place"><track kind="subtitles" srclang="en" label="English" src="film-en.en.vtt"><track kind="subtitles" srclang="zh" label="简体中文" src="film-en.zh.vtt"><track kind="subtitles" srclang="de" label="Deutsch" src="film-en.de.vtt"><track kind="subtitles" srclang="es" label="Español" src="film-en.es.vtt"><track kind="subtitles" srclang="fr" label="Français" src="film-en.fr.vtt"><track kind="subtitles" srclang="ja" label="日本語" src="film-en.ja.vtt"><track kind="subtitles" srclang="ko" label="한국어" src="film-en.ko.vtt"><track kind="subtitles" srclang="pt" label="Português" src="film-en.pt.vtt"><track kind="subtitles" srclang="ru" label="Русский" src="film-en.ru.vtt"></video></div></section>
 
 <section class="historia">
   <p><span lang="es">Los barcos entraban con libros y salían con copias.</span><span lang="en">Ships sailed in with books and left with copies.</span></p>
   <small><span lang="es">Cuenta Galeno que en Alejandría requisaban los libros de cada barco: el original se quedaba y a su dueño le daban la copia. El Serapeo era el templo de la ciudad que guardaba una de sus bibliotecas. Hoy las webs hacen lo mismo contigo, y esta extensión le da la vuelta.</span><span lang="en">Galen tells that Alexandria seized the books on every ship: the original stayed and the owner got the copy. The Serapeum was the temple that housed one of the city’s libraries. Websites now do the same to you, and this extension turns it around.</span> <a href="https://ancphil.lsa.umich.edu/-/downloads/faculty/schironi/enlightened-king.pdf">Schironi, University of Michigan</a>.</small>
 </section>
 
-<section>
+<section id="panel" tabindex="-1" style="outline:none">
   <div class="cabeza"><h2><span lang="es">Lo que miras, lo primero</span><span lang="en">What you see comes first</span></h2><p><span lang="es">Capturas del panel en páginas públicas, tal como sale.</span><span lang="en">Screenshots of the panel on public pages, exactly as it looks.</span></p></div>
   <div class="tres">
     <figure><div class="tela az"><img src="assets/panel-foto.webp" width="840" height="1600" loading="lazy" alt="Panel de Serapeo con la foto de un pavo real abierta en Wikipedia: 956 × 713 tachado y 3819 × 2848 como original"></div><h3><span lang="es">La foto abierta</span><span lang="en">The open photo</span></h3><p><span lang="es">Ya viene marcada, con las medidas y el peso de su original.</span><span lang="en">Already ticked, with the dimensions and weight of its original.</span></p></figure>
@@ -190,7 +239,7 @@ summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px;border:s
 
 <section id="install" tabindex="-1" style="outline:none"><div class="cabeza"><h2><span lang="es">Instalar</span><span lang="en">Install</span></h2><p><span lang="es">Unos minutos, una sola vez.</span><span lang="en">A few minutes, just once.</span></p></div><ol class="instala"><li><h3><span lang="es">Descarga y descomprime</span><span lang="en">Download and unzip</span></h3><p><span lang="es">Deja la carpeta en un sitio fijo: el navegador la usa desde ahí.</span><span lang="en">Keep the folder somewhere permanent: the browser runs it from there.</span></p></li><li><h3><span lang="es">Activa el modo de desarrollador</span><span lang="en">Turn on Developer mode</span></h3><p><span lang="es">Está en <code>chrome://extensions</code>, o en <code>edge://extensions</code> si usas Edge.</span><span lang="en">It is in <code>chrome://extensions</code>, or <code>edge://extensions</code> on Edge.</span></p></li><li><h3><span lang="es">Carga la carpeta</span><span lang="en">Load the folder</span></h3><p><span lang="es">Pulsa «Cargar descomprimida» y elige la carpeta <code>serapeo</code>.</span><span lang="en">Press “Load unpacked” and choose the <code>serapeo</code> folder.</span></p></li><li><h3><span lang="es">Activa los vídeos</span><span lang="en">Enable videos</span></h3><p><span lang="es">Se abre una pestaña con el instalador ya descargado. Ejecútalo una vez: Serapeo nota cuándo termina. Fotos y documentos funcionan sin él.</span><span lang="en">A tab opens with the installer already downloaded. Run it once: Serapeo notices when it is done. Photos and documents work without it.</span></p></li><li><h3><span lang="es">Abre el panel</span><span lang="en">Open the panel</span></h3><p><span lang="es">Con el icono o con <code>Alt+Shift+A</code>.</span><span lang="en">With the icon or <code>Alt+Shift+A</code>.</span></p></li></ol></section>
 
-<section><div class="cabeza"><h2><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></h2></div><details name="antes"><summary><h3><span lang="es">Qué no baja</span><span lang="en">What it can’t download</span></h3></summary><p><span lang="es">Vídeos con DRM como los de Netflix o Disney+, emisiones en directo, páginas que un sitio tapa a quien no paga y documentos cuyo dueño desactivó la descarga.</span><span lang="en">DRM-protected videos such as Netflix or Disney+, live broadcasts, pages a site covers unless you pay, and documents whose owner turned downloads off.</span></p></details><details name="antes"><summary><h3><span lang="es">Si no hay original</span><span lang="en">When there is no original</span></h3></summary><p><span lang="es">A veces la web solo tiene la copia. Entonces guarda la mejor que exista, y la ficha no tacha nada.</span><span lang="en">Sometimes the site only has the copy. Then it saves the best one there is, and the record strikes nothing out.</span></p></details><details name="antes"><summary><h3><span lang="es">El PDF de un visor</span><span lang="en">A viewer’s PDF</span></h3></summary><p><span lang="es">El de Scribd se hace con la imagen de cada página más su texto. Se lee y se busca bien, aunque no es el archivo que subió el autor.</span><span lang="en">The Scribd one is made from each page’s image plus its text. It reads and searches well, but it is not the file the author uploaded.</span></p></details><details name="antes"><summary><h3><span lang="es">Linux, macOS y Windows</span><span lang="en">Linux, macOS and Windows</span></h3></summary><p><span lang="es">El motor de vídeo se instala en los tres, en tu carpeta de usuario.</span><span lang="en">The video engine installs on all three, inside your user folder.</span></p></details><details name="antes"><summary><h3><span lang="es">Los botones sobre la página</span><span lang="en">The buttons over the page</span></h3></summary><p><span lang="es">Al abrir un documento sale uno abajo a la derecha, que se aparta de los avisos del sitio. Sobre fotos y vídeos salen al pasar el ratón. Todos se apagan en Ajustes.</span><span lang="en">When you open a document, one shows at the bottom right and moves out of the way of the site’s notices. Over photos and videos they show on hover. All can be turned off in Settings.</span></p></details><details name="antes"><summary><h3><span lang="es">Tus datos</span><span lang="en">Your data</span></h3></summary><p><span lang="es"><a href="privacy/">Política de privacidad</a>. Serapeo no tiene servidor ni analítica: las descargas van directas del sitio a tu equipo.</span><span lang="en"><a href="privacy/?lang=en">Privacy policy</a>. Serapeo has no server and no analytics: downloads go straight from the site to your computer.</span></p></details><details name="antes"><summary><h3><span lang="es">Uso responsable</span><span lang="en">Fair use</span></h3></summary><p><span lang="es">Guarda solo lo que tengas derecho a guardar y respeta las normas de cada sitio. El panel está en español.</span><span lang="en">Save only what you have the right to save, and follow each site’s rules. The panel is in Spanish for now.</span></p></details></section>
+<section id="limits" tabindex="-1" style="outline:none"><div class="cabeza"><h2><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></h2></div><details name="antes"><summary><h3><span lang="es">Qué no baja</span><span lang="en">What it can’t download</span></h3></summary><p><span lang="es">Vídeos con DRM como los de Netflix o Disney+, emisiones en directo, páginas que un sitio tapa a quien no paga y documentos cuyo dueño desactivó la descarga.</span><span lang="en">DRM-protected videos such as Netflix or Disney+, live broadcasts, pages a site covers unless you pay, and documents whose owner turned downloads off.</span></p></details><details name="antes"><summary><h3><span lang="es">Si no hay original</span><span lang="en">When there is no original</span></h3></summary><p><span lang="es">A veces la web solo tiene la copia. Entonces guarda la mejor que exista, y la ficha no tacha nada.</span><span lang="en">Sometimes the site only has the copy. Then it saves the best one there is, and the record strikes nothing out.</span></p></details><details name="antes"><summary><h3><span lang="es">El PDF de un visor</span><span lang="en">A viewer’s PDF</span></h3></summary><p><span lang="es">El de Scribd se hace con la imagen de cada página más su texto. Se lee y se busca bien, aunque no es el archivo que subió el autor.</span><span lang="en">The Scribd one is made from each page’s image plus its text. It reads and searches well, but it is not the file the author uploaded.</span></p></details><details name="antes"><summary><h3><span lang="es">Linux, macOS y Windows</span><span lang="en">Linux, macOS and Windows</span></h3></summary><p><span lang="es">El motor de vídeo se instala en los tres, en tu carpeta de usuario.</span><span lang="en">The video engine installs on all three, inside your user folder.</span></p></details><details name="antes"><summary><h3><span lang="es">Los botones sobre la página</span><span lang="en">The buttons over the page</span></h3></summary><p><span lang="es">Al abrir un documento sale uno abajo a la derecha, que se aparta de los avisos del sitio. Sobre fotos y vídeos salen al pasar el ratón. Todos se apagan en Ajustes.</span><span lang="en">When you open a document, one shows at the bottom right and moves out of the way of the site’s notices. Over photos and videos they show on hover. All can be turned off in Settings.</span></p></details><details name="antes"><summary><h3><span lang="es">Tus datos</span><span lang="en">Your data</span></h3></summary><p><span lang="es"><a href="privacy/">Política de privacidad</a>. Serapeo no tiene servidor ni analítica: las descargas van directas del sitio a tu equipo.</span><span lang="en"><a href="privacy/?lang=en">Privacy policy</a>. Serapeo has no server and no analytics: downloads go straight from the site to your computer.</span></p></details><details name="antes"><summary><h3><span lang="es">Uso responsable</span><span lang="en">Fair use</span></h3></summary><p><span lang="es">Guarda solo lo que tengas derecho a guardar y respeta las normas de cada sitio. El panel está en español.</span><span lang="en">Save only what you have the right to save, and follow each site’s rules. The panel is in Spanish for now.</span></p></details></section>
 </main>
 
 <section class="cierre">
@@ -225,7 +274,7 @@ summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px;border:s
         </ul></section>
     <section><h3><span lang="es">Capturas</span><span lang="en">Screenshots</span></h3><p><span lang="es">Páginas públicas: Wikipedia (pavo real de Wilfredo Rodríguez, CC0), YouTube (canal de Blender Foundation) y una carpeta pública de Google Drive del proyecto gdown.</span><span lang="en">Public pages: Wikipedia (peacock by Wilfredo Rodríguez, CC0), YouTube (the Blender Foundation channel) and a public Google Drive folder from the gdown project.</span></p></section>
     <section><h3><span lang="es">Mediciones</span><span lang="en">Measurements</span></h3><p><span lang="es">Hechas el 30 de diciembre de 2026 en un portátil con Windows 11 y Edge, desde que arranca el navegador hasta que el archivo está completo.</span><span lang="en">Taken on 30 December 2026 on a Windows 11 laptop with Edge, from browser start until the file is complete.</span></p></section>
-    <section><h3><span lang="es">Tipografía y código</span><span lang="en">Typeface and code</span></h3><ul><li>Archivo, <a href="assets/OFL-archivo.txt">SIL OFL</a></li><li>Liquid Glass <code>svgGlass</code>, <a href="licenses/liquid-glass-MIT.txt">MIT</a></li></ul></section>
+    <section><h3><span lang="es">Tipografía y código</span><span lang="en">Typeface and code</span></h3><ul><li>Archivo, <a href="assets/OFL-archivo.txt">SIL OFL</a></li></ul></section>
     <section><h3><span lang="es">Avisos</span><span lang="en">Notices</span></h3><p><span lang="es">Serapeo no tiene relación con los sitios que aparecen.</span><span lang="en">Serapeo is not affiliated with the sites shown.</span></p></section>
   </div>
 </div></dialog>
@@ -296,7 +345,7 @@ for (const f of ['JPG', 'PNG', 'SVG', 'GIF']) {
 }
 for (const b of $('#orden').children) b.onclick = () => { orden = b.dataset.o; pinta(true) }
 $('#todos').onclick = () => { const v = visibles(), todo = v.every((d) => elegidos.has(d.id)); for (const d of v) todo ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
-$('#cambia').onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorage.setItem('serapeo-idioma', raiz.lang) } catch {} ; pinta() }
+for (const b of document.querySelectorAll('.cambia')) b.onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorage.setItem('serapeo-idioma', raiz.lang) } catch {} ; pinta() }
 
 const tabs = [...document.querySelectorAll('[role=tab]')]
 function abreTab(t, foco) {
@@ -314,7 +363,7 @@ let suelto = quieto
 tirador.oninput = () => { suelto = true; corre(tirador.value) }
 lamina.querySelector('.vista').onpointermove = (e) => { if (e.pointerType !== 'mouse') return; suelto = true; const r = e.currentTarget.getBoundingClientRect(); corre((e.clientX - r.left) / r.width * 100) }
 if (!quieto) {
-  const puntos = [100, 100, 14, 62], T = 3400
+  const puntos = [100, 100, 14, 73], T = 3400
   let t0
   requestAnimationFrame(function paso(t) {
     if (suelto) return
@@ -323,6 +372,13 @@ if (!quieto) {
     if (p < 3) requestAnimationFrame(paso)
   })
 }
+
+// El cajón sale del lomo. Las estrellas vienen de un archivo de este dominio: la página no pregunta a nadie más.
+const cajon = $('#cajon')
+cajon.addEventListener('toggle', (e) => { const si = e.newState === 'open'; $('.abrir').setAttribute('aria-expanded', si); $('.lomo').classList.toggle('abierto', si) })
+if (location.hostname === 'eyver.top') fetch('/stars.json').then((r) => r.json()).then(({ serapeo: n }) => {
+  if (n > 0) for (const b of document.querySelectorAll('[data-cuenta]')) b.textContent = n < 1000 ? n : (n / 1000).toFixed(1).replace('.0', '') + 'k'
+}).catch(() => {})
 
 // Quien descarga necesita los pasos justo después.
 const ir = (id, behavior = quieto ? 'auto' : 'smooth') => { const s = document.getElementById(id); s.scrollIntoView({ behavior }); s.focus({ preventScroll: true }) }
@@ -335,17 +391,19 @@ creditos.addEventListener('close', () => {
   enlace.focus({ preventScroll: true })
 })
 // Rutas limpias (/serapeo/try), nunca «#»: cada una tiene su .html, que trae aquí a quien entra directo o recarga.
-const RUTAS = ['documents', 'try', 'install', 'credits'], ruta = () => location.pathname.split('/').pop()
+const RUTAS = ['documents', 'try', 'film', 'panel', 'install', 'limits', 'credits'], ruta = () => location.pathname.split('/').pop()
 for (const a of document.querySelectorAll('[data-ir],.abre')) a.onclick = (e) => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return // pestaña o ventana nueva: lo hace el navegador
   e.preventDefault()
   if (a.href !== location.href) history.pushState({ dentro: true }, '', a.href)
+  if (cajon.matches(':popover-open')) cajon.hidePopover()
   a === enlace ? abre() : ir(ruta())
 }
 addEventListener('popstate', () => { ruta() === 'credits' ? abre() : creditos.close() })
 const entra = () => {
   let id = location.hash.slice(1)
   try { id = sessionStorage.serapeoRuta || id; sessionStorage.removeItem('serapeoRuta') } catch {}
+  if (id === 'pelicula') id = 'film' // los README antiguos enlazan ahí
   if (!RUTAS.includes(id)) return
   history.replaceState(null, '', id)
   id === 'credits' ? abre() : ir(id, 'instant')
@@ -353,7 +411,6 @@ const entra = () => {
 pinta()
 addEventListener('hashchange', entra); entra()
 </script>
-<script src="assets/vidrio.js"></script>
 <script src="assets/autoplay.js" data-acento="#a9baff" data-icono="#ffffff" data-fondo="#0b1333" defer></script>
 </body>
 </html>
