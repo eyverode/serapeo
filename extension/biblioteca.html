@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardados · Serapeo</title>
+  <link rel="stylesheet" href="biblioteca.css">
+  <link rel="stylesheet" href="vista.css">
+</head>
+<body>
+  <header><img src="iconos/serapeo.svg" width="24" height="24" alt=""><strong>Serapeo</strong></header>
+  <div class="distribucion">
+    <aside>
+      <h2>Carpetas</h2>
+      <nav id="carpetas" aria-label="Carpetas"></nav>
+      <form id="nueva">
+        <label for="nombre">Nueva carpeta</label>
+        <div class="fila"><input id="nombre" maxlength="60" required placeholder="Nombre"><button>Crear</button></div>
+      </form>
+      <section class="datos" id="perfiles" aria-labelledby="perfiles-titulo" hidden>
+        <h2 id="perfiles-titulo">Perfiles que sigues</h2>
+        <ul id="perfiles-lista"></ul>
+      </section>
+      <section class="datos" aria-labelledby="datos-titulo">
+        <h2 id="datos-titulo">Tus datos</h2>
+        <button type="button" id="exportar">Exportar a CSV</button>
+        <button type="button" id="copiar">Hacer copia</button>
+        <button type="button" id="restaurar">Restaurar copia</button>
+        <input type="file" id="archivo-copia" accept=".zip" hidden>
+        <p>Si quitas la extensión, se borra lo guardado. La copia lo devuelve.</p>
+      </section>
+    </aside>
+    <main>
+      <h1 id="titulo">Guardados</h1>
+      <p class="ubicacion" id="resumen" aria-live="polite"></p>
+      <div class="barra">
+        <label for="buscar">Buscar</label>
+        <input id="buscar" type="search" placeholder="Nombre, autor, nota o lo que se dice">
+        <input type="file" id="archivo" hidden>
+        <button type="button" id="agregar">Agregar archivo</button>
+        <button type="button" class="desplegar" id="tipo">Todos los tipos</button>
+        <button type="button" class="desplegar" id="etiqueta" hidden>Etiquetas</button>
+        <button type="button" class="desplegar" id="orden">Últimos guardados</button>
+        <button type="button" id="ganchos" aria-pressed="false" title="Lo que se dice en los primeros 3 segundos" hidden>Comparar ganchos</button>
+        <button type="button" class="desplegar" id="carpeta-opciones" hidden>Carpeta</button>
+      </div>
+      <section class="seleccion" aria-label="Selección de recursos">
+        <button type="button" id="seleccionar">Seleccionar todo</button>
+        <button type="button" id="limpiar" hidden>Limpiar selección</button>
+        <span id="seleccion-total" aria-live="polite"></span>
+        <button type="button" id="descargar" hidden>Descargar</button>
+        <button type="button" id="transcribir" hidden>Transcribir</button>
+        <button type="button" id="etiquetar" hidden>Etiquetar</button>
+        <button type="button" class="desplegar" id="mover" hidden>Mover a</button>
+        <button type="button" class="peligro" id="eliminar" hidden>Quitar selección</button>
+      </section>
+      <p id="estado" role="status"></p>
+      <ul id="recursos"></ul>
+    </main>
+  </div>
+  <div id="menu" popover="auto" class="menu"></div>
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <h2 id="confirmar-titulo"></h2>
+    <p id="confirmar-detalle"></p>
+    <form method="dialog" class="acciones">
+      <button value="cancelar" autofocus>Cancelar</button>
+      <button value="aceptar" class="peligro">Confirmar</button>
+    </form>
+  </dialog>
+  <dialog id="ficha" aria-labelledby="ficha-titulo">
+    <h2 id="ficha-titulo"></h2>
+    <form method="dialog">
+      <label for="ficha-etiquetas">Etiquetas, separadas por comas</label>
+      <input id="ficha-etiquetas" autocomplete="off" maxlength="600">
+      <div class="etiquetas" id="ficha-usadas"></div>
+      <div id="ficha-con-nota">
+        <label for="ficha-nota">Nota</label>
+        <textarea id="ficha-nota" rows="4" maxlength="2000"></textarea>
+      </div>
+      <div class="acciones">
+        <button type="button" id="ficha-cancelar">Cancelar</button>
+        <button value="aceptar" class="principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="medios.js"></script>
+  <script src="zip.js"></script>
+  <script src="copia.js"></script>
+  <script src="biblioteca-medios.js"></script>
+  <script src="vista.js"></script>
+  <script src="biblioteca.js"></script>
+</body>
+</html>

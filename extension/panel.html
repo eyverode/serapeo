@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Serapeo</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="vista.css">
+</head>
+<body>
+  <header class="header">
+    <span class="marca"><img src="iconos/serapeo.svg" alt="" width="26" height="26"><span class="logo">Serapeo</span></span>
+    <span id="cuenta">Leyendo…</span>
+    <div class="meta">
+      <button type="button" class="icono" id="btn-enlaces" aria-expanded="false" aria-controls="enlaces" aria-label="Pegar enlaces" title="Pegar enlaces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      <a class="icono" href="biblioteca.html" target="_blank" aria-label="Guardados" title="Guardados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.8-5 3.8z"/></svg></a>
+      <button type="button" class="icono" id="btn-leer" aria-label="Volver a leer la pestaña" title="Volver a leer la pestaña"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg></button>
+      <button type="button" class="icono" id="btn-iconos" popovertarget="iconos" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="filtros" id="filtros" aria-label="Qué mostrar">
+    <button type="button" data-f="pantalla" class="is-active">En pantalla</button>
+    <button type="button" data-f="todo">Todo</button>
+    <button type="button" data-f="imagen">Fotos</button>
+    <button type="button" data-f="gif">GIF</button>
+    <button type="button" data-f="video">Vídeo</button>
+    <button type="button" data-f="documento">Documentos</button>
+  </nav>
+
+  <div class="herramientas">
+    <button type="button" class="desplegar" id="btn-elegir">Elegir</button>
+    <button type="button" class="desplegar" id="btn-capturar" aria-expanded="false">Capturar</button>
+    <button type="button" class="desplegar" id="btn-afinar" aria-expanded="false" aria-controls="afinar">Filtrar</button>
+  </div>
+  <div class="afinar" id="afinar" hidden>
+    <div class="afinar-fila">
+      <button type="button" class="desplegar" id="btn-orden">Orden</button>
+      <button type="button" class="desplegar" id="btn-fecha">Fecha</button>
+      <button type="button" class="desplegar" id="btn-umbral" aria-expanded="false">Vistas</button>
+      <button type="button" class="desplegar" id="btn-tramo" aria-expanded="false">Duración</button>
+    </div>
+    <div class="formatos" id="formatos" role="group" aria-label="Formatos" hidden></div>
+  </div>
+  <div class="perfil" id="perfil" hidden>
+    <span id="perfil-txt" aria-live="polite"></span>
+    <button type="button" id="btn-nuevas" aria-pressed="false" hidden>Solo nuevas</button>
+    <button type="button" id="btn-seguir" aria-pressed="false">Seguir</button>
+  </div>
+  <form id="enlaces" class="enlaces" hidden>
+    <label for="enlaces-txt">Enlaces, los que quieras</label>
+    <textarea id="enlaces-txt" rows="6" spellcheck="false" placeholder="https://www.instagram.com/reel/…&#10;https://vimeo.com/…"></textarea>
+    <button class="btn" id="enlaces-btn" disabled>Descargar enlaces</button>
+  </form>
+
+  <main id="lista">
+    <section id="sec-foco" hidden>
+      <h2>Lo que estás viendo</h2>
+      <div class="grid" id="grid-foco"></div>
+    </section>
+    <section id="sec-resto" hidden>
+      <div class="titulo"><h2 id="titulo-resto">También en pantalla</h2><button type="button" class="icono" id="btn-forma" aria-pressed="false" aria-label="Ver en cuadrícula" title="Ver en cuadrícula"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="4.500" width="6" height="6" rx="1.500"/><rect x="13.500" y="4.500" width="6" height="6" rx="1.500"/><rect x="4.500" y="13.500" width="6" height="6" rx="1.500"/><rect x="13.500" y="13.500" width="6" height="6" rx="1.500"/></svg></button><button type="button" id="btn-recorrer" hidden>Cargar más</button></div>
+      <div class="grid" id="grid-resto"></div>
+      <div id="mas" aria-hidden="true"></div>
+    </section>
+    <section class="abierto" id="abierto" hidden aria-hidden="true"><div class="abierto-hoja"><b id="abierto-ext"></b><span id="abierto-titulo"></span></div><p class="muted" id="abierto-nota"></p></section>
+    <div class="vacio" id="vacio" hidden>Nada<small id="vacio-txt"></small></div>
+  </main>
+
+  <footer class="pie">
+    <button type="button" id="btn-inicio" aria-label="Volver al inicio de la página" title="Volver al inicio de la página" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 20V9m-5 5 5-5 5 5"/></svg></button>
+    <div id="bajada" class="bajada" hidden>
+      <div id="bajada-vista" class="bajada-vista"></div>
+      <div class="bajada-txt" aria-live="polite">
+        <b id="bajada-titulo">Descargando</b>
+        <span class="muted" id="bajada-detalle"></span>
+        <div class="barra" id="barra" role="progressbar" aria-label="Progreso de la descarga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barra-i"></i></div>
+      </div>
+      <button type="button" id="btn-cancelar" hidden>Cancelar</button>
+    </div>
+    <p id="estado" class="muted" aria-live="polite"></p>
+    <div id="documento" class="motor" hidden>
+      <div class="motor-txt"><b id="documento-titulo"></b><span class="muted" id="documento-sitio"></span></div>
+      <button class="btn" id="documento-btn" type="button">Descargar</button>
+      <button type="button" class="desplegar" id="documento-formato" aria-label="Formato del documento">PDF</button>
+    </div>
+    <div id="motor" class="motor" hidden>
+      <div class="motor-txt">
+        <b id="motor-titulo">Vídeo abierto</b>
+        <span class="muted" id="motor-url"></span>
+      </div>
+      <button class="btn" id="motor-btn" type="button">Descargar vídeo</button>
+      <button type="button" id="audio-btn" aria-label="Solo audio" title="Solo audio: baja el sonido, sin el vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    </div>
+    <div class="eleccion" id="eleccion" role="group" aria-label="Lo elegido" hidden>
+      <button type="button" id="btn-ver" aria-pressed="false">Ver elegidos</button>
+      <button type="button" id="btn-quitar">Quitar todos</button>
+      <button type="button" class="desplegar" id="btn-guardar" aria-expanded="false">Guardar en</button>
+    </div>
+    <div class="acciones">
+      <button type="button" class="desplegar" id="calidad" aria-label="Calidad del vídeo">Máxima</button>
+      <button class="btn" id="btn-bajar" type="button" disabled>Descargar (0)</button>
+    </div>
+  </footer>
+  <div id="menu" class="menu" popover="auto"></div>
+  <form id="guardar" class="menu" popover="auto" aria-label="Guardar en una carpeta">
+    <div id="guardar-carpetas"></div>
+    <div class="nueva"><input id="guardar-nueva" maxlength="60" required aria-label="Carpeta nueva" placeholder="Carpeta nueva" autocomplete="off"><button>Crear</button></div>
+  </form>
+  <form id="umbral" class="menu" popover="auto" aria-label="Mínimo de vistas">
+    <div id="umbral-opciones"></div>
+    <div class="nueva"><input id="umbral-otro" required aria-label="Otro mínimo de vistas" placeholder="Otro: 250 mil" autocomplete="off"><button>Aplicar</button></div>
+  </form>
+  <form id="iconos" class="iconos" popover="auto" aria-label="Ajustes">
+    <h2 id="iconos-titulo">Iconos sobre la página</h2>
+    <p class="muted">Salen al pasar el ratón por una foto o un vídeo.</p>
+    <fieldset>
+      <legend>Dónde</legend>
+      <label><input type="radio" name="donde" value="siempre"><span>En todas las páginas</span></label>
+      <label><input type="radio" name="donde" value="perfiles"><span>Solo en perfiles<small>La cuenta y sus pestañas de reels, vídeos o fotos, donde puedes ordenar y filtrar. Instagram, TikTok, YouTube, X, Facebook, Threads y Pinterest.</small></span></label>
+      <label><input type="radio" name="donde" value="nunca"><span>En ninguna</span></label>
+    </fieldset>
+    <fieldset id="iconos-cuales">
+      <legend>Cuáles</legend>
+      <label><input type="checkbox" name="guardar"><span>Guardar en una carpeta</span></label>
+      <label><input type="checkbox" name="transcribir"><span>Transcribir audio</span></label>
+      <label><input type="checkbox" name="descargar"><span>Descargar el archivo</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Documentos</legend>
+      <label><input type="checkbox" name="documentos"><span>Botón al abrir un documento<small>Google Docs, Drive, Scribd, SlideShare, Dropbox, arXiv y PDF incrustados.</small></span></label>
+    </fieldset>
+    <h2 id="autor-titulo">Carpetas</h2>
+    <fieldset aria-labelledby="autor-titulo">
+      <label><input type="checkbox" name="porAutor" checked><span>Una subcarpeta por autor o canal<small>Descargas/Serapeo/instagram.com/ana</small></span></label>
+    </fieldset>
+    <h2 id="velocidad-titulo">Velocidad</h2>
+    <fieldset aria-labelledby="velocidad-titulo">
+      <label><input type="checkbox" name="adelanto"><span>Bajar ya el vídeo abierto<small>Con el panel abierto empieza sin esperar a que pulses Descargar. Gasta datos aunque luego no lo descargues.</small></span></label>
+    </fieldset>
+    <h2 id="adultos-titulo">Contenido</h2>
+    <fieldset aria-labelledby="adultos-titulo">
+      <label><input type="checkbox" name="sinAdultos"><span>Bloquear sitios +18<small>Serapeo no muestra ni descarga nada en páginas para adultos.</small></span></label>
+    </fieldset>
+    <div id="ajuste-motor">
+      <h2>Motor de vídeo</h2>
+      <p class="muted" id="motor-estado">Comprobando…</p>
+      <button type="button" id="btn-motor">Instalar o reparar</button>
+    </div>
+    <h2 id="nombres-titulo">Nombre de ZIP y capturas</h2>
+    <fieldset aria-labelledby="nombres-titulo">
+      <label><input type="radio" name="nombres" value="url"><span>La dirección de la página<small>instagram.com-ana-reels.zip</small></span></label>
+      <label><input type="radio" name="nombres" value="titulo"><span>El título de la ventana<small>Ana (@ana) • Fotos y vídeos.zip</small></span></label>
+    </fieldset>
+  </form>
+  <script src="medios.js"></script>
+  <script src="documentos.js"></script>
+  <script src="motor-listo.js"></script>
+  <script src="zip.js"></script>
+  <script src="captura.js"></script>
+  <script src="vista.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

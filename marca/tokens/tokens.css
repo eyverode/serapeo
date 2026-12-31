@@ -1,0 +1,6 @@
+/* Serapeo: colores y letra de la marca. La extensión usa los de extension/tokens.css. */
+:root {
+  --serapeo-sello: #1735e6; --serapeo-tinta: #0b1333; --serapeo-cielo: #a9baff; --serapeo-gris: #555d7a;
+  --serapeo-linea: #e2e5ee; --serapeo-bruma: #f0f1f5; --serapeo-blanco: #ffffff;
+  --serapeo-texto: Archivo, system-ui, sans-serif;
+}

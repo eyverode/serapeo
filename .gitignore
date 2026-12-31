@@ -1,0 +1,9 @@
+test/datos.json
+test/capturas/
+test/*.png
+node_modules/
+*.zip
+extension/motor/arrancar.bat
+extension/motor/com.keepit.json
+__pycache__/
+dist/

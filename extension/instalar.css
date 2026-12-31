@@ -1,0 +1,19 @@
+/* Página que activa el motor: un paso, y se entera sola de que ha terminado. */
+.instalar { display: grid; place-items: center; min-height: 100%; padding: 32px 20px; }
+.instalar main { display: grid; gap: 20px; flex: none; width: min(520px, 100%); padding: 0; overflow: visible; }
+.instalar h1 { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
+.instalar main > img { border-radius: 24%; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
+.instalar p { font-size: 16px; }
+.instalar ol { display: grid; gap: 20px; margin-top: 12px; list-style: none; counter-reset: paso; }
+.instalar li { position: relative; display: grid; gap: 8px; justify-items: start; padding-left: 40px; counter-increment: paso; }
+.instalar li::before { content: counter(paso); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bloque); font-size: 13px; font-weight: 600; }
+.instalar li.hecho-paso::before { content: "✓"; background: var(--punto); color: var(--sobre-punto); }
+.instalar li b { font-size: 16px; font-weight: 600; }
+.orden { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 6px 6px 16px; border-radius: 14px; background: var(--bloque); }
+.orden code { flex: 1; min-width: 0; font: 13px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+.orden button { min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--activo); color: var(--sobre-activo); font-weight: 600; }
+.espera { display: flex; align-items: center; gap: 12px; color: var(--gris); }
+.espera i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--punto); animation: latido 1.4s ease-in-out infinite; }
+#otra { justify-self: start; min-height: 40px; color: var(--gris); text-decoration: underline; text-underline-offset: 3px; }
+.listo :is(#pasos, #otra, .espera) { display: none; }
+@keyframes latido { 50% { opacity: .25; } }

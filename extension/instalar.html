@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Activar los vídeos · Serapeo</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="instalar.css">
+</head>
+<body class="instalar">
+  <main>
+    <img src="iconos/serapeo.svg" alt="" width="56" height="56">
+    <h1 id="titulo">Activa los vídeos</h1>
+    <p id="detalle" class="muted">Serapeo ya guarda fotos y GIF. Para unir vídeo y audio en su mejor calidad usa un motor que vive en tu equipo. Se instala una sola vez.</p>
+    <ol id="pasos">
+      <li><b id="paso1">Preparando el instalador…</b><span id="paso1-txt" class="muted"></span></li>
+      <li id="paso2" hidden><b id="paso2-tit"></b>
+        <div class="orden" id="caja-orden" hidden><code id="orden"></code><button type="button" id="copiar">Copiar</button></div>
+        <button type="button" class="btn" id="mostrar" hidden>Mostrar el archivo</button>
+        <span id="paso2-txt" class="muted"></span></li>
+    </ol>
+    <p id="espera" class="espera" role="status"><i aria-hidden="true"></i><span>Esperando al motor. Esta página se entera sola.</span></p>
+    <button type="button" id="otra">Descargar otra vez</button>
+  </main>
+  <script src="motor-listo.js"></script>
+  <script src="instalador.js"></script>
+  <script src="instalar.js"></script>
+</body>
+</html>

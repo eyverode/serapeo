@@ -1,0 +1,140 @@
+{
+ "titulo": "Serapeo, English voice-over",
+ "voz": {
+  "modo": "off",
+  "confirmado": "voz solo en inglés (2026-12-31)",
+  "idioma": "en",
+  "modelo": "eleven_v4",
+  "formato": "mp3_44100_128",
+  "ajustes": {
+   "stability": 0.45,
+   "similarity": 0.75
+  }
+ },
+ "pronuncia": {
+  "Serapeo": "Seh-rah-PEH-oh"
+ },
+ "reparto": {
+  "NARRADOR": {
+   "voice_id": "qSeXEcewz7tA0Q0qk9fH",
+   "origen": "biblioteca",
+   "nombre": "Victoria",
+   "caracter": "The librarian: precise, dry, quietly proud of the collection"
+  }
+ },
+ "duracion": 26,
+ "escenas": [
+  {
+   "id": "e1",
+   "t": [
+    0.5,
+    3.3
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "This is what the page gives you.",
+     "direccion": "dry, unimpressed"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.06
+  },
+  {
+   "id": "e2",
+   "t": [
+    3.9,
+    6.9
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "And this is the original.",
+     "direccion": "quiet awe"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.09
+  },
+  {
+   "id": "e3",
+   "t": [
+    7.4,
+    10.8
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Serapeo finds the file behind the copy.",
+     "direccion": "clear, assured"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.04
+  },
+  {
+   "id": "e4",
+   "t": [
+    11.3,
+    14.6
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Photos, videos, a whole folder at once.",
+     "direccion": "brisk, listing"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.06
+  },
+  {
+   "id": "e5",
+   "t": [
+    15.1,
+    18.2
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "An open document becomes a PDF.",
+     "direccion": "light, precise"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.0
+  },
+  {
+   "id": "e6",
+   "t": [
+    18.7,
+    21.5
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "No account. No ads. No copies.",
+     "direccion": "firm, three beats"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.0
+  },
+  {
+   "id": "e7",
+   "t": [
+    22,
+    25.4
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Serapeo. Keep the original.",
+     "direccion": "warm, quiet confidence"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.07
+  }
+ ]
+}

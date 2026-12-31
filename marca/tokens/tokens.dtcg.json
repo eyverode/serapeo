@@ -1,0 +1,13 @@
+{
+  "color": {
+    "$type": "color",
+    "sello": { "$value": "#1735E6", "$description": "Botón principal, lo elegido y las medidas del original. Siempre con blanco encima." },
+    "tinta": { "$value": "#0B1333" },
+    "cielo": { "$value": "#A9BAFF", "$description": "La mitad clara de la S sobre azul, y el sello cuando es texto sobre oscuro." },
+    "gris": { "$value": "#555D7A" },
+    "linea": { "$value": "#E2E5EE" },
+    "bruma": { "$value": "#F0F1F5" },
+    "blanco": { "$value": "#FFFFFF" }
+  },
+  "font": { "texto": { "$type": "fontFamily", "$value": ["Archivo", "system-ui", "sans-serif"] } }
+}

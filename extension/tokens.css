@@ -1,0 +1,18 @@
+/* Serapeo: papel, tinta azul y un solo azul de sello. Lo usan todas las páginas de la extensión. */
+@font-face { font-family: Archivo; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Archivo; src: url("fonts/archivo-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+:root {
+  color-scheme: light dark;
+  --tinta: #0b1333; --gris: #555d7a; --papel: #ffffff; --bloque: #f0f1f5; --alto: #ffffff; --linea: #e2e5ee;
+  --punto: #1735e6;        /* el sello: botones, lo elegido y el dato del original */
+  --punto-vivo: #0f27b8; --sobre-punto: #ffffff;
+  --enlace: #1735e6;
+  --mal: #b3261e;
+  --activo: #0b1333; --sobre-activo: #ffffff;
+  --sombra: 0 0 0 1px rgb(11 19 51 / .07), 0 16px 48px -8px rgb(11 19 51 / .24);
+  --texto: Archivo, system-ui, sans-serif;
+  --sale: cubic-bezier(.23, 1, .32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --tinta: #eef1ff; --gris: #a3abcb; --papel: #0a0f24; --bloque: #1a2140; --alto: #121833; --linea: #262e50; --punto: #3b57ff; --punto-vivo: #5670ff; --enlace: #a9baff; --mal: #ff8a80; --activo: #eef1ff; --sobre-activo: #0b1333; --sombra: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 48px -8px rgb(0 0 0 / .7); }
+}

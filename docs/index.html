@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serapeo</title>
+<meta name="description" content="Browser extension that saves the original photo, video or document you have open, not the copy the page shows. Guarda la foto, el vídeo o el documento original que tienes abierto, no la copia que enseña la página.">
+<link rel="canonical" href="https://eyver.top/serapeo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Serapeo">
+<meta property="og:description" content="Keep the original. Quédate con el original.">
+<meta property="og:url" content="https://eyver.top/serapeo/">
+<meta property="og:image" content="https://eyver.top/serapeo/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Antes de pintar, para que no se vea el otro idioma.
+  document.documentElement.classList.add('js')
+  let idioma
+  try { idioma = localStorage.getItem('serapeo-idioma') } catch {}
+  document.documentElement.lang = idioma || (navigator.language.startsWith('es') ? 'es' : 'en')
+</script>
+<style>
+@font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--azul:#1735e6;--cielo:#a9baff;--tinta:#0b1333;--gris:#4f5878;--fondo:#fff;--alto:#f0f1f5;--linea:#dfe3ee;--dato:#1735e6;--sello:#1735e6;--sale:cubic-bezier(.16,1,.3,1);--lado:clamp(18px,4.200vw,64px)}
+@media(prefers-color-scheme:dark){:root{--tinta:#eef1ff;--gris:#a9b1cf;--fondo:#0a0f24;--alto:#151b37;--linea:#273056;--dato:#a9baff;--sello:#7f95ff}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
+body{background:var(--fondo);color:var(--tinta);font:400 18px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(40px,6.200vw,92px)}h3{font-size:21px;letter-spacing:-.03em;line-height:1.15}
+a{color:inherit;text-underline-offset:.2em}img{display:block;max-width:100%}ul,ol,dl,dd{list-style:none;padding:0;margin:0}code{font:500 .92em ui-monospace,monospace}
+:focus-visible{outline:3px solid var(--dato);outline-offset:3px}
+.s{display:block;height:1em;width:auto}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:0;border-radius:14px;background:var(--azul);color:#fff;font:700 18px/1 Archivo,sans-serif;letter-spacing:-.02em;text-decoration:none;cursor:pointer;transition:scale .16s var(--sale),background-color .2s}
+.boton:hover{background:#0f27b8}.boton:active{scale:.97}.boton.claro{background:#fff;color:var(--azul)}.boton.claro:hover{background:#e4e9ff}.boton.hueco{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}.boton.hueco:hover{background:#ffffff1f}
+
+nav{position:fixed;z-index:9;top:18px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:2px;height:60px;padding:0 8px 0 20px;border-radius:20px;width:max-content;max-width:calc(100% - 24px);box-shadow:0 0 0 1px rgb(11 19 51/.08),0 14px 40px -12px rgb(11 19 51/.35);isolation:isolate}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--fondo) 80%,transparent)}
+nav.lg-css-glass{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+@media(prefers-reduced-transparency:reduce){nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav::before{background:var(--fondo)}}
+nav .marca{font-size:25px;margin:4px 16px 0 0}
+nav a,nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border:0;border-radius:12px;background:none;font:600 15px Archivo,sans-serif;color:var(--tinta);text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{background:color-mix(in srgb,var(--tinta) 9%,transparent)}nav .lleno,nav .lleno:hover{background:var(--azul);color:#fff;margin-left:6px}
+
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);align-items:end;gap:clamp(24px,4vw,72px);min-height:min(100svh,980px);padding:120px var(--lado) var(--lado);background:var(--azul);color:#fff;overflow:clip}
+.hero h1{font-size:clamp(58px,9.400vw,164px);letter-spacing:-.065em;line-height:.84}
+.hero p{max-width:34ch;margin:28px 0 30px;font-size:clamp(18px,1.500vw,23px);line-height:1.35}
+.botones{display:flex;flex-wrap:wrap;gap:10px}.hero small{display:block;margin-top:18px;font-size:15px;color:#dfe5ff}
+.lamina{--x:62%;position:relative;align-self:center;margin:0;padding:clamp(12px,1.200vw,20px);padding-bottom:0;border-radius:8px 56px 8px 8px;background:#fff;color:#0b1333;box-shadow:0 40px 80px -30px #000a4a}
+.vista{position:relative;aspect-ratio:4/4.300;overflow:hidden;border-radius:4px 44px 4px 4px;touch-action:pan-y;cursor:ew-resize}
+.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.vista .copia{image-rendering:pixelated;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.vista i{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.500px;background:#fff}
+.vista input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.vista:has(:focus-visible){outline:3px solid #fff;outline-offset:-8px}
+.lamina figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:14px 4px 18px;font-size:16px;font-variant-numeric:tabular-nums}
+.lamina s{color:#555d7a;margin-right:8px}.lamina b{color:#1735e6}.lamina span.d{color:#555d7a}
+
+section{padding:clamp(84px,11vw,176px) var(--lado) 0}
+.cabeza{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:20px clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(30px,4vw,60px)}
+.cabeza p{color:var(--gris);font-size:19px;max-width:46ch}
+
+[role=tablist]{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px}
+[role=tab],.fichas button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--alto);color:var(--tinta);font:700 17px Archivo,sans-serif;letter-spacing:-.02em;cursor:pointer;transition:background-color .2s,color .2s}
+[role=tab]:hover,.fichas button:hover{background:var(--linea)}[role=tab][aria-selected=true],.fichas button[aria-pressed=true]{background:var(--azul);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}.panel[hidden]{display:none}
+.pliego{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.180;padding:clamp(20px,2.600vw,42px);border-radius:8px 72px 8px 8px;background:var(--azul);color:#fff;font-weight:800}
+.pliego b{font-size:clamp(70px,9vw,156px);line-height:.8;letter-spacing:-.07em}.pliego span{font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.04em}
+.gordo{font-size:clamp(23px,2.300vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.03em;text-wrap:pretty}
+dl{margin-top:34px}dl div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--linea)}dt{color:var(--gris)}dd{font-weight:700;font-variant-numeric:tabular-nums}
+.js .panel:not([hidden]) .pliego{animation:pliega .6s var(--sale)}@keyframes pliega{from{translate:0 26px;rotate:-2.500deg}}
+
+.controles{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:10px}.fichas{display:flex;flex-wrap:wrap;gap:6px}
+.fichas button span:not([lang]){margin-left:7px;opacity:.75;font-weight:500}
+#galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,48px)}
+#galeria button{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:16px;align-items:center;width:100%;min-height:118px;padding:12px 0;border:0;border-bottom:1px solid var(--linea);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#galeria img{width:84px;height:94px;object-fit:cover;border-radius:5px;background:var(--alto)}
+#galeria .n{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;letter-spacing:-.02em}
+#galeria .m,#galeria .o{display:block;font-size:15.500px;font-variant-numeric:tabular-nums}#galeria s:empty{display:none}#galeria .m s{color:var(--gris);margin-right:7px}#galeria .m b{color:var(--dato)}#galeria .o{color:var(--gris)}
+.marcado{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--alto);transition:background-color .2s}.marcado::after{content:"";width:13px;height:7px;margin-top:-4px;border:solid var(--gris);border-width:0 0 2.500px 2.500px;rotate:-45deg;opacity:.45}
+[aria-pressed=true] .marcado{background:var(--azul)}[aria-pressed=true] .marcado::after{border-color:#fff;opacity:1}
+.suma{position:sticky;bottom:14px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:12px 12px 12px 24px;border-radius:20px;background:var(--azul);color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
+
+.cine{border-radius:10px clamp(40px,7vw,110px) 10px 10px;overflow:hidden;background:var(--azul)}.cine video{display:block;width:100%;aspect-ratio:16/9}
+.historia{margin-top:clamp(84px,11vw,176px);padding-block:clamp(70px,9vw,150px);background:var(--cielo);color:#0b1333}
+.historia p{max-width:22ch;font-size:clamp(38px,6.400vw,104px);font-weight:800;line-height:.95;letter-spacing:-.055em;text-wrap:balance}
+.historia small{display:block;max-width:62ch;margin-top:34px;font-size:18px;line-height:1.45}
+
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.tres figure{margin:0}.tela{height:clamp(420px,42vw,620px);overflow:hidden;border-radius:8px 56px 8px 8px;background:var(--alto);padding:32px 32px 0}
+.tela img{width:100%;height:auto;border-radius:18px 18px 0 0;box-shadow:0 20px 60px -20px rgb(11 19 51/.4)}.tela.az{background:var(--azul)}.tela.ci{background:var(--cielo)}
+.tres h3{margin:22px 0 8px;font-size:27px}.tres p{color:var(--gris)}
+
+.quejas div{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:0 clamp(24px,5vw,90px)}.quejas p{grid-area:1/2/3/3;align-self:start}
+.quejas blockquote{margin:0;font-size:clamp(28px,3.600vw,58px);font-weight:700;line-height:1.1;letter-spacing:-.04em;text-wrap:balance}.quejas cite{display:block;margin:16px 0 20px;font-style:normal;font-size:16px;color:var(--gris)}.quejas p{padding-top:18px;border-top:3px solid var(--dato);max-width:44ch}
+
+.lineas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,90px)}.lineas li{padding:24px 0;border-top:1px solid var(--linea)}.lineas p{margin-top:7px;color:var(--gris);max-width:52ch}
+.instala{counter-reset:p}.instala li{counter-increment:p;display:grid;grid-template-columns:clamp(56px,8vw,130px) minmax(0,.8fr) minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--linea)}
+.instala li::before{content:counter(p);font-size:clamp(38px,4.600vw,72px);font-weight:800;line-height:.8;letter-spacing:-.05em;color:var(--dato)}.instala h3{font-size:clamp(21px,2vw,29px)}.instala p{color:var(--gris)}
+details{border-top:1px solid var(--linea)}summary{display:flex;justify-content:space-between;align-items:center;min-height:72px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px;border:solid;border-width:0 2.500px 2.500px 0;rotate:45deg;transition:rotate .3s var(--sale)}[open]>summary::after{rotate:225deg}details p{max-width:66ch;padding-bottom:26px;color:var(--gris)}
+
+.cierre{margin-top:clamp(84px,11vw,176px);padding-block:clamp(70px,9vw,150px) var(--lado);background:var(--azul);color:#fff;--sello:#a9baff}
+.cierre .marca{margin-top:clamp(50px,9vw,150px)}.cierre .s{width:100%;height:auto}
+.cierre footer{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:34px;font-size:16px}.cierre .boton{margin-top:0}.cierre h2{margin-bottom:34px;max-width:14ch}
+
+#credits{position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 32px));height:fit-content;max-height:min(760px,calc(100dvh - 48px));padding:0;border:0;border-radius:8px 48px 8px 8px;background:var(--fondo);color:var(--tinta);overflow:hidden}
+#credits::backdrop{background:rgb(11 19 51/.6)}html:not(.js) #credits:target{display:block;z-index:20;box-shadow:0 0 0 100vmax rgb(11 19 51/.7)}body:has(#credits:modal){overflow:hidden}
+.hoja{display:flex;flex-direction:column;max-height:inherit}.hoja header{display:flex;align-items:center;justify-content:space-between;padding:22px 30px 16px;border-bottom:1px solid var(--linea)}.hoja h2{font-size:34px}
+.hoja header :is(button,a){display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--alto);color:var(--tinta);font-size:26px;line-height:1;text-decoration:none;cursor:pointer}html:not(.js) .hoja form{display:none}
+.cuerpo{overflow:auto;padding:4px 30px 34px;font-size:15.500px;color:var(--gris)}.cuerpo section{padding:24px 0 0}.cuerpo h3{color:var(--tinta);margin-bottom:8px}
+.obras{display:grid;gap:12px;margin-top:14px}.obras li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;overflow-wrap:anywhere}.obras img{width:44px;height:44px;object-fit:cover;border-radius:5px}.obras b{display:block;font-weight:600;color:var(--tinta)}
+
+@media(max-width:1100px){#galeria{grid-template-columns:repeat(2,minmax(0,1fr))}.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  nav .seccion{display:none}nav{padding-left:16px}nav .marca{margin-right:4px}
+  .hero,.cabeza,.panel,.quejas div,.lineas,.tres,#galeria{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-top:112px}.vista{aspect-ratio:4/3}
+  .panel .pliego{width:min(260px,70vw)}.quejas p{grid-area:auto}.instala li{grid-template-columns:52px minmax(0,1fr)}.instala p{grid-column:2}.boton{flex:1 1 auto}.suma{flex-wrap:wrap;padding:16px}.suma p{flex:1 1 100%}.tela{height:440px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav data-refract="18" aria-label="Serapeo">
+  <span class="marca"><svg class="s" role="img" aria-label="Serapeo" viewBox="0 0 3958 916"><g transform="translate(-81.6 -75.3) scale(8.3659)" fill="none" stroke-width="21"><path stroke="currentColor" d="M86 19.5H35.5a15.25 15.25 0 0 0 0 30.5H51"/><path stroke="var(--sello)" d="M49 50h15.5a15.25 15.25 0 0 1 0 30.5H14"/></g><path transform="translate(679.5 686.0)" fill="currentColor" d="M320.3 12Q230.4 12 167 -17.5Q103.7 -47 70.5 -108Q37.4 -169 37.4 -263.5Q37.4 -357.5 70.3 -418.2Q103.2 -479 164.9 -509Q226.6 -539.1 313.8 -539.1Q400.2 -539.1 459.8 -510Q519.5 -481 550.3 -420.9Q581.2 -360.8 581.2 -266.3V-231.4H202.6Q203.5 -189.4 215.1 -160Q226.8 -130.6 252.1 -115.7Q277.4 -100.8 318.6 -100.8Q343.8 -100.8 363 -106.8Q382.2 -112.8 395.3 -124.3Q408.4 -135.7 415 -152Q421.6 -168.2 421.6 -188.3H581.2Q581.2 -140 563.5 -102.4Q545.7 -64.9 511.7 -39.5Q477.8 -14.2 429.6 -1.1Q381.3 12 320.3 12ZM204 -321.7H414Q414 -348.2 407.3 -367.7Q400.7 -387.1 388.2 -400.2Q375.8 -413.3 358.2 -419.6Q340.5 -425.8 318.2 -425.8Q282.4 -425.8 258.4 -413.9Q234.3 -402 221.4 -379Q208.5 -356.1 204 -321.7ZM631.3 0V-527.1H766.4L778.1 -445.7H785.1Q796.7 -473.4 814.5 -494.7Q832.2 -515.9 857.4 -527.8Q882.6 -539.6 913.9 -539.6Q932.1 -539.6 947 -536.1Q961.8 -532.5 968.8 -529V-385.7H917.2Q885.6 -385.7 862.4 -377.2Q839.2 -368.7 824.4 -351.6Q809.5 -334.4 802.3 -309.3Q795.1 -284.2 795.1 -251.4V0ZM1134.7 12Q1102.4 12 1070.9 5.4Q1039.4 -1.2 1013.7 -17.5Q988 -33.9 972.9 -62.8Q957.8 -91.8 957.8 -136Q957.8 -192.7 982.1 -229Q1006.4 -265.3 1051.8 -285.6Q1097.2 -305.8 1161.5 -313.8Q1225.8 -321.7 1305.9 -321.7V-355.5Q1305.9 -377.9 1297 -393.5Q1288.1 -409 1270.4 -417.6Q1252.8 -426.2 1223.9 -426.2Q1197.8 -426.2 1178.4 -420Q1159 -413.7 1149.1 -402.3Q1139.2 -390.9 1139.2 -374.8V-366.2H978.8Q977.8 -370.7 977.8 -374.6Q977.8 -378.5 977.8 -383.8Q977.8 -431 1007.3 -465.9Q1036.7 -500.8 1092.1 -520Q1147.4 -539.1 1225.1 -539.1Q1297.6 -539.1 1352.6 -521.3Q1407.5 -503.4 1438.6 -466.2Q1469.8 -428.9 1469.8 -369.4V-144.2Q1469.8 -126.8 1479.1 -116.9Q1488.5 -107 1503.1 -107H1537.3V-6.2Q1526.2 -0.5 1502.6 5.5Q1479 11.5 1446.1 11.5Q1412.5 11.5 1386.8 3.3Q1361.2 -4.9 1344.7 -20.4Q1328.3 -35.8 1321.7 -56.7H1315.2Q1296 -36.8 1270.3 -21.1Q1244.7 -5.5 1211.3 3.3Q1177.9 12 1134.7 12ZM1195.6 -101Q1219.6 -101 1239.9 -108.1Q1260.1 -115.2 1274.8 -127.7Q1289.5 -140.2 1297.7 -158Q1305.9 -175.8 1305.9 -196.9V-232.3Q1248.8 -232.3 1207.7 -224.2Q1166.6 -216.1 1144.8 -199.3Q1123 -182.5 1123 -155.6Q1123 -136.5 1132.4 -124.4Q1141.7 -112.2 1158.1 -106.6Q1174.5 -101 1195.6 -101ZM1554.8 186V-527.1H1689L1702.8 -454.4H1709.8Q1736.9 -498.6 1778.3 -518.9Q1819.8 -539.1 1870.8 -539.1Q1938.5 -539.1 1986.9 -509.3Q2035.3 -479.5 2061.3 -418.2Q2087.4 -356.9 2087.4 -262.5Q2087.4 -169.6 2061.1 -108.6Q2034.8 -47.6 1986.9 -17.8Q1939 12 1874 12Q1842.3 12 1814.2 5.1Q1786.1 -1.8 1763.7 -16.7Q1741.2 -31.6 1725.2 -53.9H1718.7V186ZM1819.7 -115.8Q1857.1 -115.8 1879.6 -130.9Q1902 -145.9 1911.8 -174.9Q1921.7 -203.8 1921.7 -245.8V-281Q1921.7 -323.4 1911.8 -352.5Q1902 -381.7 1879.6 -396.5Q1857.1 -411.3 1819.7 -411.3Q1784.2 -411.3 1761.5 -394.4Q1738.8 -377.6 1728.2 -347.1Q1717.6 -316.6 1717.6 -275.5V-252.1Q1717.6 -221.8 1723.5 -196.7Q1729.4 -171.7 1741.7 -153.7Q1754.1 -135.7 1773.6 -125.7Q1793.1 -115.8 1819.7 -115.8ZM2395.3 12Q2305.4 12 2242 -17.5Q2178.7 -47 2145.5 -108Q2112.4 -169 2112.4 -263.5Q2112.4 -357.5 2145.3 -418.2Q2178.2 -479 2239.9 -509Q2301.6 -539.1 2388.8 -539.1Q2475.2 -539.1 2534.8 -510Q2594.5 -481 2625.3 -420.9Q2656.2 -360.8 2656.2 -266.3V-231.4H2277.6Q2278.5 -189.4 2290.1 -160Q2301.8 -130.6 2327.1 -115.7Q2352.4 -100.8 2393.6 -100.8Q2418.8 -100.8 2438 -106.8Q2457.2 -112.8 2470.3 -124.3Q2483.4 -135.7 2490 -152Q2496.6 -168.2 2496.6 -188.3H2656.2Q2656.2 -140 2638.5 -102.4Q2620.7 -64.9 2586.7 -39.5Q2552.8 -14.2 2504.6 -1.1Q2456.3 12 2395.3 12ZM2279 -321.7H2489Q2489 -348.2 2482.3 -367.7Q2475.7 -387.1 2463.2 -400.2Q2450.8 -413.3 2433.2 -419.6Q2415.5 -425.8 2393.2 -425.8Q2357.4 -425.8 2333.4 -413.9Q2309.3 -402 2296.4 -379Q2283.5 -356.1 2279 -321.7ZM2961.5 12Q2873.3 12 2810.7 -18Q2748.1 -48.1 2714.7 -109.4Q2681.4 -170.6 2681.4 -263.5Q2681.4 -357.5 2714.7 -418.2Q2748.1 -479 2810.7 -509Q2873.3 -539.1 2961.5 -539.1Q3050.1 -539.1 3112.8 -509Q3175.4 -479 3208.8 -418.2Q3242.1 -357.5 3242.1 -263.5Q3242.1 -170.6 3208.8 -109.4Q3175.4 -48.1 3112.8 -18Q3050.1 12 2961.5 12ZM2961.5 -107Q3002.4 -107 3027.8 -122.8Q3053.3 -138.6 3064.9 -169.3Q3076.5 -200 3076.5 -244.6V-282Q3076.5 -326.5 3064.9 -357.5Q3053.3 -388.5 3027.8 -404.3Q3002.4 -420.1 2961.5 -420.1Q2920.5 -420.1 2895.4 -404.3Q2870.2 -388.5 2858.6 -357.5Q2847 -326.5 2847 -282V-244.6Q2847 -200 2858.6 -169.3Q2870.2 -138.6 2895.4 -122.8Q2920.5 -107 2961.5 -107Z"/></svg></span>
+  <a class="seccion" href="documents" data-ir><span lang="es">Documentos</span><span lang="en">Documents</span></a>
+  <a class="seccion" href="try" data-ir><span lang="es">Probar</span><span lang="en">Try it</span></a>
+  <a class="seccion" href="install" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
+  <button type="button" id="cambia"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
+  <a class="lleno" href="https://github.com/eyverode/serapeo/releases/latest/download/serapeo.zip" data-descarga><span lang="es">Descargar</span><span lang="en">Download</span></a>
+</nav>
+
+<main>
+<div class="hero">
+  <div>
+    <h1><span lang="es">Quédate con el original.</span><span lang="en">Keep the original.</span></h1>
+    <p><span lang="es">La página te enseña una copia pequeña. Serapeo encuentra la foto, el vídeo o el documento que hay detrás y te lo guarda.</span><span lang="en">The page shows you a small copy. Serapeo finds the photo, video or document behind it and saves it for you.</span></p>
+    <div class="botones"><a class="boton claro" href="https://github.com/eyverode/serapeo/releases/latest/download/serapeo.zip" data-descarga><span lang="es">Descargar Serapeo</span><span lang="en">Download Serapeo</span></a></div>
+    <small><span lang="es">Gratis y sin cuenta, para Chrome y Edge.</span><span lang="en">Free, no account, for Chrome and Edge.</span></small>
+  </div>
+  <figure class="lamina">
+    <div class="vista"><img src="assets/nitida.webp" width="1200" height="800" alt="Espejo del telescopio James Webb y un técnico / James Webb telescope mirror and a technician"><img class="copia" src="assets/vista.webp" width="141" height="94" alt=""><i></i><input type="range" min="0" max="100" value="62" aria-label="Comparar la copia con el original / Compare the copy and the original"></div>
+    <figcaption><span><s>400 × 266</s><b>4256 × 2832</b></span><span class="d"><span lang="es">JPG, 10,1 MB, 11 veces más ancha</span><span lang="en">JPG, 10.1 MB, 11 times wider</span></span></figcaption>
+  </figure>
+</div>
+
+<section id="documents" tabindex="-1" style="outline:none">
+  <div class="cabeza"><h2><span lang="es">Reconoce el documento que tienes abierto</span><span lang="en">It knows which document you have open</span></h2><p><span lang="es">Abre uno y aparece el botón. Un clic y está en tu carpeta de descargas.</span><span lang="en">Open one and the button appears. One click and it is in your downloads folder.</span></p></div>
+  <div role="tablist" aria-label="Sitios / Sites"><button type="button" role="tab" id="t-scribd" aria-controls="p-scribd" aria-selected="true" tabindex="0">Scribd</button><button type="button" role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false" tabindex="-1">Google Docs</button><button type="button" role="tab" id="t-drive" aria-controls="p-drive" aria-selected="false" tabindex="-1">Google Drive</button><button type="button" role="tab" id="t-slideshare" aria-controls="p-slideshare" aria-selected="false" tabindex="-1">SlideShare</button><button type="button" role="tab" id="t-arxiv" aria-controls="p-arxiv" aria-selected="false" tabindex="-1">arXiv</button></div>
+  <div class="panel" role="tabpanel" id="p-scribd" aria-labelledby="t-scribd"><div class="pliego" aria-hidden="true"><b>PDF</b><span>Manual de Excel Básico</span></div><div><p class="gordo"><span lang="es">Arma un PDF con cada página que el visor te enseña, con su texto para buscar y copiar. Las que Scribd tapa se quedan fuera, y te dice cuántas.</span><span lang="en">It builds a PDF from every page the viewer shows you, with text you can search and copy. Pages Scribd covers are left out, and it tells you how many.</span></p><dl><div><dt><span lang="es">Qué trae</span><span lang="en">What you get</span></dt><dd><span lang="es">59 páginas</span><span lang="en">59 pages</span></dd></div><div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">3,7 MB</span><span lang="en">3.7 MB</span></dd></div><div><dt><span lang="es">Tiempo medido</span><span lang="en">Measured time</span></dt><dd>51 s</dd></div></dl></div></div><div class="panel" role="tabpanel" id="p-docs" aria-labelledby="t-docs" hidden><div class="pliego" aria-hidden="true"><b>DOCX</b><span>Docs API Quickstart</span></div><div><p class="gordo"><span lang="es">Documentos, hojas de cálculo y presentaciones, en el formato que elijas. Recuerda el último que usaste.</span><span lang="en">Documents, spreadsheets and slides, in the format you pick. It remembers the last one you used.</span></p><dl><div><dt><span lang="es">Qué trae</span><span lang="en">What you get</span></dt><dd><span lang="es">PDF, DOCX, ODT, EPUB, TXT, MD o RTF</span><span lang="en">PDF, DOCX, ODT, EPUB, TXT, MD or RTF</span></dd></div><div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">13 KB en PDF</span><span lang="en">13 KB as PDF</span></dd></div><div><dt><span lang="es">Tiempo medido</span><span lang="en">Measured time</span></dt><dd>17 s</dd></div></dl></div></div><div class="panel" role="tabpanel" id="p-drive" aria-labelledby="t-drive" hidden><div class="pliego" aria-hidden="true"><b>XLSX</b><span>gdown</span></div><div><p class="gordo"><span lang="es">Abre un archivo o una carpeta: aparece la lista completa y eliges cuáles bajar, juntos en un ZIP. Si el dueño desactivó la descarga, Serapeo lo respeta.</span><span lang="en">Open a file or a folder: you get the full list and choose which to download, together in a ZIP. If the owner turned downloads off, Serapeo respects it.</span></p><dl><div><dt><span lang="es">Qué trae</span><span lang="en">What you get</span></dt><dd><span lang="es">8 archivos en la lista</span><span lang="en">8 files listed</span></dd></div><div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">De cada uno, el original</span><span lang="en">The original of each</span></dd></div></dl></div></div><div class="panel" role="tabpanel" id="p-slideshare" aria-labelledby="t-slideshare" hidden><div class="pliego" aria-hidden="true"><b>PDF</b><span>Python Basics</span></div><div><p class="gordo"><span lang="es">Junta todas las láminas, a su tamaño grande, en un solo PDF. Si el autor no permite descargar, no lo hace.</span><span lang="en">Puts every slide, at its large size, into a single PDF. If the author does not allow downloads, it won’t.</span></p><dl><div><dt><span lang="es">Qué trae</span><span lang="en">What you get</span></dt><dd><span lang="es">85 láminas</span><span lang="en">85 slides</span></dd></div><div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">11,1 MB</span><span lang="en">11.1 MB</span></dd></div><div><dt><span lang="es">Tiempo medido</span><span lang="en">Measured time</span></dt><dd>21 s</dd></div></dl></div></div><div class="panel" role="tabpanel" id="p-arxiv" aria-labelledby="t-arxiv" hidden><div class="pliego" aria-hidden="true"><b>PDF</b><span>1706.03762</span></div><div><p class="gordo"><span lang="es">Y cualquier página que enlace archivos: PDF, Word, Excel, PowerPoint, EPUB, CSV o ZIP salen en la pestaña Documentos.</span><span lang="en">And any page that links to files: PDF, Word, Excel, PowerPoint, EPUB, CSV or ZIP show up in the Documents tab.</span></p><dl><div><dt><span lang="es">Qué trae</span><span lang="en">What you get</span></dt><dd><span lang="es">Artículo original</span><span lang="en">Original paper</span></dd></div><div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">2,2 MB</span><span lang="en">2.2 MB</span></dd></div><div><dt><span lang="es">Tiempo medido</span><span lang="en">Measured time</span></dt><dd>13 s</dd></div></dl></div></div>
+</section>
+
+<section id="try" tabindex="-1" style="outline:none">
+  <div class="cabeza"><h2><span lang="es">Cada archivo, su ficha</span><span lang="en">A record for every file</span></h2><p><span lang="es">Tachada, la copia que enseña esta página. En azul, el original en Wikimedia Commons. Marca los que quieras, como en el panel.</span><span lang="en">Struck out, the copy this page shows. In blue, the original on Wikimedia Commons. Tick the ones you want, as in the panel.</span></p></div>
+  <div class="controles">
+    <div class="fichas" id="fichas" role="group" aria-label="Formato / Format"></div>
+    <div class="fichas" id="orden" role="group" aria-label="Orden / Order"><button type="button" data-o="pagina"><span lang="es">Página</span><span lang="en">Page</span></button><button type="button" data-o="usos"><span lang="es">Más usados</span><span lang="en">Most used</span></button><button type="button" data-o="fecha"><span lang="es">Más recientes</span><span lang="en">Newest</span></button><button type="button" data-o="mb"><span lang="es">Más grandes</span><span lang="en">Largest</span></button></div>
+  </div>
+  <ul id="galeria"></ul>
+  <div class="suma"><p aria-live="polite" id="suma"></p><button class="boton claro" type="button" id="todos"></button></div>
+</section>
+
+<section id="pelicula"><div class="cabeza"><h2><span lang="es">La copia y el original, en 26 segundos</span><span lang="en">The copy and the original, in 26 seconds</span></h2></div><div class="cine"><video data-sonido controls muted playsinline preload="none" poster="film-en.jpg" src="film-en.mp4" aria-label="Serapeo: the small copy a page shows is struck out and its original takes its place"><track kind="subtitles" srclang="en" label="English" src="film-en.en.vtt"><track kind="subtitles" srclang="zh" label="简体中文" src="film-en.zh.vtt"><track kind="subtitles" srclang="de" label="Deutsch" src="film-en.de.vtt"><track kind="subtitles" srclang="es" label="Español" src="film-en.es.vtt"><track kind="subtitles" srclang="fr" label="Français" src="film-en.fr.vtt"><track kind="subtitles" srclang="ja" label="日本語" src="film-en.ja.vtt"><track kind="subtitles" srclang="ko" label="한국어" src="film-en.ko.vtt"><track kind="subtitles" srclang="pt" label="Português" src="film-en.pt.vtt"><track kind="subtitles" srclang="ru" label="Русский" src="film-en.ru.vtt"></video></div></section>
+
+<section class="historia">
+  <p><span lang="es">Los barcos entraban con libros y salían con copias.</span><span lang="en">Ships sailed in with books and left with copies.</span></p>
+  <small><span lang="es">Cuenta Galeno que en Alejandría requisaban los libros de cada barco: el original se quedaba y a su dueño le daban la copia. El Serapeo era el templo de la ciudad que guardaba una de sus bibliotecas. Hoy las webs hacen lo mismo contigo, y esta extensión le da la vuelta.</span><span lang="en">Galen tells that Alexandria seized the books on every ship: the original stayed and the owner got the copy. The Serapeum was the temple that housed one of the city’s libraries. Websites now do the same to you, and this extension turns it around.</span> <a href="https://ancphil.lsa.umich.edu/-/downloads/faculty/schironi/enlightened-king.pdf">Schironi, University of Michigan</a>.</small>
+</section>
+
+<section>
+  <div class="cabeza"><h2><span lang="es">Lo que miras, lo primero</span><span lang="en">What you see comes first</span></h2><p><span lang="es">Capturas del panel en páginas públicas, tal como sale.</span><span lang="en">Screenshots of the panel on public pages, exactly as it looks.</span></p></div>
+  <div class="tres">
+    <figure><div class="tela az"><img src="assets/panel-foto.webp" width="840" height="1600" loading="lazy" alt="Panel de Serapeo con la foto de un pavo real abierta en Wikipedia: 956 × 713 tachado y 3819 × 2848 como original"></div><h3><span lang="es">La foto abierta</span><span lang="en">The open photo</span></h3><p><span lang="es">Ya viene marcada, con las medidas y el peso de su original.</span><span lang="en">Already ticked, with the dimensions and weight of its original.</span></p></figure>
+    <figure><div class="tela ci"><img src="assets/panel-video.webp" width="840" height="1600" loading="lazy" alt="Panel de Serapeo con los vídeos del canal de Blender ordenados por vistas"></div><h3><span lang="es">Un canal, por vistas</span><span lang="en">A channel, by views</span></h3><p><span lang="es">YouTube, Instagram, TikTok, X, Vimeo y las demás webs que conoce yt-dlp, en la calidad que elijas.</span><span lang="en">YouTube, Instagram, TikTok, X, Vimeo and the other sites yt-dlp knows, in the quality you choose.</span></p></figure>
+    <figure><div class="tela"><img src="assets/panel-carpeta.webp" width="840" height="1600" loading="lazy" alt="Panel de Serapeo con los archivos de una carpeta de Google Drive"></div><h3><span lang="es">Una carpeta de Drive</span><span lang="en">A Drive folder</span></h3><p><span lang="es">Todos sus archivos en la lista. Marcas los que quieres y bajan en un ZIP.</span><span lang="en">All its files in the list. Tick the ones you want and they arrive in one ZIP.</span></p></figure>
+  </div>
+</section>
+
+<section>
+  <div class="cabeza"><h2><span lang="es">Lo que fallaba en las demás</span><span lang="en">Where the others fall short</span></h2></div>
+  <div class="quejas">
+    <div><blockquote><span lang="es">Solo recuperan lo que la página enseña, que puede ser una miniatura.</span><span lang="en">They only get what the page shows, which may be a thumbnail.</span></blockquote><cite><span lang="es">Resumido de lo que avisa el autor de</span><span lang="en">Summed up from the author’s own note on</span> <a href="https://chrome.google.com/webstore/detail/image-downloader/cnpniohnfphhjihaiiggeabnkjhpaldj">Image Downloader</a></cite><p><span lang="es">Serapeo reconoce la dirección de la miniatura, le quita lo que la encoge y comprueba que el original existe antes de ofrecértelo.</span><span lang="en">Serapeo recognises the thumbnail’s address, strips what shrinks it and checks the original exists before offering it.</span></p></div>
+  </div>
+</section>
+
+<section><div class="cabeza"><h2><span lang="es">Y además</span><span lang="en">And also</span></h2></div><ul class="lineas"><li><h3><span lang="es">Todo lo que pasó por la pantalla</span><span lang="en">Everything that scrolled past</span></h3><p><span lang="es">Muchas webs borran lo que ya viste. Serapeo lo apunta mientras bajas, o baja solo por ti.</span><span lang="en">Many sites drop what you already saw. Serapeo keeps a list as you scroll, or scrolls for you.</span></p></li><li><h3><span lang="es">Lo más visto, primero</span><span lang="en">Most viewed first</span></h3><p><span lang="es">Ordena un perfil o un canal por vistas, likes, comentarios, fecha o duración, y quédate con los diez mejores.</span><span lang="en">Sort a profile or channel by views, likes, comments, date or length, and keep the top ten.</span></p></li><li><h3><span lang="es">La página entera</span><span lang="en">The whole page</span></h3><p><span lang="es">Una captura de arriba abajo en PNG, JPG o PDF, sin repetir el menú en cada tramo.</span><span lang="en">A top-to-bottom capture as PNG, JPG or PDF, without repeating the menu along the way.</span></p></li><li><h3><span lang="es">Un sitio completo</span><span lang="en">A complete site</span></h3><p><span lang="es">Das una dirección y guarda cada página con sus archivos originales, ordenados por secciones.</span><span lang="en">Give it an address and it saves every page with its original files, sorted by section.</span></p></li><li><h3><span lang="es">Guardados por carpetas</span><span lang="en">Saved in folders</span></h3><p><span lang="es">Aparta archivos por temas, con su autor, etiquetas y notas, y descárgalos cuando quieras.</span><span lang="en">Set files aside by topic, with author, tags and notes, and download them whenever you want.</span></p></li><li><h3><span lang="es">Voz a texto</span><span lang="en">Speech to text</span></h3><p><span lang="es">Transcribe vídeos en tu equipo y busca dentro de lo que se dice.</span><span lang="en">Transcribe videos on your computer and search what is said.</span></p></li></ul></section>
+
+<section id="install" tabindex="-1" style="outline:none"><div class="cabeza"><h2><span lang="es">Instalar</span><span lang="en">Install</span></h2><p><span lang="es">Unos minutos, una sola vez.</span><span lang="en">A few minutes, just once.</span></p></div><ol class="instala"><li><h3><span lang="es">Descarga y descomprime</span><span lang="en">Download and unzip</span></h3><p><span lang="es">Deja la carpeta en un sitio fijo: el navegador la usa desde ahí.</span><span lang="en">Keep the folder somewhere permanent: the browser runs it from there.</span></p></li><li><h3><span lang="es">Activa el modo de desarrollador</span><span lang="en">Turn on Developer mode</span></h3><p><span lang="es">Está en <code>chrome://extensions</code>, o en <code>edge://extensions</code> si usas Edge.</span><span lang="en">It is in <code>chrome://extensions</code>, or <code>edge://extensions</code> on Edge.</span></p></li><li><h3><span lang="es">Carga la carpeta</span><span lang="en">Load the folder</span></h3><p><span lang="es">Pulsa «Cargar descomprimida» y elige la carpeta <code>serapeo</code>.</span><span lang="en">Press “Load unpacked” and choose the <code>serapeo</code> folder.</span></p></li><li><h3><span lang="es">Activa los vídeos</span><span lang="en">Enable videos</span></h3><p><span lang="es">Se abre una pestaña con el instalador ya descargado. Ejecútalo una vez: Serapeo nota cuándo termina. Fotos y documentos funcionan sin él.</span><span lang="en">A tab opens with the installer already downloaded. Run it once: Serapeo notices when it is done. Photos and documents work without it.</span></p></li><li><h3><span lang="es">Abre el panel</span><span lang="en">Open the panel</span></h3><p><span lang="es">Con el icono o con <code>Alt+Shift+A</code>.</span><span lang="en">With the icon or <code>Alt+Shift+A</code>.</span></p></li></ol></section>
+
+<section><div class="cabeza"><h2><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></h2></div><details name="antes"><summary><h3><span lang="es">Qué no baja</span><span lang="en">What it can’t download</span></h3></summary><p><span lang="es">Vídeos con DRM como los de Netflix o Disney+, emisiones en directo, páginas que un sitio tapa a quien no paga y documentos cuyo dueño desactivó la descarga.</span><span lang="en">DRM-protected videos such as Netflix or Disney+, live broadcasts, pages a site covers unless you pay, and documents whose owner turned downloads off.</span></p></details><details name="antes"><summary><h3><span lang="es">Si no hay original</span><span lang="en">When there is no original</span></h3></summary><p><span lang="es">A veces la web solo tiene la copia. Entonces guarda la mejor que exista, y la ficha no tacha nada.</span><span lang="en">Sometimes the site only has the copy. Then it saves the best one there is, and the record strikes nothing out.</span></p></details><details name="antes"><summary><h3><span lang="es">El PDF de un visor</span><span lang="en">A viewer’s PDF</span></h3></summary><p><span lang="es">El de Scribd se hace con la imagen de cada página más su texto. Se lee y se busca bien, aunque no es el archivo que subió el autor.</span><span lang="en">The Scribd one is made from each page’s image plus its text. It reads and searches well, but it is not the file the author uploaded.</span></p></details><details name="antes"><summary><h3><span lang="es">Linux, macOS y Windows</span><span lang="en">Linux, macOS and Windows</span></h3></summary><p><span lang="es">El motor de vídeo se instala en los tres, en tu carpeta de usuario.</span><span lang="en">The video engine installs on all three, inside your user folder.</span></p></details><details name="antes"><summary><h3><span lang="es">Los botones sobre la página</span><span lang="en">The buttons over the page</span></h3></summary><p><span lang="es">Al abrir un documento sale uno abajo a la derecha, que se aparta de los avisos del sitio. Sobre fotos y vídeos salen al pasar el ratón. Todos se apagan en Ajustes.</span><span lang="en">When you open a document, one shows at the bottom right and moves out of the way of the site’s notices. Over photos and videos they show on hover. All can be turned off in Settings.</span></p></details><details name="antes"><summary><h3><span lang="es">Tus datos</span><span lang="en">Your data</span></h3></summary><p><span lang="es"><a href="privacy/">Política de privacidad</a>. Serapeo no tiene servidor ni analítica: las descargas van directas del sitio a tu equipo.</span><span lang="en"><a href="privacy/?lang=en">Privacy policy</a>. Serapeo has no server and no analytics: downloads go straight from the site to your computer.</span></p></details><details name="antes"><summary><h3><span lang="es">Uso responsable</span><span lang="en">Fair use</span></h3></summary><p><span lang="es">Guarda solo lo que tengas derecho a guardar y respeta las normas de cada sitio. El panel está en español.</span><span lang="en">Save only what you have the right to save, and follow each site’s rules. The panel is in Spanish for now.</span></p></details></section>
+</main>
+
+<section class="cierre">
+  <h2><span lang="es">El original es tuyo.</span><span lang="en">The original is yours.</span></h2>
+  <div class="botones"><a class="boton claro" href="https://github.com/eyverode/serapeo/releases/latest/download/serapeo.zip" data-descarga><span lang="es">Descargar Serapeo</span><span lang="en">Download Serapeo</span></a><a class="boton hueco" href="https://github.com/eyverode/serapeo"><span lang="es">Ver el código</span><span lang="en">View the source code</span></a><a class="boton hueco" href="https://github.com/eyverode/serapeo/issues"><span lang="es">Avisar de un error</span><span lang="en">Report a bug</span></a></div>
+  <div class="marca" aria-hidden="true"><svg class="s" viewBox="0 0 3958 916"><g transform="translate(-81.6 -75.3) scale(8.3659)" fill="none" stroke-width="21"><path stroke="currentColor" d="M86 19.5H35.5a15.25 15.25 0 0 0 0 30.5H51"/><path stroke="var(--sello)" d="M49 50h15.5a15.25 15.25 0 0 1 0 30.5H14"/></g><path transform="translate(679.5 686.0)" fill="currentColor" d="M320.3 12Q230.4 12 167 -17.5Q103.7 -47 70.5 -108Q37.4 -169 37.4 -263.5Q37.4 -357.5 70.3 -418.2Q103.2 -479 164.9 -509Q226.6 -539.1 313.8 -539.1Q400.2 -539.1 459.8 -510Q519.5 -481 550.3 -420.9Q581.2 -360.8 581.2 -266.3V-231.4H202.6Q203.5 -189.4 215.1 -160Q226.8 -130.6 252.1 -115.7Q277.4 -100.8 318.6 -100.8Q343.8 -100.8 363 -106.8Q382.2 -112.8 395.3 -124.3Q408.4 -135.7 415 -152Q421.6 -168.2 421.6 -188.3H581.2Q581.2 -140 563.5 -102.4Q545.7 -64.9 511.7 -39.5Q477.8 -14.2 429.6 -1.1Q381.3 12 320.3 12ZM204 -321.7H414Q414 -348.2 407.3 -367.7Q400.7 -387.1 388.2 -400.2Q375.8 -413.3 358.2 -419.6Q340.5 -425.8 318.2 -425.8Q282.4 -425.8 258.4 -413.9Q234.3 -402 221.4 -379Q208.5 -356.1 204 -321.7ZM631.3 0V-527.1H766.4L778.1 -445.7H785.1Q796.7 -473.4 814.5 -494.7Q832.2 -515.9 857.4 -527.8Q882.6 -539.6 913.9 -539.6Q932.1 -539.6 947 -536.1Q961.8 -532.5 968.8 -529V-385.7H917.2Q885.6 -385.7 862.4 -377.2Q839.2 -368.7 824.4 -351.6Q809.5 -334.4 802.3 -309.3Q795.1 -284.2 795.1 -251.4V0ZM1134.7 12Q1102.4 12 1070.9 5.4Q1039.4 -1.2 1013.7 -17.5Q988 -33.9 972.9 -62.8Q957.8 -91.8 957.8 -136Q957.8 -192.7 982.1 -229Q1006.4 -265.3 1051.8 -285.6Q1097.2 -305.8 1161.5 -313.8Q1225.8 -321.7 1305.9 -321.7V-355.5Q1305.9 -377.9 1297 -393.5Q1288.1 -409 1270.4 -417.6Q1252.8 -426.2 1223.9 -426.2Q1197.8 -426.2 1178.4 -420Q1159 -413.7 1149.1 -402.3Q1139.2 -390.9 1139.2 -374.8V-366.2H978.8Q977.8 -370.7 977.8 -374.6Q977.8 -378.5 977.8 -383.8Q977.8 -431 1007.3 -465.9Q1036.7 -500.8 1092.1 -520Q1147.4 -539.1 1225.1 -539.1Q1297.6 -539.1 1352.6 -521.3Q1407.5 -503.4 1438.6 -466.2Q1469.8 -428.9 1469.8 -369.4V-144.2Q1469.8 -126.8 1479.1 -116.9Q1488.5 -107 1503.1 -107H1537.3V-6.2Q1526.2 -0.5 1502.6 5.5Q1479 11.5 1446.1 11.5Q1412.5 11.5 1386.8 3.3Q1361.2 -4.9 1344.7 -20.4Q1328.3 -35.8 1321.7 -56.7H1315.2Q1296 -36.8 1270.3 -21.1Q1244.7 -5.5 1211.3 3.3Q1177.9 12 1134.7 12ZM1195.6 -101Q1219.6 -101 1239.9 -108.1Q1260.1 -115.2 1274.8 -127.7Q1289.5 -140.2 1297.7 -158Q1305.9 -175.8 1305.9 -196.9V-232.3Q1248.8 -232.3 1207.7 -224.2Q1166.6 -216.1 1144.8 -199.3Q1123 -182.5 1123 -155.6Q1123 -136.5 1132.4 -124.4Q1141.7 -112.2 1158.1 -106.6Q1174.5 -101 1195.6 -101ZM1554.8 186V-527.1H1689L1702.8 -454.4H1709.8Q1736.9 -498.6 1778.3 -518.9Q1819.8 -539.1 1870.8 -539.1Q1938.5 -539.1 1986.9 -509.3Q2035.3 -479.5 2061.3 -418.2Q2087.4 -356.9 2087.4 -262.5Q2087.4 -169.6 2061.1 -108.6Q2034.8 -47.6 1986.9 -17.8Q1939 12 1874 12Q1842.3 12 1814.2 5.1Q1786.1 -1.8 1763.7 -16.7Q1741.2 -31.6 1725.2 -53.9H1718.7V186ZM1819.7 -115.8Q1857.1 -115.8 1879.6 -130.9Q1902 -145.9 1911.8 -174.9Q1921.7 -203.8 1921.7 -245.8V-281Q1921.7 -323.4 1911.8 -352.5Q1902 -381.7 1879.6 -396.5Q1857.1 -411.3 1819.7 -411.3Q1784.2 -411.3 1761.5 -394.4Q1738.8 -377.6 1728.2 -347.1Q1717.6 -316.6 1717.6 -275.5V-252.1Q1717.6 -221.8 1723.5 -196.7Q1729.4 -171.7 1741.7 -153.7Q1754.1 -135.7 1773.6 -125.7Q1793.1 -115.8 1819.7 -115.8ZM2395.3 12Q2305.4 12 2242 -17.5Q2178.7 -47 2145.5 -108Q2112.4 -169 2112.4 -263.5Q2112.4 -357.5 2145.3 -418.2Q2178.2 -479 2239.9 -509Q2301.6 -539.1 2388.8 -539.1Q2475.2 -539.1 2534.8 -510Q2594.5 -481 2625.3 -420.9Q2656.2 -360.8 2656.2 -266.3V-231.4H2277.6Q2278.5 -189.4 2290.1 -160Q2301.8 -130.6 2327.1 -115.7Q2352.4 -100.8 2393.6 -100.8Q2418.8 -100.8 2438 -106.8Q2457.2 -112.8 2470.3 -124.3Q2483.4 -135.7 2490 -152Q2496.6 -168.2 2496.6 -188.3H2656.2Q2656.2 -140 2638.5 -102.4Q2620.7 -64.9 2586.7 -39.5Q2552.8 -14.2 2504.6 -1.1Q2456.3 12 2395.3 12ZM2279 -321.7H2489Q2489 -348.2 2482.3 -367.7Q2475.7 -387.1 2463.2 -400.2Q2450.8 -413.3 2433.2 -419.6Q2415.5 -425.8 2393.2 -425.8Q2357.4 -425.8 2333.4 -413.9Q2309.3 -402 2296.4 -379Q2283.5 -356.1 2279 -321.7ZM2961.5 12Q2873.3 12 2810.7 -18Q2748.1 -48.1 2714.7 -109.4Q2681.4 -170.6 2681.4 -263.5Q2681.4 -357.5 2714.7 -418.2Q2748.1 -479 2810.7 -509Q2873.3 -539.1 2961.5 -539.1Q3050.1 -539.1 3112.8 -509Q3175.4 -479 3208.8 -418.2Q3242.1 -357.5 3242.1 -263.5Q3242.1 -170.6 3208.8 -109.4Q3175.4 -48.1 3112.8 -18Q3050.1 12 2961.5 12ZM2961.5 -107Q3002.4 -107 3027.8 -122.8Q3053.3 -138.6 3064.9 -169.3Q3076.5 -200 3076.5 -244.6V-282Q3076.5 -326.5 3064.9 -357.5Q3053.3 -388.5 3027.8 -404.3Q3002.4 -420.1 2961.5 -420.1Q2920.5 -420.1 2895.4 -404.3Q2870.2 -388.5 2858.6 -357.5Q2847 -326.5 2847 -282V-244.6Q2847 -200 2858.6 -169.3Q2870.2 -138.6 2895.4 -122.8Q2920.5 -107 2961.5 -107Z"/></svg></div>
+  <footer><span><span lang="es">Hecho por</span><span lang="en">Made by</span> <a href="https://eyver.top/">eyverode</a></span><a class="abre" href="credits"><span lang="es">Créditos</span><span lang="en">Credits</span></a><a href="privacy/"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a></footer>
+</section>
+
+<dialog id="credits" aria-labelledby="credits-title"><div class="hoja">
+  <header><h2 id="credits-title"><span lang="es">Créditos</span><span lang="en">Credits</span></h2><form method="dialog"><button aria-label="Cerrar / Close" autofocus>×</button></form><noscript><a href="#_" aria-label="Cerrar / Close">×</a></noscript></header>
+  <div class="cuerpo" tabindex="-1">
+    <section><h3><span lang="es">Imágenes de las fichas</span><span lang="en">Images in the records</span></h3><p><span lang="es">Todas en dominio público o CC0. «Más usados» cuenta los artículos de Wikimedia que usan cada archivo, a 23 de diciembre de 2026.</span><span lang="en">All public domain or CC0. “Most used” counts the Wikimedia articles using each file, as of 23 December 2026.</span></p><ul class="obras">
+          <li><img src="assets/muro/webb.webp" alt="" width="44" height="44" loading="lazy"><span><b>James Webb Primary Mirror</b> NASA/MSFC/David Higginbotham</span></li>
+          <li><img src="assets/muro/tilos.webp" alt="" width="44" height="44" loading="lazy"><span><b>Les Tilleuls à Poissy</b> Claude Monet</span></li>
+          <li><img src="assets/muro/pluton.webp" alt="" width="44" height="44" loading="lazy"><span><b>Pluto-01 Stern 03 Pluto Color TXT</b> NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute</span></li>
+          <li><img src="assets/muro/flor.webp" alt="" width="44" height="44" loading="lazy"><span><b>Mature flower diagram</b> Mariana Ruiz LadyofHats</span></li>
+          <li><img src="assets/muro/columbia.webp" alt="" width="44" height="44" loading="lazy"><span><b>Space Shuttle Columbia launching</b> NASA</span></li>
+          <li><img src="assets/muro/teseracto.webp" alt="" width="44" height="44" loading="lazy"><span><b>8-cell-simple</b> JasonHise at English Wikipedia</span></li>
+          <li><img src="assets/muro/sol.webp" alt="" width="44" height="44" loading="lazy"><span><b>The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819</b> NASA/SDO (AIA)</span></li>
+          <li><img src="assets/muro/ciudades.webp" alt="" width="44" height="44" loading="lazy"><span><b>Earth's City Lights by DMSP, 1994-1995 (large)</b> Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; Image: Craig Mayhew and Robert Simmon/NASA GSFC</span></li>
+          <li><img src="assets/muro/nieve.webp" alt="" width="44" height="44" loading="lazy"><span><b>Snow crystals 2b</b> Electron and Confocal Microscopy Laboratory, Agricultural Research Service, U. S. Department of Agriculture</span></li>
+          <li><img src="assets/muro/fuegos.webp" alt="" width="44" height="44" loading="lazy"><span><b>NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image</b> NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team</span></li>
+          <li><img src="assets/muro/emir.webp" alt="" width="44" height="44" loading="lazy"><span><b>Prokudin-Gorskii-19-v2</b> Sergei Prokudin-Gorskii</span></li>
+          <li><img src="assets/muro/libracion.webp" alt="" width="44" height="44" loading="lazy"><span><b>Lunar libration with phase2</b> Tomruen</span></li>
+          <li><img src="assets/muro/luna.webp" alt="" width="44" height="44" loading="lazy"><span><b>A New View of the Moon</b> NASA</span></li>
+          <li><img src="assets/muro/mandelbrot.webp" alt="" width="44" height="44" loading="lazy"><span><b>Mandelbrot Set Image 94</b> Aokoroko</span></li>
+          <li><img src="assets/muro/machu.webp" alt="" width="44" height="44" loading="lazy"><span><b>Machu Picchu</b> Hiram Bingham III</span></li>
+          <li><img src="assets/muro/mapa.webp" alt="" width="44" height="44" loading="lazy"><span><b>Nueva Esparta Mapa Vial</b> Wilfredo Rodríguez (Wilfredor)</span></li>
+          <li><img src="assets/muro/aldrin.webp" alt="" width="44" height="44" loading="lazy"><span><b>Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927</b> Neil Armstrong</span></li>
+          <li><img src="assets/muro/saturno.webp" alt="" width="44" height="44" loading="lazy"><span><b>PIA17218 – A Farewell to Saturn, Brightened Version</b> NASA / JPL-Caltech / Space Science Institute</span></li>
+        </ul></section>
+    <section><h3><span lang="es">Capturas</span><span lang="en">Screenshots</span></h3><p><span lang="es">Páginas públicas: Wikipedia (pavo real de Wilfredo Rodríguez, CC0), YouTube (canal de Blender Foundation) y una carpeta pública de Google Drive del proyecto gdown.</span><span lang="en">Public pages: Wikipedia (peacock by Wilfredo Rodríguez, CC0), YouTube (the Blender Foundation channel) and a public Google Drive folder from the gdown project.</span></p></section>
+    <section><h3><span lang="es">Mediciones</span><span lang="en">Measurements</span></h3><p><span lang="es">Hechas el 30 de diciembre de 2026 en un portátil con Windows 11 y Edge, desde que arranca el navegador hasta que el archivo está completo.</span><span lang="en">Taken on 30 December 2026 on a Windows 11 laptop with Edge, from browser start until the file is complete.</span></p></section>
+    <section><h3><span lang="es">Tipografía y código</span><span lang="en">Typeface and code</span></h3><ul><li>Archivo, <a href="assets/OFL-archivo.txt">SIL OFL</a></li><li>Liquid Glass <code>svgGlass</code>, <a href="licenses/liquid-glass-MIT.txt">MIT</a></li></ul></section>
+    <section><h3><span lang="es">Avisos</span><span lang="en">Notices</span></h3><p><span lang="es">Serapeo no tiene relación con los sitios que aparecen.</span><span lang="en">Serapeo is not affiliated with the sites shown.</span></p></section>
+  </div>
+</div></dialog>
+
+<script>
+const D = [{"id": "webb", "f": "JPG", "w": 4256, "h": 2832, "mb": 10.1, "usos": 100, "fecha": "2017-11-16", "t": "James Webb Primary Mirror", "a": "NASA/MSFC/David Higginbotham"},
+  {"id": "tilos", "f": "PNG", "w": 2214, "h": 2774, "mb": 11.4, "usos": 53, "fecha": "2015-07-20", "t": "Les Tilleuls à Poissy", "a": "Claude Monet"},
+  {"id": "pluton", "f": "JPG", "w": 8000, "h": 8000, "mb": 29.0, "usos": 358, "fecha": "2022-05-25", "t": "Pluto-01 Stern 03 Pluto Color TXT", "a": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute"},
+  {"id": "flor", "f": "SVG", "w": 739, "h": 427, "mb": 0.1, "usos": 173, "fecha": "2026-01-25", "t": "Mature flower diagram", "a": "Mariana Ruiz LadyofHats"},
+  {"id": "columbia", "f": "JPG", "w": 6084, "h": 6084, "mb": 5.0, "usos": 1106, "fecha": "2019-10-02", "t": "Space Shuttle Columbia launching", "a": "NASA"},
+  {"id": "teseracto", "f": "GIF", "w": 256, "h": 256, "mb": 0.7, "usos": 345, "fecha": "2007-02-27", "t": "8-cell-simple", "a": "JasonHise at English Wikipedia"},
+  {"id": "sol", "f": "JPG", "w": 4044, "h": 3860, "mb": 12.4, "usos": 0, "fecha": "2010-08-31", "t": "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819", "a": "NASA/SDO (AIA)"},
+  {"id": "ciudades", "f": "JPG", "w": 4800, "h": 2400, "mb": 4.2, "usos": 441, "fecha": "2014-04-02", "t": "Earth's City Lights by DMSP, 1994-1995 (large)", "a": "Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; Image: Craig Mayhew and Robert Simmon/NASA GSFC"},
+  {"id": "nieve", "f": "PNG", "w": 2400, "h": 3600, "mb": 10.7, "usos": 108, "fecha": "2005-08-06", "t": "Snow crystals 2b", "a": "Electron and Confocal Microscopy Laboratory, Agricultural Research Service, U. S. Department of Agriculture"},
+  {"id": "fuegos", "f": "JPG", "w": 8919, "h": 6683, "mb": 66.6, "usos": 149, "fecha": "2016-12-07", "t": "NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image", "a": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team"},
+  {"id": "emir", "f": "PNG", "w": 3307, "h": 2859, "mb": 15.1, "usos": 178, "fecha": "2005-04-11", "t": "Prokudin-Gorskii-19-v2", "a": "Sergei Prokudin-Gorskii"},
+  {"id": "libracion", "f": "GIF", "w": 356, "h": 334, "mb": 1.0, "usos": 727, "fecha": "2005-09-16", "t": "Lunar libration with phase2", "a": "Tomruen"},
+  {"id": "luna", "f": "JPG", "w": 5568, "h": 3712, "mb": 1.2, "usos": 8, "fecha": "2026-04-07", "t": "A New View of the Moon", "a": "NASA"},
+  {"id": "mandelbrot", "f": "PNG", "w": 10000, "h": 10000, "mb": 38.3, "usos": 9, "fecha": "2026-05-19", "t": "Mandelbrot Set Image 94", "a": "Aokoroko"},
+  {"id": "machu", "f": "PNG", "w": 3072, "h": 1910, "mb": 6.7, "usos": 65, "fecha": "2024-08-24", "t": "Machu Picchu", "a": "Hiram Bingham III"},
+  {"id": "mapa", "f": "SVG", "w": 3612, "h": 2508, "mb": 1.5, "usos": 73, "fecha": "2016-03-11", "t": "Nueva Esparta Mapa Vial", "a": "Wilfredo Rodríguez (Wilfredor)"},
+  {"id": "aldrin", "f": "JPG", "w": 10569, "h": 12612, "mb": 115.3, "usos": 82, "fecha": "2025-07-28", "t": "Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927", "a": "Neil Armstrong"},
+  {"id": "saturno", "f": "JPG", "w": 6000, "h": 2500, "mb": 2.2, "usos": 25, "fecha": "2018-02-20", "t": "PIA17218 – A Farewell to Saturn, Brightened Version", "a": "NASA / JPL-Caltech / Space Science Institute"}]
+const raiz = document.documentElement, $ = (s) => document.querySelector(s), es = () => raiz.lang === 'es'
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const formatos = new Set(), elegidos = new Set(['pluton', 'webb', 'nieve'])
+let orden = 'pagina'
+const num = (n, d = 0) => n.toLocaleString(raiz.lang, { minimumFractionDigits: d, maximumFractionDigits: d })
+const dato = (d) => [d.f, `${num(d.mb, 1)} MB`, orden === 'usos' ? (es() ? `${num(d.usos)} artículos` : `${num(d.usos)} articles`) : orden === 'fecha' ? new Date(d.fecha + 'T12:00').toLocaleDateString(raiz.lang, { month: 'short', year: 'numeric' }) : ''].filter(Boolean).join(' · ')
+const visibles = () => {
+  const v = D.filter((d) => !formatos.size || formatos.has(d.f))
+  return orden === 'pagina' ? v : v.sort((a, b) => (b[orden] > a[orden] ? 1 : -1))
+}
+const nuevo = (tag, clase, texto = '') => Object.assign(document.createElement(tag), { className: clase, textContent: texto })
+const piezas = new Map(D.map((d) => {
+  const li = document.createElement('li'), b = nuevo('button', ''), i = new Image(), txt = nuevo('span', ''), m = nuevo('span', 'm'), copia = nuevo('s', '')
+  b.type = 'button'
+  // Lo tachado es de verdad lo que mide la copia que enseña esta página.
+  i.onload = () => { if (i.naturalWidth < d.w) copia.textContent = `${i.naturalWidth} × ${i.naturalHeight}` }
+  Object.assign(i, { src: `assets/muro/${d.id}.webp`, alt: '', width: 84, height: 94 })
+  m.append(copia, nuevo('b', '', `${d.w} × ${d.h}`))
+  txt.append(nuevo('span', 'n', d.t), m, nuevo('span', 'o')); b.append(i, txt, nuevo('span', 'marcado')); li.append(b)
+  b.onclick = () => { elegidos.has(d.id) ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
+  return [d.id, li]
+}))
+function cifras() {
+  const v = visibles(), m = v.filter((d) => elegidos.has(d.id)), mb = m.reduce((s, d) => s + d.mb, 0), todo = m.length === v.length
+  for (const [id, li] of piezas) li.firstChild.setAttribute('aria-pressed', elegidos.has(id))
+  $('#suma').innerHTML = es() ? `<strong>${m.length} de ${v.length}</strong> originales, ${num(mb, 1)} MB` : `<strong>${m.length} of ${v.length}</strong> originals, ${num(mb, 1)} MB`
+  $('#todos').textContent = es() ? (todo ? 'Quitar todos' : `Elegir los ${v.length}`) : (todo ? 'Clear all' : `Select all ${v.length}`)
+}
+function pinta(mueve) {
+  const antes = new Map([...piezas].filter(([, li]) => li.isConnected).map(([id, li]) => [id, li.getBoundingClientRect()])), v = visibles()
+  $('#galeria').replaceChildren(...v.map((d) => { const li = piezas.get(d.id); li.querySelector('.o').textContent = dato(d); return li }))
+  if (mueve && !quieto) for (const d of v) {
+    const li = piezas.get(d.id), a = antes.get(d.id), z = li.getBoundingClientRect()
+    li.animate(a ? [{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' })
+  }
+  for (const b of $('#fichas').children) b.setAttribute('aria-pressed', formatos.has(b.dataset.f))
+  for (const b of $('#orden').children) b.setAttribute('aria-pressed', b.dataset.o === orden)
+  cifras()
+}
+for (const f of ['JPG', 'PNG', 'SVG', 'GIF']) {
+  const b = nuevo('button', '')
+  b.type = 'button'; b.dataset.f = f; b.append(f, nuevo('span', '', D.filter((d) => d.f === f).length))
+  b.onclick = () => { formatos.has(f) ? formatos.delete(f) : formatos.add(f); pinta(true) }
+  $('#fichas').append(b)
+}
+for (const b of $('#orden').children) b.onclick = () => { orden = b.dataset.o; pinta(true) }
+$('#todos').onclick = () => { const v = visibles(), todo = v.every((d) => elegidos.has(d.id)); for (const d of v) todo ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
+$('#cambia').onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorage.setItem('serapeo-idioma', raiz.lang) } catch {} ; pinta() }
+
+const tabs = [...document.querySelectorAll('[role=tab]')]
+function abreTab(t, foco) {
+  for (const x of tabs) { const si = x === t; x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !si }
+  if (foco) t.focus()
+}
+tabs.forEach((t, n) => {
+  t.onclick = () => abreTab(t)
+  t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); abreTab(tabs[(n + d + tabs.length) % tabs.length], true) } }
+})
+
+// La copia y el original: el tirador va solo una vez; al primer toque manda la persona.
+const lamina = $('.lamina'), tirador = lamina.querySelector('input'), corre = (x) => { tirador.value = x; lamina.style.setProperty('--x', x + '%') }
+let suelto = quieto
+tirador.oninput = () => { suelto = true; corre(tirador.value) }
+lamina.querySelector('.vista').onpointermove = (e) => { if (e.pointerType !== 'mouse') return; suelto = true; const r = e.currentTarget.getBoundingClientRect(); corre((e.clientX - r.left) / r.width * 100) }
+if (!quieto) {
+  const puntos = [100, 100, 14, 62], T = 3400
+  let t0
+  requestAnimationFrame(function paso(t) {
+    if (suelto) return
+    const p = Math.min(1, (t - (t0 ??= t)) / T) * 3, n = Math.min(2, Math.floor(p)), f = p - n
+    corre(puntos[n] + (puntos[n + 1] - puntos[n]) * f * f * (3 - 2 * f))
+    if (p < 3) requestAnimationFrame(paso)
+  })
+}
+
+// Quien descarga necesita los pasos justo después.
+const ir = (id, behavior = quieto ? 'auto' : 'smooth') => { const s = document.getElementById(id); s.scrollIntoView({ behavior }); s.focus({ preventScroll: true }) }
+for (const a of document.querySelectorAll('[data-descarga]')) a.addEventListener('click', () => ir('install'))
+const creditos = $('#credits'), enlace = $('.abre')
+const abre = () => { if (!creditos.open) { creditos.showModal(); $('#credits .cuerpo').scrollTop = 0 } }
+creditos.onclick = (e) => { if (e.target === creditos) creditos.close() }
+creditos.addEventListener('close', () => {
+  if (ruta() === 'credits') history.state?.dentro ? history.back() : history.replaceState(null, '', './')
+  enlace.focus({ preventScroll: true })
+})
+// Rutas limpias (/serapeo/try), nunca «#»: cada una tiene su .html, que trae aquí a quien entra directo o recarga.
+const RUTAS = ['documents', 'try', 'install', 'credits'], ruta = () => location.pathname.split('/').pop()
+for (const a of document.querySelectorAll('[data-ir],.abre')) a.onclick = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return // pestaña o ventana nueva: lo hace el navegador
+  e.preventDefault()
+  if (a.href !== location.href) history.pushState({ dentro: true }, '', a.href)
+  a === enlace ? abre() : ir(ruta())
+}
+addEventListener('popstate', () => { ruta() === 'credits' ? abre() : creditos.close() })
+const entra = () => {
+  let id = location.hash.slice(1)
+  try { id = sessionStorage.serapeoRuta || id; sessionStorage.removeItem('serapeoRuta') } catch {}
+  if (!RUTAS.includes(id)) return
+  history.replaceState(null, '', id)
+  id === 'credits' ? abre() : ir(id, 'instant')
+}
+pinta()
+addEventListener('hashchange', entra); entra()
+</script>
+<script src="assets/vidrio.js"></script>
+<script src="assets/autoplay.js" data-acento="#a9baff" data-icono="#ffffff" data-fondo="#0b1333" defer></script>
+</body>
+</html>

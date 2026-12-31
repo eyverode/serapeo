@@ -1,0 +1,23 @@
+/* Sobre panel.css: los mismos colores, en una página ancha. */
+body { overflow-y: auto; }
+main { width: min(720px, 100%); margin: 0 auto; padding: 40px 20px 64px; overflow: visible; }
+h1 { font: 800 44px/1 var(--texto); letter-spacing: -.035em; }
+h1 + p { max-width: 60ch; margin: 14px 0 28px; }
+form { display: grid; gap: 18px; }
+form > label, legend { font-size: 13px; font-weight: 600; }
+#url { width: 100%; min-height: 52px; margin-top: -10px; padding: 0 18px; border: 1px solid var(--linea); border-radius: 14px; background: var(--bloque); color: inherit; font: 400 17px var(--texto); }
+fieldset { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
+legend { margin-bottom: 8px; }
+fieldset label { cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: grid; place-items: center; min-width: 56px; min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--bloque); font-weight: 600; }
+fieldset :checked + span { background: var(--activo); color: var(--sobre-activo); }
+fieldset :focus-visible + span { outline: 2px solid var(--enlace); outline-offset: 2px; }
+fieldset:disabled { opacity: .5; }
+.parar { background: var(--bloque); color: var(--tinta); }
+#estado { margin-top: 20px; font-size: 15px; }
+#paginas { margin-top: 12px; list-style: none; }
+#paginas li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 8px; padding: 12px 0; border-top: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+#paginas b { overflow-wrap: anywhere; font-weight: 600; }
+#paginas small { grid-column: 2; font-size: 13px; color: var(--gris); }
+#paginas .mal small { color: var(--enlace); }

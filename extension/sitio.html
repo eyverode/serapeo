@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sitio entero · Serapeo</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="sitio.css">
+</head>
+<body>
+  <header class="header"><span class="marca"><img src="iconos/serapeo.svg" alt="" width="24" height="24"><span class="logo">Serapeo</span></span></header>
+  <main>
+    <h1>Sitio entero</h1>
+    <p class="muted">Pega la dirección de partida. Serapeo abre cada sección en una ventana, la baja hasta el final y guarda un ZIP por página con su captura y sus archivos originales, ordenados por secciones.</p>
+    <form id="form">
+      <label for="url">Dirección</label>
+      <input id="url" type="text" inputmode="url" required autocomplete="off" spellcheck="false" placeholder="apple.com">
+      <fieldset><legend>Páginas, como máximo</legend>
+        <label><input type="radio" name="tope" value="1"><span>Solo esta</span></label>
+        <label><input type="radio" name="tope" value="12" checked><span>12</span></label>
+        <label><input type="radio" name="tope" value="25"><span>25</span></label>
+        <label><input type="radio" name="tope" value="50"><span>50</span></label>
+      </fieldset>
+      <fieldset><legend>Captura</legend>
+        <label><input type="radio" name="formato" value="png" checked><span>PNG</span></label>
+        <label><input type="radio" name="formato" value="jpg"><span>JPG</span></label>
+        <label><input type="radio" name="formato" value="pdf"><span>PDF</span></label>
+      </fieldset>
+      <button class="btn" id="empezar">Descargar el sitio</button>
+      <button type="button" class="btn parar" id="parar" hidden>Parar</button>
+    </form>
+    <p id="estado" aria-live="polite"></p>
+    <ol id="paginas"></ol>
+  </main>
+  <script src="medios.js"></script>
+  <script src="zip.js"></script>
+  <script src="captura.js"></script>
+  <script src="sitio.js"></script>
+</body>
+</html>
