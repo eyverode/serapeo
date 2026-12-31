@@ -68,10 +68,10 @@ Serapeo는 **사이드 패널**이 있는 Chrome 확장 프로그램입니다. �
 - **기록**: 각 타일에는 페이지가 보여 주던 것이 취소선으로, 그 뒤의 원본이 용량과 함께 표시됩니다: ~~330×385~~ **2369×2762**. 격자 버튼을 누르면 큰 섬네일로 바뀝니다.
 - **페이지 전체**(*Cargar más → Toda la página*): Serapeo가 대신 끝까지 스크롤하거나, 사용자가 스크롤하는 동안 지나가는 것을, 사이트가 페이지에서 지워도 기억합니다. 그런 다음 **Descargar**로 전부 저장합니다.
 - **릴스, Shorts, 동영상**(*Cargar más*): 프로필, 프로필의 릴스 탭, 사이트 자체의 릴스 피드에서 최신 50, 100, 200, 500개 또는 페이지 전체를 불러옵니다. 그런 다음 조회수, 좋아요, 날짜, 길이로 정렬하고 *Duración*으로 원하는 범위만 남깁니다. Instagram, TikTok, YouTube, X, Facebook, Threads, Pinterest에서 사용할 수 있습니다.
-- **필터**: En pantalla · Todo(전체) · Fotos · GIF · Vídeo · Documentos. **Filtrar**를 누르면 정렬, 날짜, 조회수, 길이와 함께, 페이지에서 찾은 형식(JPG, PNG, WebP, SVG, MP4…)마다 버튼이 하나씩 나옵니다. 하나 또는 여러 개를 선택하세요. 숨겨진 미디어는 *Todo*에서만 표시됩니다.
+- **필터**: En pantalla · Todo(전체) · Fotos · GIF · Vídeo · Documentos. **Filtrar**를 누르면 정렬, 날짜, 조회수, 길이와 함께, 페이지에서 찾은 형식(JPG, PNG, WebP, SVG, MP4…)마다 버튼이 하나씩 나옵니다. 하나 또는 여러 개를 선택하세요. 숨겨진 미디어는 *Todo*에서만 표시됩니다. 탭마다 몇 개인지 표시됩니다.
 - **정렬**(*Orden*): 조회수, 좋아요, 댓글, 공유, 저장이 많은 순, 작성자의 평소 수치를 웃도는 순, 최신순, 오래된 순, 큰 순. **Fecha**는 특정 기간만 남깁니다. 페이지에 데이터가 있는 정렬만 선택할 수 있습니다. 정렬을 켜면 파일에 순위대로 번호가 붙습니다.
 - **크게 미리보기**: 여기나 **Guardados**에서 타일에 포인터를 올리면 전체를 크게 볼 수 있습니다. 동영상으로 이어지는 항목이면 최대 720p로 소리 없이 동영상이 재생됩니다. 열어 둔 동영상은 패널 안에서 바로 재생됩니다. 사이트가 거부하면 섬네일이 그대로 남습니다. 파일 자체가 아닌 페이지는 엔진이 필요합니다.
-- **선택**: 원하는 타일의 동그라미에 체크하고 <b>Descargar (N)</b>을 누르세요. 타일의 <b>↓</b>는 그 항목만 다운로드합니다. **Elegir**는 열려 있는 것, 전부, 동영상만, 이미지만, 선택 해제를 클릭 한 번으로 처리합니다. 다른 동그라미를 **Shift + 클릭**하면 그 사이의 모든 항목에 똑같이 적용됩니다.
+- **선택**: 원하는 타일의 동그라미에 체크하고 <b>Descargar (N)</b>을 누르세요. 타일의 <b>↓</b>는 그 항목만 다운로드합니다. **Elegir**는 열려 있는 것, 전부, 동영상만, 이미지만, 선택 해제를 클릭 한 번으로 처리합니다. 다른 동그라미를 **Shift + 클릭**하면 그 사이의 모든 항목에 똑같이 적용됩니다. **Elegir todo**(또는 `Ctrl+A`)는 탭 전체를 선택하고, 선택한 것이 없으면 버튼이 **Descargar todo (N)** 로 바뀝니다. *Fotos*, *GIF*, *Documentos*에서는 ZIP 하나로 받을지 낱개로 받을지 고릅니다.
 - **내 선택 항목**: **Ver elegidos**는 체크한 것만 보여 주어 일부를 뺄 수 있고, **Quitar todos**는 모두 해제하며, **Guardar en**은 기존 폴더나 새 폴더에 보관해 나중에 주제별로 다운로드할 수 있게 합니다. 이미 다운로드했거나 저장한 항목에는 작은 아이콘이 붙으며, 나중에 다시 방문해도 표시됩니다.
 - **페이지에서 찾기**: 타일을 클릭하면 페이지가 해당 파일까지 스크롤해 테두리를 표시합니다. 사이트가 이미 내려 버린 파일이어도 됩니다. 화살표 버튼을 누르면 맨 위로 돌아갑니다.
 - **새로 고침**: 탭을 바꾸거나, URL이 바뀌거나, 포인터가 패널로 돌아오면 패널이 알아서 다시 읽습니다. <b>↻</b>는 강제로 다시 읽습니다.
@@ -81,17 +81,18 @@ Serapeo는 **사이드 패널**이 있는 Chrome 확장 프로그램입니다. �
 - **어떤 문서를 열었는지 알아냅니다.** Google Docs, Sheets, Slides 파일, Drive 파일, Scribd나 SlideShare 뷰어, Dropbox, SharePoint, arXiv, GitHub의 파일, PDF에서는 페이지 오른쪽 아래와 패널 하단에 **Descargar** 버튼이 나타납니다. 쿠키 알림은 알아서 피하며, ×를 누르면 그 문서에서는 숨겨집니다.
 - **Google Docs, Sheets, Slides**는 원하는 형식으로 받습니다. 파일에 따라 PDF, DOCX, ODT, EPUB, TXT, Markdown, RTF, XLSX, CSV, ODS, PPTX를 지원합니다. 마지막 선택을 기억합니다.
 - **Drive 폴더**: *Documentos* 탭에 폴더에 보이는 항목이 나열되며, 체크한 파일을 ZIP 하나로 다운로드합니다.
-- **Scribd**: 뷰어가 보여 주는 모든 페이지로 PDF를 만들며, 텍스트를 검색하고 복사할 수 있습니다. 사이트가 가린 페이지는 빠지고, 몇 페이지인지 알려 줍니다. 실제 실행에서 59쪽 설명서는 51초가 걸렸고 3.7 MB였습니다.
-- **SlideShare**: 모든 슬라이드를 큰 크기로 PDF 하나에 담습니다. 슬라이드 85장짜리 자료는 21초가 걸렸습니다.
+- **Scribd**: 뷰어가 보여 주는 모든 페이지를 검색과 복사가 되는 PDF, 이미지 ZIP 또는 텍스트로 저장합니다. `1-5, 8`처럼 페이지를 고르거나 전부 받을 수 있습니다. 사이트가 가린 페이지는 빠지고, 몇 페이지인지 알려 줍니다.
+- **SlideShare와 Issuu**: 모든 슬라이드나 페이지를 사이트가 보여 주는 가장 큰 크기로 PDF, PPTX 또는 이미지 ZIP에 담습니다. PPTX의 각 슬라이드는 이미지라서 텍스트를 편집할 수 없습니다.
+- **Academia**: 저자가 올린 PDF입니다. 사이트에 로그인되어 있어야 합니다.
 - **파일 링크가 있는 모든 페이지**: PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, CSV, ZIP 등이 *Documentos*에 표시됩니다. 링크가 로그인 페이지로 밝혀지면 문서인 것처럼 저장하지 않고, 패널이 어느 것이 실패했는지 알려 줍니다.
-- **지키는 선**: 소유자가 Drive나 SlideShare에서 다운로드를 꺼 두었다면 Serapeo는 우회하지 않습니다.
+- **지키는 선**: 소유자가 Drive에서 다운로드를 꺼 두었거나 사이트가 페이지를 가렸다면 Serapeo는 우회하지 않습니다. SlideShare에서는 이미 보이는 슬라이드를 저장하며, 작성자의 원본 파일은 아닙니다.
 
 **다운로드**
 - **원본**: 페이지가 `photo?format=webp&w=400` 같은 축소본을 보여 주면 Serapeo는 원본(`photo`)을 요청합니다. 원본이 응답하지 않으면 페이지의 사본을 다운로드합니다. 타일에는 실제 형식이 표시됩니다.
 - **이미지, GIF, 직접 링크 동영상**은 `Downloads/Serapeo/<site>/`에 다운로드됩니다. 여러 파일을 한꺼번에 받으면 ZIP 하나로 옵니다. 이미지는 `srcset`에서 가장 큰 후보를 사용합니다. GIF에는 X가 GIF로 쓰는 mp4 파일이 포함됩니다.
-- **링크 목록**(*Pegar enlaces*, 체인 아이콘): 어떤 사이트의 링크든 원하는 만큼 붙여넣으세요. 선택한 화질로 동영상을 최대 8개까지 동시에 다운로드하고 나머지는 차례를 기다립니다. 중복 링크는 한 번만 세며, 실패한 링크는 상자에 남아 다시 시도할 수 있습니다. Instagram의 사진과 비공개 게시물은 로그인한 상태여야 합니다.
+- **링크 목록**(*Pegar enlaces*, 체인 아이콘): 어떤 사이트의 링크든 원하는 만큼 붙여넣으세요. 선택한 화질로 동영상을 최대 8개까지 동시에 다운로드하고 나머지는 차례를 기다립니다. 중복 링크는 한 번만 세며, 실패한 링크는 상자에 남아 다시 시도할 수 있습니다. Instagram의 사진과 비공개 게시물은 로그인한 상태여야 합니다. 문서 링크도 됩니다: Scribd, SlideShare, Issuu, Academia, Google Docs, Drive, arXiv.
 - **동영상**은 소셜 미디어든 아니든 모든 사이트의 것을 내장 엔진(yt-dlp + ffmpeg)이 처리하며, 브라우저가 알아서 엔진을 시작하고 종료합니다. 직접 링크 파일, HLS와 DASH 스트림, 다른 사이트에서 삽입한 플레이어, YouTube, Instagram, TikTok, X, Facebook, Vimeo, Twitch, Reddit, Pinterest, Threads, Dailymotion을 비롯해 yt-dlp가 아는 사이트의 페이지를 지원합니다. 동영상마다 최대 16개 조각으로 나눠 병렬로 다운로드하고(여러 동영상을 동시에 받을 때는 나눠 쓰며, 동시에 최대 8개) 끝에 합칩니다. 엔진이 열린 동영상과 체크한 동영상을 미리 읽어 두므로 **Descargar**를 누르면 바로 시작합니다. **Instagram**은 로그인 없이 1080p까지 받을 수 있으며, 엔진이 읽지 못하는 것은 브라우저에 로그인된 세션에서 가져옵니다.
-- **화질**(*Calidad*): 기본값은 4K보다 훨씬 빨리 받는 1080p이며, 최고 화질이나 4K부터 360p까지의 상한을 고를 수도 있습니다. 선택은 기억됩니다. 사이트가 AV1을 제공하면 상한을 지정했을 때 AV1을 사용합니다. 해상도는 같고 크기는 절반 정도 이하입니다. *Máxima*는 구형 기기에서도 재생되는 H.264를 우선합니다.
+- **화질**(*Calidad*): 기본값은 사이트가 가진 최고 화질인 *Máxima*입니다. 4K부터 360p까지 상한을 고르면 용량이 작고 더 빨리 받습니다. 선택은 기억됩니다. 사이트가 AV1을 제공하면 상한을 지정했을 때 AV1을 사용합니다. 해상도는 같고 크기는 절반 정도 이하입니다. *Máxima*는 구형 기기에서도 재생되는 H.264를 우선합니다.
 - **오디오만**(*Solo audio*): 열린 동영상에 소리가 있으면 두 번째 버튼으로 오디오만 저장합니다. 사이트가 따로 제공하는 경우에는 영상을 받지 않고 원본 그대로(보통 M4A) 복사합니다. 여러 동영상이나 붙여넣은 링크에도 똑같이 하려면 화질 메뉴에서 *Solo audio*를 선택하세요.
 - **미리 다운로드**(기본 켜짐, Chrome 웹 스토어 버전에서는 꺼짐): 패널이 열려 있으면 엔진이 열린 동영상을 미리 받기 시작하며, 페이지 재생이 끊기지 않도록 적은 연결만 씁니다. **Descargar**를 누르면 남은 부분만 기다리면 됩니다. 다른 동영상을 열거나, 다른 것을 다운로드하거나, 패널을 닫으면 폐기하며, 아무도 요청하지 않으면 400 MB에서 멈춥니다. 동영상을 저장하지 않아도 데이터를 사용하므로, 원치 않으면 *Ajustes → Velocidad*에서 끄세요.
 
@@ -183,6 +184,7 @@ YouTube에서는 음성 버튼으로 크리에이터 자막, 자동 자막, 제�
 | **열려 있는 것 저장** | `Alt+Shift+A`를 누릅니다. 열린 사진이나 동영상은 이미 체크되어 있으므로 **Descargar**를 누릅니다. |
 | **열어 둔 문서 저장** | 페이지 오른쪽 아래의 **Descargar** 버튼을 누릅니다. ▾로 형식을 바꿉니다. |
 | **페이지 전체 저장** | **Cargar más → Toda la página** 다음에 **Descargar**. |
+| **페이지의 문서 모두 저장** | **Documentos** 다음에 **Descargar todo**. |
 | **프로필의 인기 릴스 받기** | 릴스 탭을 열고 **Cargar más**에서 최신 50~500개를 불러온 뒤 **Orden**에서 조회수순으로 정렬합니다. |
 | **링크 목록 다운로드** | 체인 아이콘, **Pegar enlaces**를 누르고 모두 붙여넣습니다. |
 | **소리만 저장** | 다운로드 버튼 옆이나 화질 메뉴의 **Solo audio**. |
@@ -216,7 +218,7 @@ node --test test/
 <details>
 <summary><b>테스트</b></summary>
 
-순수 함수 테스트: `node --test test/`. 엔진: `python test/test_motor.py`. Chromium의 실제 확장 프로그램과 실제 다운로드를 쓰는 종단 간 테스트: `PLAYWRIGHT_DIR=<folder with playwright> node test/e2e.mjs`, `node test/e2e-documentos.mjs`, `node test/e2e-lote.mjs`. 실제 사이트 10곳 대상: `PLAYWRIGHT_DIR=<folder with playwright> node test/sitios.mjs`. 스크린샷: `PLAYWRIGHT_DIR=<folder with playwright> node test/capturas.mjs`. README 이미지는 `node docs/fuente/generar.mjs`로 다시 생성합니다.
+순수 함수 테스트: `node --test test/`. 엔진: `python test/test_motor.py`. Chromium의 실제 확장 프로그램과 실제 다운로드를 쓰는 종단 간 테스트: `PLAYWRIGHT_DIR=<folder with playwright> node test/e2e.mjs`, `node test/e2e-documentos.mjs`, `node test/e2e-elegir.mjs`, `node test/e2e-lote.mjs`. 실제 사이트 10곳 대상: `PLAYWRIGHT_DIR=<folder with playwright> node test/sitios.mjs`. 스크린샷: `PLAYWRIGHT_DIR=<folder with playwright> node test/capturas.mjs`. README 이미지는 `node docs/fuente/generar.mjs`로 다시 생성합니다.
 
 </details>
 
@@ -258,6 +260,7 @@ node --test test/
 | `extension/cosecha.js` | 각 페이지에 상주: 스크롤하며 로드되는 것을 기억하고 각 카드의 수치를 읽음 |
 | `extension/interceptor.js`, `extension/cifras.js` | 소셜 네트워크 6곳에서, 사이트가 이미 받은 응답으로부터 조회수, 좋아요, 날짜, 원본 파일을 읽음 |
 | `extension/zip.js` | 라이브러리 없이 여러 다운로드를 ZIP 하나로 묶음 |
+| `extension/captura.js`, `extension/jpeg.js`, `extension/pptx.js` | 페이지나 뷰어의 각 장을 캡처해 여러 스레드로 압축하고 PDF나 PPTX를 만듦 |
 | `extension/recolector.js` | 페이지에 주입: 열린 미디어를 찾고 모든 항목을 수집 |
 | `extension/fonts/` | Archivo와 그 라이선스 |
 | `extension/iconos/` | `serapeo.svg`와 PNG 아이콘 |
@@ -285,7 +288,7 @@ Serapeum은 알렉산드리아의 도서관 중 하나가 있던 신전이었습
 - 동영상 엔진은 Linux, macOS, Windows의 사용자 폴더에 한 번만 설치합니다. Chrome은 확장 프로그램이 프로그램을 실행하는 것을 허용하지 않으므로 이 단계는 사용자가 해야 합니다. 확장 프로그램이 설치 프로그램을 다운로드하고 설명 페이지를 엽니다. 그전까지 이미지와 GIF는 평소처럼 다운로드되고, 요청한 동영상은 대기합니다. Linux에서는 테스트했으며, macOS와 Windows에서는 아직 테스트하지 않았습니다.
 - DRM으로 보호된 동영상(Netflix, Disney+…), 실시간 방송, 사이트 로그인이 필요한 동영상(Instagram 제외)은 다운로드할 수 없습니다. Vimeo는 이제 많은 동영상에 계정을 요구합니다.
 - Scribd 뷰어에서 만든 PDF는 각 페이지의 이미지와 텍스트로 구성됩니다. 읽기와 검색은 잘 되지만 작성자가 업로드한 파일은 아닙니다. 사이트가 결제해야만 보여 주는 페이지는 절대 드러내지 않습니다.
-- Google Docs, Drive, Scribd, SlideShare, arXiv는 2026년 12월에 로그인하지 않은 상태로 실제 사이트에서 확인했습니다. Dropbox, SharePoint, 비공개 Drive 파일은 확인하지 않았습니다.
+- Google Docs, Drive, Scribd, SlideShare, arXiv는 2026년 12월에 로그인하지 않은 상태로 실제 사이트에서 확인했습니다. Dropbox, SharePoint, 비공개 Drive 파일은 확인하지 않았습니다. Issuu, Academia와 더 빨라진 Scribd·SlideShare 다운로드는 모의 페이지로만 시험했습니다.
 - Chrome은 설정, 웹 스토어, PDF, 새 탭 페이지 같은 일부 페이지의 읽기를 허용하지 않습니다. 패널이 이를 알려 줍니다.
 - Serapeo는 페이지가 로드하지 않는 것은 나열할 수 없습니다. 로그인을 요구하며 멈추는 피드는 거기서 끝납니다. 숨겨진 좋아요 수는 알 수 없는 값으로 남아 맨 뒤에 놓입니다.
 - Instagram, TikTok, X, Facebook, Pinterest의 수치는 로그인한 계정이 아닌 모의 페이지로 테스트했습니다. YouTube, Cosmos, Dribbble, Pinterest 이미지, Wikimedia Commons는 2026년 12월에 실제 사이트에서 확인했습니다.

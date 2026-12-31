@@ -32,7 +32,7 @@ try {
     chrome.runtime.connectNative = () => {
       let oir
       return { disconnect() {}, onDisconnect: { addListener() {} }, onMessage: { addListener: (f) => { oir = f } }, postMessage(m) {
-        if (m.preparar || 'adelantar' in m || m.revelar || m.capacidad) return
+        if (m.preparar || 'adelantar' in m || m.revelar || m.capacidad || /^vista/.test(m.modo)) return // una vista previa no es una descarga
         window.__pedidos.push(m)
         setTimeout(() => { oir({ id: m.id, estado: 'progreso', bytes: 1, total: 2, fase: 'bajando' }); oir(m.url.endsWith('.mp4') || (window.__cerrado && m.url.includes('instagram')) ? { id: m.id, estado: 'error', error: 'x' } : { id: m.id, estado: 'listo', archivos: ['C:/v.mp4'] }) }, 20)
       } }
@@ -104,7 +104,7 @@ try {
   assert.equal(zip.length, directos, 'todo lo elegido dentro del ZIP')
   assert.ok(zip.every(([, t]) => t === png.length), 'cada archivo entero')
   assert.equal(await panel.getAttribute('#barra', 'aria-valuenow'), '100')
-  assert.ok((await pedidosDe(panel)).some((p) => p.url === `${IG}/p/ABC123/` && p.calidad === '1080' && p.varios && p.autor === 'usuario'), 'sin respuesta de Instagram, el reel elegido va al motor')
+  assert.ok((await pedidosDe(panel)).some((p) => p.url === `${IG}/p/ABC123/` && p.calidad === 'max' && p.varios && p.autor === 'usuario'), 'sin respuesta de Instagram, el reel elegido va al motor')
 
   // Uno solo: descarga directa de Chrome con su barra en vivo.
   await panel.locator('#grid-foco .tile .uno').first().click()

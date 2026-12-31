@@ -68,10 +68,10 @@ Serapeo is a Chrome extension with a **side panel**. Open it with the icon or `A
 - **Records**: each tile says what the page was showing, struck out, and the original behind it, with its weight: ~~330×385~~ **2369×2762**. The grid button switches to large thumbnails.
 - **The whole page** (*Cargar más → Toda la página*): Serapeo scrolls to the end for you, or remembers what goes by while you scroll, even when the site removes it from the page. **Descargar** then saves the lot.
 - **Reels, Shorts and videos** (*Cargar más*): on a profile, on its reels tab or on the site's own reels feed, load the latest 50, 100, 200 or 500, or the whole page. Then sort by views, likes, date or length, and keep only a range with *Duración*. On Instagram, TikTok, YouTube, X, Facebook, Threads and Pinterest.
-- **Filters**: En pantalla · Todo (all) · Fotos · GIF · Vídeo · Documentos. **Filtrar** opens the order, date, views, length and one button per format found on the page (JPG, PNG, WebP, SVG, MP4…). Pick one or several. Hidden media only shows up under *Todo*.
+- **Filters**: En pantalla · Todo (all) · Fotos · GIF · Vídeo · Documentos. **Filtrar** opens the order, date, views, length and one button per format found on the page (JPG, PNG, WebP, SVG, MP4…). Pick one or several. Hidden media only shows up under *Todo*. Each tab says how many there are.
 - **Order** (*Orden*): most views, likes, comments, shares or saves, above the author's usual figures, newest, oldest or largest. **Fecha** keeps a period. Only the orders the page has data for can be picked. With an order on, files are numbered by position.
 - **Large preview**: move over a tile, here or in **Guardados**, to see it whole and large. If it leads to a video, the video itself plays, without sound, at up to 720p. The video you have open plays right in the panel. When a site refuses, the thumbnail stays. Pages other than the file itself need the engine.
-- **Selection**: tick the circle on the tiles you want and press **Descargar (N)**; **↓** on a tile downloads only that one. **Elegir** ticks in one click what is open, everything, only videos, only images or nothing. **Shift + click** on another circle does the same to everything in between.
+- **Selection**: tick the circle on the tiles you want and press **Descargar (N)**; **↓** on a tile downloads only that one. **Elegir** ticks in one click what is open, everything, only videos, only images or nothing. **Shift + click** on another circle does the same to everything in between. **Elegir todo** (or `Ctrl+A`) ticks the whole tab, and with nothing ticked the button becomes **Descargar todo (N)**. In *Fotos*, *GIF* and *Documentos* you choose whether they arrive in a ZIP or as loose files.
 - **Your selection**: **Ver elegidos** shows only what is ticked so you can remove some, **Quitar todos** clears it and **Guardar en** keeps it in a folder, existing or new, to download later by topic. What you already downloaded or saved carries a small icon, also on later visits.
 - **Find it on the page**: click a tile and the page scrolls to that file and outlines it, even if the site had already unloaded it. The arrow button takes you back to the top.
 - **Refresh**: the panel reads again by itself when you change tab, when the URL changes and when the pointer returns to the panel. **↻** forces it.
@@ -81,17 +81,18 @@ Serapeo is a Chrome extension with a **side panel**. Open it with the icon or `A
 - **It knows which one you have open.** On a Google Docs, Sheets or Slides file, a Drive file, a Scribd or SlideShare viewer, Dropbox, SharePoint, arXiv, a file on GitHub or a PDF, a **Descargar** button appears at the bottom right of the page and at the foot of the panel. It moves out of the way of cookie notices, and the × hides it for that document.
 - **Google Docs, Sheets and Slides** come in the format you pick: PDF, DOCX, ODT, EPUB, TXT, Markdown, RTF, XLSX, CSV, ODS or PPTX, depending on the file. Your last choice is remembered.
 - **Drive folders**: the *Documentos* tab lists what the folder shows, and you download the files you tick, together in a ZIP.
-- **Scribd**: it builds a PDF from every page the viewer shows you, with text you can search and copy. Pages the site covers are left out, and it says how many. In a real run, a 59-page manual took 51 seconds and 3.7 MB.
-- **SlideShare**: every slide, at its large size, in one PDF. An 85-slide deck took 21 seconds.
+- **Scribd**: every page the viewer shows you, as a PDF with text you can search and copy, a ZIP of images or plain text. Pick pages, such as `1-5, 8`, or take them all. Pages the site covers are left out, and it says how many.
+- **SlideShare and Issuu**: every slide or page at the largest size the site shows, as PDF, PPTX or a ZIP of images. In the PPTX each slide is a picture, so its text cannot be edited.
+- **Academia**: the PDF its author uploaded. The site asks you to have your session open.
 - **Any page with links to files**: PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, CSV, ZIP and more show up in *Documentos*. If a link turns out to be a sign-in page, it is not saved as if it were the document: the panel says which one failed.
-- **Limits it keeps**: if the owner turned downloads off in Drive or SlideShare, Serapeo does not go around it.
+- **Limits it keeps**: if the owner turned downloads off in Drive, or a site covers a page, Serapeo does not go around it. On SlideShare it saves the slides you can already see, not the author’s file.
 
 **Downloading**
 - **Originals**: if the page shows a reduced copy, such as `photo?format=webp&w=400`, Serapeo asks for the original (`photo`). If the original does not answer, it downloads the copy on the page. The tile shows the real format.
 - **Images, GIFs and direct videos** download to `Downloads/Serapeo/<site>/`. Several files at once arrive in a single ZIP. Images use the largest candidate of the `srcset`. GIFs include the mp4 files X uses for its GIFs.
-- **A list of links** (*Pegar enlaces*, the chain icon): paste as many as you want, from any site. Up to eight videos download at once at the chosen quality and the rest wait their turn. Repeated links count once, and the ones that fail stay in the box so you can retry. On Instagram, photos and private posts need your session open.
+- **A list of links** (*Pegar enlaces*, the chain icon): paste as many as you want, from any site. Up to eight videos download at once at the chosen quality and the rest wait their turn. Repeated links count once, and the ones that fail stay in the box so you can retry. On Instagram, photos and private posts need your session open. Links to documents work too: Scribd, SlideShare, Issuu, Academia, Google Docs, Drive and arXiv.
 - **Videos** from any site, social or not, go to the bundled engine (yt-dlp + ffmpeg), which the browser starts and stops by itself: direct files, HLS and DASH streams, players embedded from another site and pages of YouTube, Instagram, TikTok, X, Facebook, Vimeo, Twitch, Reddit, Pinterest, Threads, Dailymotion and the rest yt-dlp knows. Each video downloads in up to 16 parallel parts, shared out when several videos download at once (eight at most), and is joined at the end. The engine reads the open video and the ones you tick beforehand, so **Descargar** starts right away. **Instagram** goes up to 1080p without signing in; what the engine cannot read comes from the session open in your browser.
-- **Quality** (*Calidad*): 1080p by default, which is much faster to download than 4K, or the one you pick: the best available, or a limit from 4K to 360p. It is remembered. When the site offers AV1, a limit uses it: same resolution, about half the size or less. *Máxima* prefers H.264, which plays on older devices too.
+- **Quality** (*Calidad*): *Máxima* by default, the best the site has. A limit from 4K to 360p weighs less and downloads sooner. It is remembered. When the site offers AV1, a limit uses it: same resolution, about half the size or less. *Máxima* prefers H.264, which plays on older devices too.
 - **Audio only** (*Solo audio*): when the open video has sound, a second button saves just the audio, copied as it is (usually M4A) without downloading the picture whenever the site serves them apart. Pick *Solo audio* in the quality menu to do the same with several videos or pasted links.
 - **Early download** (on by default; off in the Chrome Web Store edition): with the panel open, the engine already downloads the open video, over few connections so the page keeps playing. Pressing **Descargar** only waits for what is left. It is dropped if you open another video, download something else or close the panel, and it stops at 400 MB if nobody asks for it. It uses data even if you end up not saving the video; turn it off in *Ajustes → Velocidad*.
 
@@ -183,6 +184,7 @@ To update, replace the files in the folder with the ones of the new ZIP and pres
 | **Save what is open** | Press `Alt+Shift+A`. The open photo or video is already ticked: press **Descargar**. |
 | **Save the document you have open** | Press the **Descargar** button at the bottom right of the page. ▾ changes the format. |
 | **Save a whole page** | **Cargar más → Toda la página**, then **Descargar**. |
+| **Save every document on a page** | **Documentos**, then **Descargar todo**. |
 | **Get a profile's best reels** | Open its reels tab, load the latest 50 to 500 in **Cargar más** and sort by views in **Orden**. |
 | **Download a list of links** | The chain icon, **Pegar enlaces**, and paste them all. |
 | **Save only the sound** | **Solo audio**, next to the download button or in the quality menu. |
@@ -216,7 +218,7 @@ No keys or accounts live in this repository: the extension has no server of its 
 <details>
 <summary><b>Tests</b></summary>
 
-Tests for the pure functions: `node --test test/`. Engine: `python test/test_motor.py`. End to end, with the real extension in Chromium and real downloads: `PLAYWRIGHT_DIR=<folder with playwright> node test/e2e.mjs`, `node test/e2e-documentos.mjs` and `node test/e2e-lote.mjs`. Against ten real sites: `PLAYWRIGHT_DIR=<folder with playwright> node test/sitios.mjs`. Screenshots: `PLAYWRIGHT_DIR=<folder with playwright> node test/capturas.mjs`. The README images are regenerated with `node docs/fuente/generar.mjs`.
+Tests for the pure functions: `node --test test/`. Engine: `python test/test_motor.py`. End to end, with the real extension in Chromium and real downloads: `PLAYWRIGHT_DIR=<folder with playwright> node test/e2e.mjs`, `node test/e2e-documentos.mjs`, `node test/e2e-elegir.mjs` and `node test/e2e-lote.mjs`. Against ten real sites: `PLAYWRIGHT_DIR=<folder with playwright> node test/sitios.mjs`. Screenshots: `PLAYWRIGHT_DIR=<folder with playwright> node test/capturas.mjs`. The README images are regenerated with `node docs/fuente/generar.mjs`.
 
 </details>
 
@@ -258,6 +260,7 @@ Tests for the pure functions: `node --test test/`. Engine: `python test/test_mot
 | `extension/cosecha.js` | lives in each page: remembers what loads on scroll and reads the figures of each card |
 | `extension/interceptor.js`, `extension/cifras.js` | on six social networks, read views, likes, dates and original files from the answers the site already got |
 | `extension/zip.js` | joins several downloads into one ZIP, with no libraries |
+| `extension/captura.js`, `extension/jpeg.js`, `extension/pptx.js` | capture a page or the pages of a viewer, compress them on several threads and build the PDF or PPTX |
 | `extension/recolector.js` | injected into the page: finds the open media and collects every item |
 | `extension/fonts/` | Archivo, with its licence |
 | `extension/iconos/` | `serapeo.svg` and the PNG icons |
@@ -285,7 +288,7 @@ The Serapeum was the temple of Alexandria that housed one of its libraries. Gale
 - The video engine is installed once, in your user folder, on Linux, macOS or Windows. Chrome does not let an extension run programs, so that step is yours: the extension downloads the installer and opens the page that explains it. Until then, images and GIFs download as usual and the videos you ask for wait. Tested on Linux; not yet on macOS or Windows.
 - DRM-protected videos (Netflix, Disney+…), live broadcasts and videos that require signing in to the site (other than Instagram) cannot be downloaded. Vimeo now asks for an account on many videos.
 - The PDF from a Scribd viewer is made from the image of each page plus its text. It reads and searches well, but it is not the file the author uploaded. Pages a site covers unless you pay are never uncovered.
-- Google Docs, Drive, Scribd, SlideShare and arXiv were checked live, without signing in, in December 2026. Dropbox, SharePoint and private Drive files were not.
+- Google Docs, Drive, Scribd, SlideShare and arXiv were checked live, without signing in, in December 2026. Dropbox, SharePoint and private Drive files were not. Issuu, Academia and the faster Scribd and SlideShare downloads were tested with simulated pages only.
 - Chrome does not allow reading some pages: settings, the Web Store, PDFs and the new tab page. The panel says so.
 - Serapeo cannot list what the page never loads: a feed that stops asking for a sign-in ends there. Hidden like counts stay unknown and go last.
 - Figures on Instagram, TikTok, X, Facebook and Pinterest were tested with simulated pages, not with a signed-in account. YouTube, Cosmos, Dribbble, Pinterest images and Wikimedia Commons were checked live in December 2026.

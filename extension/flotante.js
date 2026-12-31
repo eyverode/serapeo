@@ -18,7 +18,7 @@
     '.menu.voz{width:min(280px, calc(100vw - 12px));max-width:none}.voz input{width:100%;font:inherit;color:inherit;padding:6px;border:1px solid #e2e5ee;border-radius:9px;background:#fff}' +
     '.doc{position:absolute;right:20px;bottom:20px;display:flex;pointer-events:auto;border-radius:12px;background:#1735e6;box-shadow:0 8px 28px -6px rgb(11 19 51/.45)}' +
     '.doc button{border:0;background:none;color:#fff;min-height:44px;padding:0 16px;border-radius:12px;font-size:14px}.doc button:hover{background:#0f27b8}.doc button:focus-visible{outline-color:#fff;outline-offset:-4px}.doc button:not(:first-child){padding:0 12px;border-left:1px solid rgb(255 255 255/.25);border-radius:0}.doc button:last-child{border-radius:0 12px 12px 0}' +
-    '@media print{:host{display:none!important}}' +
+    '@media print{:host{display:none!important}} :host([hidden]){display:none!important}' +
     '.formato{display:flex;gap:5px}.formato button[aria-pressed=true]{background:#f0f1f5}.pistas{display:grid;gap:4px}.voz p{margin:3px;color:#555d7a}'
   )
   sombra.adoptedStyleSheets = [css]

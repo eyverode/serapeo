@@ -68,10 +68,10 @@ Serapeo 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+S
 - **档案卡**：每个文件都会划掉页面显示的尺寸，并给出背后的原件及其大小：~~330×385~~ **2369×2762**。网格按钮可切换为大缩略图。
 - **整个页面**（*Cargar más → Toda la página*）：Serapeo 会替你滚动到底；你自己滚动时，它也会记住出现过的内容，即使网站已将其从页面移除。然后按 **Descargar** 保存整批文件。
 - **Reels、Shorts 和视频**（*Cargar más*）：在个人主页、其 reels 标签页或平台的 reels 栏目中，加载最新的 50、100、200 或 500 条，或整个页面。然后按播放量、点赞、日期或时长排序，并用 *Duración* 只保留某个时长区间。支持 Instagram、TikTok、YouTube、X、Facebook、Threads 和 Pinterest。
-- **筛选**：En pantalla（屏幕上）· Todo（全部）· Fotos（图片）· GIF · Vídeo（视频）· Documentos（文档）。**Filtrar** 打开排序、日期、播放量、时长，以及页面中每种格式的按钮（JPG、PNG、WebP、SVG、MP4…），可选一种或多种。隐藏的内容只在 *Todo* 中出现。
+- **筛选**：En pantalla（屏幕上）· Todo（全部）· Fotos（图片）· GIF · Vídeo（视频）· Documentos（文档）。**Filtrar** 打开排序、日期、播放量、时长，以及页面中每种格式的按钮（JPG、PNG、WebP、SVG、MP4…），可选一种或多种。隐藏的内容只在 *Todo* 中出现。每个标签页都会显示数量。
 - **排序**（*Orden*）：播放量、点赞、评论、分享、收藏、高于作者平常水平、最新、最早或最大。**Fecha** 可限定时间段。只有页面提供了数据的排序才可选。启用排序后，文件按名次编号。
 - **大图预览**：将鼠标移到缩略图上（面板或 **Guardados** 中），即可完整放大查看。如果它指向视频，会直接静音播放该视频，最高 720p。当前打开的视频会在面板中播放。网站拒绝时保留缩略图。链接是网页而不是文件时，需要安装视频引擎。
-- **选择**：点选缩略图上的圆圈，按 **Descargar (N)**（下载）；缩略图上的 **↓** 只下载这一项。**Elegir**（选择）可一键勾选已打开的、全部、仅视频、仅图片或全不选。按住 **Shift** 点击另一个圆圈，可对中间的全部项目执行同样操作。
+- **选择**：点选缩略图上的圆圈，按 **Descargar (N)**（下载）；缩略图上的 **↓** 只下载这一项。**Elegir**（选择）可一键勾选已打开的、全部、仅视频、仅图片或全不选。按住 **Shift** 点击另一个圆圈，可对中间的全部项目执行同样操作。**Elegir todo**（全选，或按 `Ctrl+A`）勾选整个标签页；未勾选任何内容时，按钮会变为 **Descargar todo (N)**（全部下载）。在 *Fotos*、*GIF* 和 *Documentos* 中，可选择打包为 ZIP 或分别保存。
 - **已选内容**：**Ver elegidos** 只显示已勾选的项目，方便去掉不要的；**Quitar todos** 清空；**Guardar en** 存入现有或新建的文件夹，以后按主题下载。已下载或已保存的项目会显示小图标，下次访问时仍然保留。
 - **在页面中定位**：点击缩略图，页面会滚动到该文件并高亮，即使网站已将其卸载。箭头按钮可返回顶部。
 - **刷新**：切换标签页、URL 变化以及鼠标回到面板时，面板会自动重新读取。**↻**可强制刷新。
@@ -81,17 +81,18 @@ Serapeo 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+S
 - **能认出你打开的文档。** 打开 Google 文档、表格或幻灯片、Drive 文件、Scribd 或 SlideShare 阅读器、Dropbox、SharePoint、arXiv、GitHub 上的文件或 PDF 时，页面右下角和面板底部会出现 **Descargar**（下载）按钮。它会避开 Cookie 提示，点 × 可在该文档中隐藏。
 - **Google 文档、表格和幻灯片** 可按你选的格式下载：PDF、DOCX、ODT、EPUB、TXT、Markdown、RTF、XLSX、CSV、ODS 或 PPTX，视文件而定，并记住上次的选择。
 - **Drive 文件夹**：*Documentos* 标签页列出文件夹中显示的文件，勾选后一起打包为 ZIP 下载。
-- **Scribd**：用阅读器显示给你的每一页生成 PDF，文字可搜索、可复制。被网站遮住的页面不会包含在内，并会告诉你有几页。实测一份 59 页的手册用时 51 秒，大小 3.7 MB。
-- **SlideShare**：所有幻灯片以大尺寸合成一个 PDF。实测 85 张用时 21 秒。
+- **Scribd**：阅读器显示给你的每一页，可存为文字可搜索、可复制的 PDF、图片 ZIP 或纯文本。可以选择页码，例如 `1-5, 8`，也可以全部下载。被网站遮住的页面不会包含在内，并会告诉你有几页。
+- **SlideShare 和 Issuu**：每张幻灯片或每一页都以网站显示的最大尺寸保存为 PDF、PPTX 或图片 ZIP。PPTX 中每张幻灯片都是图片，文字无法编辑。
+- **Academia**：作者上传的 PDF。网站要求你已登录。
 - **任何含文件链接的页面**：PDF、Word、Excel、PowerPoint、OpenDocument、EPUB、CSV、ZIP 等都会出现在 *Documentos* 中。如果链接其实是登录页，不会把它当成文档保存，面板会说明是哪一个失败了。
-- **遵守的限制**：如果所有者在 Drive 或 SlideShare 关闭了下载，Serapeo 不会绕过。
+- **遵守的限制**：如果所有者在 Drive 关闭了下载，或网站遮住了页面，Serapeo 不会绕过。在 SlideShare 上，它保存的是你已经能看到的幻灯片，而不是作者的原文件。
 
 **下载**
 - **原始文件**：如果页面显示的是缩小版，例如 `photo?format=webp&w=400`，Serapeo 会请求原图（`photo`）；原图无响应时，下载页面上的版本。缩略图会标明真实格式。
 - **图片、GIF 和直链视频** 保存到 `下载/Serapeo/<网站>/`。一次下载多个文件时会合并为一个 ZIP。图片取 `srcset` 中最大的候选。GIF 包括 X 用作 GIF 的 mp4 文件。
-- **链接列表**（*Pegar enlaces*，链条图标）：可粘贴任意数量、任意网站的链接。最多八个视频同时以所选画质下载，其余排队。重复的链接只算一次，失败的会留在输入框中以便重试。在 Instagram 上，照片和私密账号需要已登录的会话。
+- **链接列表**（*Pegar enlaces*，链条图标）：可粘贴任意数量、任意网站的链接。最多八个视频同时以所选画质下载，其余排队。重复的链接只算一次，失败的会留在输入框中以便重试。在 Instagram 上，照片和私密账号需要已登录的会话。文档链接同样可用：Scribd、SlideShare、Issuu、Academia、Google Docs、Drive 和 arXiv。
 - **视频**：任何网站的视频（不限社交网络）都交给自带的引擎（yt-dlp + ffmpeg），由浏览器自动启动和关闭。支持直链文件、HLS 和 DASH 流、嵌入的外站播放器，以及 YouTube、Instagram、TikTok、X、Facebook、Vimeo、Twitch、Reddit、Pinterest、Threads、Dailymotion 和 yt-dlp 支持的其他网站。每个视频最多分 16 段并行下载，多个视频同时下载时（最多八个）会分摊这些连接，最后合并。引擎会提前读取打开的视频和您勾选的视频，因此点击 **Descargar** 后立即开始。**Instagram** 无需登录即可达到 1080p；引擎无法读取的内容则使用浏览器中已登录的会话。
-- **画质**（Calidad）：默认 1080p，下载比 4K 快得多；也可选择最高画质，或限制为 4K 至 360p，并会记住选择。如果网站提供 AV1，限定画质时会使用它：分辨率相同，体积只有一半或更小。*Máxima* 优先使用 H.264，旧设备也能播放。
+- **画质**（Calidad）：默认 *Máxima*，即网站提供的最高画质；也可限制为 4K 至 360p，体积更小、下载更快，并会记住选择。如果网站提供 AV1，限定画质时会使用它：分辨率相同，体积只有一半或更小。*Máxima* 优先使用 H.264，旧设备也能播放。
 - **仅音频**（Solo audio）：打开的视频有声音时，第二个按钮只保存音频，原样复制（通常为 M4A）；网站将音视频分开提供时，不会下载画面。在画质菜单中选择 *Solo audio*，可对多个视频或粘贴的链接执行同样操作。
 - **提前下载当前视频**（默认开启；Chrome 应用商店版默认关闭）：面板打开时，引擎会用少量连接提前下载正在观看的视频，不影响页面播放。点击 **Descargar** 时只需等待剩余部分。打开其他视频、下载其他内容或关闭面板时会丢弃；无人请求时最多下载 400 MB。即使最后不保存，也会消耗流量；可在 *Ajustes → Velocidad* 中关闭。
 
@@ -183,6 +184,7 @@ https://github.com/user-attachments/assets/07dac7c2-fdaa-4313-870c-8a2f9e2364b3
 | **保存当前打开的内容** | 按 `Alt+Shift+A`。打开的照片或视频已默认勾选，点击 **Descargar**。 |
 | **保存当前打开的文档** | 点击页面右下角的 **Descargar** 按钮。▾ 可更换格式。 |
 | **保存整个页面** | **Cargar más → Toda la página**，然后点击 **Descargar**。 |
+| **保存页面中的所有文档** | **Documentos**，然后点击 **Descargar todo**。 |
 | **找出某个主页最热门的短视频** | 打开其 reels 标签页，在 **Cargar más** 中加载最新的 50 至 500 条，再用 **Orden** 按播放量排序。 |
 | **下载一组链接** | 点击链条图标 **Pegar enlaces**，一次全部粘贴。 |
 | **只保存声音** | 下载按钮旁或画质菜单中的 **Solo audio**。 |
@@ -216,7 +218,7 @@ node --test test/
 <details>
 <summary><b>测试</b></summary>
 
-纯函数测试：`node --test test/`。引擎：`python test/test_motor.py`。端到端（在 Chromium 中加载真实扩展并进行真实下载）：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/e2e.mjs`, `node test/e2e-documentos.mjs` 和 `node test/e2e-lote.mjs`。在十个真实网站上测试：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/sitios.mjs`。截图：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/capturas.mjs`。README 图片用 `node docs/fuente/generar.mjs` 重新生成。
+纯函数测试：`node --test test/`。引擎：`python test/test_motor.py`。端到端（在 Chromium 中加载真实扩展并进行真实下载）：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/e2e.mjs`, `node test/e2e-documentos.mjs`、`node test/e2e-elegir.mjs` 和 `node test/e2e-lote.mjs`。在十个真实网站上测试：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/sitios.mjs`。截图：`PLAYWRIGHT_DIR=<含 playwright 的文件夹> node test/capturas.mjs`。README 图片用 `node docs/fuente/generar.mjs` 重新生成。
 
 </details>
 
@@ -258,6 +260,7 @@ node --test test/
 | `extension/cosecha.js` | 常驻每个页面：记住滚动时加载的内容，并读取每张卡片的数据 |
 | `extension/interceptor.js`、`extension/cifras.js` | 在六个社交网络上，从网站已收到的响应中读取播放量、点赞、日期和原始文件 |
 | `extension/zip.js` | 将多个下载合并为一个 ZIP，不依赖任何库 |
+| `extension/captura.js`, `extension/jpeg.js`, `extension/pptx.js` | 截取页面或阅读器中的每一页，多线程压缩并生成 PDF 或 PPTX |
 | `extension/recolector.js` | 注入页面：定位已打开的媒体并收集所有项目 |
 | `extension/fonts/` | Archivo 及其许可 |
 | `extension/iconos/` | `serapeo.svg` 和 PNG 图标 |
@@ -285,7 +288,7 @@ node --test test/
 - 视频引擎只需安装一次，装在你的用户文件夹中，支持 Linux、macOS 和 Windows。Chrome 不允许扩展运行程序，所以这一步由你完成：扩展会下载安装程序并打开说明页面。安装之前，图片和 GIF 照常下载，你请求的视频会等待引擎就绪。已在 Linux 上测试；macOS 和 Windows 尚未测试。
 - 无法下载受 DRM 保护的视频（Netflix、Disney+ 等）、直播，以及需要登录网站才能观看的视频（Instagram 除外）。Vimeo 的许多视频现在也要求登录。
 - Scribd 的 PDF 由每页图像加文字生成，阅读和搜索都没问题，但不是作者上传的原文件。需付费才显示的页面绝不会被揭开。
-- Google Docs、Drive、Scribd、SlideShare 和 arXiv 于 2026 年 12 月在未登录状态下实测通过。Dropbox、SharePoint 和 Drive 私有文件尚未测试。
+- Google Docs、Drive、Scribd、SlideShare 和 arXiv 于 2026 年 12 月在未登录状态下实测通过。Dropbox、SharePoint 和 Drive 私有文件尚未测试。Issuu、Academia 以及提速后的 Scribd 和 SlideShare 下载仅用模拟页面测试过。
 - Chrome 不允许读取某些页面：设置页、应用商店、PDF 和新标签页。面板会给出提示。
 - Serapeo 无法列出页面从未加载的内容：如果信息流中断并要求登录，就到此为止。隐藏的点赞数无法得知，排在最后。
 - Instagram、TikTok、X、Facebook 和 Pinterest 的数据用模拟页面测试，未使用已登录的账号。YouTube、Cosmos、Dribbble、Pinterest 图片和 Wikimedia Commons 于 2026 年 12 月在真实网站上验证。

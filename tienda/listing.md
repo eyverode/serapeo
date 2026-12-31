@@ -21,6 +21,9 @@ Serapeo guarda lo que hay en la página que tienes abierta, en su mejor calidad.
 LO QUE ESTÁS VIENDO
 Abre el panel y ahí están las imágenes, los GIF y los vídeos de la página, con lo que tienes delante ya elegido. Descarga uno, los que marques o todos en un ZIP.
 
+DOCUMENTOS
+Reúne los PDF, Word, Excel y demás archivos enlazados en la página y los baja de un clic. Los visores de láminas se guardan en PDF, PPTX o imágenes, con las páginas que ya ves.
+
 LA PÁGINA ENTERA
 Una captura de arriba abajo en PNG, JPG o PDF, sin repetir el menú en cada tramo.
 

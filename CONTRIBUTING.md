@@ -47,7 +47,6 @@ The rest of the scripts are listed in [Building from source](README.md#building-
 - **A new permission** in the manifest needs its reason in the pull request and in the README.
 - **Text people see** is in Spanish, short and without technical words.
 - **Two editions come from the same code.** `node tienda.mjs` builds `serapeo.zip` and `serapeo-tienda.zip`, the one for the Chrome Web Store, which carries neither the engine nor YouTube. Check that both still make sense.
-- **Not accepted:** getting around DRM, uncovering pages a site hides, ignoring an owner who turned downloads off, or reading what an account has no access to.
 
 ## Pull requests
 

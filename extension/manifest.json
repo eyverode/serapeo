@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Serapeo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt9R5n+l6TASHcioo5Je0EWEGVudSNrI3sXVn0aTZzhDcr1kEbEZKxR1/MvJ5cSeu28wn0tPMhur8XHmf/XQa9t9D8ijtmhG3Sh+dcpptsPOoYz4SCmfLJDqiMPGrnP7r6xjRobih95Q1Y4cCjLYK6ZmAw9pHO3siFv9EmNy1x0OaJsxDN/ikwojoZJJv69cexHnl3rwTrpz5P6h1zYIOVXDQly5SLAOwV0TxMU0aF0wOZWD6d+YVjLoM+XqtDXHe37Aor/YHpBvJCbISK3/H3bvOtL+kqq2CnlXuODiVmOHsIU2Z9szun1P17H9zhJRz0TmaFjtNaluqy56MY3bauwIDAQAB",
-  "description": "Guarda el original de lo que ves: fotos, GIF y vídeos en su mejor calidad, uno a uno o la página entera, por popularidad.",
+  "description": "Guarda el original de lo que ves: fotos, GIF, vídeos y documentos en su mejor calidad, uno a uno o la página entera.",
   "icons": {
     "16": "iconos/serapeo-16.png",
     "32": "iconos/serapeo-32.png",

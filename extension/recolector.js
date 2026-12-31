@@ -139,12 +139,19 @@
 
   // Documentos enlazados. Lo que solo se puede armar desde su propia página (Scribd, SlideShare) se ofrece al abrirlo.
   const docs = new Map()
+  /** Cómo llama la página a un documento: el titular o el texto de su enlace, si dice algo más que «Descargar PDF». */
+  const rotulo = (a) => {
+    const t = (a.querySelector('h1, h2, h3, h4') || a).textContent.replace(/\s+/g, ' ').trim()
+    return t.length > 11 && t.length < 161 && /\s/.test(t) && !/https?:|›|^\[?(pdf|descargar?|download|ver|view|abrir|open|leer|read)\b/i.test(t) ? t : ''
+  }
   function documento(d, el, nombre = '') {
-    if (!d || d.modo || docs.has(d.clave)) return
+    if (!d || d.modo) return
+    const suyo = el?.tagName === 'A' ? rotulo(el) : ''
+    if (docs.has(d.clave)) { const x = docs.get(d.clave); if (x && suyo) x.rotulo ||= suyo; return }
     const [ext, [u, ...respaldos]] = d.formatos[0]
     if (!u || M.vetada(u) || M.esRedLocal(u, location.hostname)) return
     const r = caja(el), visible = !!r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh && el.checkVisibility()
-    docs.set(d.clave, { tipo: 'documento', url: u, respaldos, ext, sitio: d.sitio, nombre: d.nombre || nombre.replace(/\s+/g, ' ').trim().slice(0, 120), de: el?.href, foco: false, visible, dist: r ? Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) : LEJOS, area: 0, ancho: 0, alto: 0 })
+    docs.set(d.clave, { tipo: 'documento', url: u, respaldos, ext, sitio: d.sitio, nombre: d.nombre || nombre.replace(/\s+/g, ' ').trim().slice(0, 120), rotulo: suyo, de: el?.href, foco: false, visible, dist: r ? Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy) : LEJOS, area: 0, ancho: 0, alto: 0 })
   }
   const abierto = DOCUMENTOS.abierto()
   if (abierto) docs.set(abierto.clave, null) // ya tiene su propia tarjeta

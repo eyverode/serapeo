@@ -29,7 +29,10 @@
   </nav>
 
   <div class="herramientas">
-    <button type="button" class="desplegar" id="btn-elegir">Elegir</button>
+    <div class="elegir" role="group" aria-label="Elegir">
+      <button type="button" id="btn-todos" aria-pressed="false" title="Elegir todo lo de esta pestaña (Ctrl+A)"><span class="casilla" aria-hidden="true"></span><span id="btn-todos-txt">Elegir todo</span></button>
+      <button type="button" class="desplegar" id="btn-elegir" aria-label="Otras formas de elegir" title="Otras formas de elegir"></button>
+    </div>
     <button type="button" class="desplegar" id="btn-capturar" aria-expanded="false">Capturar</button>
     <button type="button" class="desplegar" id="btn-afinar" aria-expanded="false" aria-controls="afinar">Filtrar</button>
   </div>
@@ -83,6 +86,7 @@
       <div class="motor-txt"><b id="documento-titulo"></b><span class="muted" id="documento-sitio"></span></div>
       <button class="btn" id="documento-btn" type="button">Descargar</button>
       <button type="button" class="desplegar" id="documento-formato" aria-label="Formato del documento">PDF</button>
+      <label class="paginas" id="documento-paginas" hidden><span>Páginas</span><input type="text" inputmode="numeric" placeholder="Todas" aria-describedby="documento-paginas-nota" autocomplete="off" spellcheck="false"><span class="muted" id="documento-paginas-nota"></span></label>
     </div>
     <div id="motor" class="motor" hidden>
       <div class="motor-txt">
@@ -99,6 +103,7 @@
     </div>
     <div class="acciones">
       <button type="button" class="desplegar" id="calidad" aria-label="Calidad del vídeo">Máxima</button>
+      <button type="button" class="desplegar" id="entrega" aria-label="Cómo se guardan varios archivos" hidden>En un ZIP</button>
       <button class="btn" id="btn-bajar" type="button" disabled>Descargar (0)</button>
     </div>
   </footer>
@@ -157,6 +162,7 @@
   <script src="documentos.js"></script>
   <script src="motor-listo.js"></script>
   <script src="zip.js"></script>
+  <script src="pptx.js"></script>
   <script src="captura.js"></script>
   <script src="vista.js"></script>
   <script src="panel.js"></script>

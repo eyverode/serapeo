@@ -289,7 +289,7 @@ async function accionMedio(m, sender) {
   const pedir = (enlace) => trabajoNativo({
     url: enlace, pagina: pagina.href, titulo, sitio: pagina.hostname.replace(/^www\./, ''),
     manifiestos: listas.filter((l) => l.marco === sender.frameId).map((l) => urlWeb(l.url, pagina)).filter(Boolean),
-    modo: m.accion, abrir: true, porAutor, autor, calidad: '1080', detallada: m.detallada === true, titulo_publicacion: tituloPublicacion, ...(coleccion ? { carpeta } : {}),
+    modo: m.accion, abrir: true, porAutor, autor, calidad: 'max', detallada: m.detallada === true, titulo_publicacion: tituloPublicacion, ...(coleccion ? { carpeta } : {}),
   })
   // El motor llega a 1080p; el MP4 que da la sesión de Instagram suele quedarse en 720p y vale si el motor no puede.
   const archivos = m.accion === 'descargar' && origen !== url ? await pedir(url).catch(() => pedir(origen)) : await pedir(origen)
@@ -303,8 +303,8 @@ async function bajarDocumento({ ext }, sender) {
   const d = sender.tab && sender.frameId === 0 && DOCUMENTOS.deEnlace(sender.tab.url || sender.url)
   if (!d) throw new Error('Aquí no hay un documento que descargar.')
   if (d.modo) {
-    await chrome.storage.session.set({ documentoPedido: { tab: sender.tab.id, clave: d.clave, cuando: Date.now() } })
-    return { texto: 'Armando el PDF en el panel de Serapeo.' }
+    await chrome.storage.session.set({ documentoPedido: { tab: sender.tab.id, clave: d.clave, ext: d.formatos.some(([x]) => x === ext) ? ext : '', cuando: Date.now() } })
+    return { texto: `Armando el ${(ext || 'pdf').toUpperCase()} en el panel de Serapeo.` }
   }
   const [suya, direcciones] = d.formatos.find(([x]) => x === ext) || d.formatos[0], pagina = new URL(sender.tab.url || sender.url)
   const r = await DOCUMENTOS.comprobar(direcciones, (u) => MEDIOS.esRedLocal(u, pagina.hostname))

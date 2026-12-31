@@ -62,11 +62,19 @@ var DOCUMENTOS = globalThis.DOCUMENTOS || (() => {
     }
     if (h === 'scribd.com' || /^[a-z]{2}\.scribd\.com$/.test(h)) {
       const m = ruta.match(/^\/(?:[a-z]{2}\/)?(?:document|doc|presentation)\/(\d+)(?:\/([^/]+))?/)
-      return m && { clave: `scribd:${m[1]}`, sitio: 'Scribd', nombre: decodificar(m[2] || '').replace(/-/g, ' '), modo: 'paginas', formatos: [['pdf', []]] }
+      return m && { clave: `scribd:${m[1]}`, sitio: 'Scribd', nombre: decodificar(m[2] || '').replace(/-/g, ' '), modo: 'paginas', formatos: ['pdf', 'zip', 'txt'].map((x) => [x, []]) }
     }
     if (h === 'slideshare.net' || /^[a-z]{2}\.slideshare\.net$/.test(h)) {
       const m = ruta.match(/^\/(?:slideshow|presentation|document)\/([^/]+)\/(\d+)/)
-      return m && { clave: `slideshare:${m[2]}`, sitio: 'SlideShare', nombre: decodificar(m[1]).replace(/-/g, ' '), modo: 'laminas', formatos: [['pdf', []]] }
+      return m && { clave: `slideshare:${m[2]}`, sitio: 'SlideShare', nombre: decodificar(m[1]).replace(/-/g, ' '), modo: 'laminas', formatos: ['pdf', 'pptx', 'zip'].map((x) => [x, []]) }
+    }
+    if (h === 'issuu.com') {
+      const m = ruta.match(/^\/([^/]+)\/docs\/([^/]+)/)
+      return m && { clave: `issuu:${m[1]}/${m[2]}`.toLowerCase(), sitio: 'Issuu', nombre: decodificar(m[2]).replace(/[-_]+/g, ' ').trim(), modo: 'laminas', formatos: ['pdf', 'pptx', 'zip'].map((x) => [x, []]) }
+    }
+    if (h === 'academia.edu' || h.endsWith('.academia.edu')) {
+      const m = ruta.match(/^\/(\d{4,})(?:\/([^/]+))?/) // el archivo se llama de otra forma: su número está en la página
+      return m && { clave: `academia:${m[1]}`, sitio: 'Academia', nombre: decodificar(m[2] || '').replace(/_/g, ' '), modo: 'adjunto', formatos: [['pdf', []]] }
     }
     if (h === 'dropbox.com' && /^\/(scl\/f[io]|sh?)\//.test(ruta)) {
       const n = new URL(p); n.searchParams.set('dl', '1'); n.searchParams.delete('raw')
@@ -111,18 +119,70 @@ var DOCUMENTOS = globalThis.DOCUMENTOS || (() => {
       d.paginas = document.querySelectorAll(HOJA).length
       if (!d.paginas) return null // un libro o un documento retirado: no hay páginas a la vista
     }
-    if (d.modo === 'laminas') {
-      let s = null
-      try { s = JSON.parse(document.getElementById('__NEXT_DATA__').textContent).props.pageProps.slideshow } catch {}
-      if (s && `slideshare:${s.id}` !== d.clave) s = null // al pasar a otra sin recargar, esos datos son de la anterior
-      if (s?.allowDownloads === false) return { ...d, veto: 'Quien lo publicó no permite descargarlo.' }
-      const primera = document.querySelector('[data-testid="vertical-slide-image"]')?.src || '', total = s?.totalSlides || document.querySelectorAll('[data-testid="vertical-slide-image"]').length
-      const m = primera.match(/^(https:\/\/image\.slidesharecdn\.com\/.+-)1(-\d+\.jpg)/)
-      if (!m || !total) return null
-      d.paginas = total
-      d.laminas = Array.from({ length: Math.min(total, 1000) }, (_, n) => `${m[1]}${n + 1}${m[2]}`)
+    return deSuPagina(d, document)
+  }
+  const deSuPagina = (d, doc) => (d.modo === 'adjunto' ? conAdjunto(d, doc) : d.modo !== 'laminas' ? d : /^issuu:/.test(d.clave) ? conIssuu(d, doc) : conLaminas(d, doc))
+  /** Issuu: cada página es una imagen pública numerada. La página lista también documentos recomendados: solo vale el de esta dirección. */
+  function conIssuu(d, doc) {
+    const suya = d.clave.slice(6).replace('/', '/docs/')
+    for (const s of doc.scripts) {
+      if (!s.textContent.includes('docUrl')) continue
+      const ficha = s.textContent.replaceAll('\\"', '"').replaceAll('\\/', '/').match(/[^{}]*"docUrl":"[^"]*"[^{}]*/g)?.find((x) => /"docUrl":"([^"]*)"/.exec(x)[1].toLowerCase() === suya)
+      const id = /"documentId":"([\w-]+)"/.exec(ficha || '')?.[1]
+      if (id) return paginasIssuu({ ...d, base: `https://image.isu.pub/${id}/jpg/page_` }, Math.min(1000, Number(/"pageCount":(\d+)/.exec(ficha)?.[1]) || 0))
     }
-    return d
+    const portada = doc.querySelector('meta[property="og:image"],meta[name="twitter:image"]')?.content, id = /image\.isu\.pub\/([\w-]+)\/jpg\/page_\d+/.exec(portada || '')?.[1]
+    return id ? paginasIssuu({ ...d, base: `https://image.isu.pub/${id}/jpg/page_`, paginas: 0 }) : null
+  }
+  const paginasIssuu = (d, n = d.paginas) => ({ ...d, paginas: n, laminas: Array.from({ length: n }, (_, i) => ['.jpg', '_thumb_large.jpg'].map((x) => `${d.base}${i + 1}${x}`)) })
+  /** Cuántas páginas numeradas existen: tanteos a la vez y luego por mitades. `existe(n)` → promesa de sí o no. */
+  async function contar(existe) {
+    const saltos = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], hay = await Promise.all(saltos.map(existe)), corte = hay.indexOf(false)
+    if (!hay[0]) return 0
+    if (corte < 0) return 1000
+    let a = saltos[corte - 1], b = saltos[corte]
+    while (b - a > 1) { const m = (a + b) >> 1; (await existe(m)) ? a = m : b = m }
+    return Math.min(a, 1000)
+  }
+  /** Academia: el PDF que subió el autor. Sin sesión el sitio da una página de aviso, y `comprobar` lo dice. */
+  function conAdjunto(d, doc) {
+    const ids = new Set([...doc.querySelectorAll('a[href*="/attachments/"]')].map((a) => /\/attachments\/(\d+)/.exec(a.getAttribute('href'))?.[1]).filter(Boolean))
+    if (!ids.size) for (const s of doc.scripts) for (const m of s.textContent.matchAll(/"(?:downloadable_)?attachments"\s*:\s*\[\s*{\s*"id"\s*:\s*(\d+)/g)) ids.add(m[1])
+    if (!ids.size) return null
+    const { modo, ...resto } = d, id = [...ids][0]
+    return { ...resto, formatos: [['', [`https://www.academia.edu/attachments/${id}/download_file`, `https://www.academia.edu/download/${id}/documento.pdf`]]] }
+  }
+  /** Las láminas de una presentación, cada una en su mayor tamaño. `doc` es la página abierta o la que se leyó de un enlace pegado. null si no hay. */
+  function conLaminas(d, doc) {
+    let s = null
+    try { s = JSON.parse(doc.getElementById('__NEXT_DATA__').textContent).props.pageProps.slideshow } catch {}
+    if (s && `slideshare:${s.id}` !== d.clave) s = null // al pasar a otra sin recargar, esos datos son de la anterior
+    const vistas = doc.querySelectorAll('[data-testid="vertical-slide-image"]'), total = s?.totalSlides || vistas.length
+    const medidas = `${vistas[0]?.getAttribute('src') || ''} ${vistas[0]?.getAttribute('srcset') || ''}`.split(/[\s,]+(?=https:)|\s+/)
+      .map((u) => u.match(/^(https:\/\/image\.slidesharecdn\.com\/.+-)1-(\d+)(\.(?:jpe?g|webp|png)\S*)$/)).filter(Boolean).sort((a, b) => b[2] - a[2])
+    if (!medidas.length || !total) return null
+    // La mayor primero; si a una lámina le falta ese tamaño, la siguiente.
+    return { ...d, paginas: Math.min(total, 1000), laminas: Array.from({ length: Math.min(total, 1000) }, (_, n) => medidas.map((m) => `${m[1]}${n + 1}-${m[2]}${m[3]}`)) }
+  }
+  /** Lo mismo desde el HTML de un enlace, sin abrirlo. */
+  function deHtml(u, html) {
+    const d = deEnlace(u)
+    if (!d?.modo || d.modo === 'paginas') return null
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    d.nombre = doc.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim() || d.nombre
+    return deSuPagina(d, doc)
+  }
+  /** «1-5, 8, 20-» → [0, 1, 2, 3, 4, 7, 19…]. Vacío es todo; null si no se entiende o no queda ninguna. */
+  function rango(texto, total) {
+    const n = new Set()
+    if (!String(texto).trim()) return Array.from({ length: total }, (_, i) => i)
+    for (const t of String(texto).replace(/\s*[-–]\s*/g, '-').split(/[,;\s]+/).filter(Boolean)) {
+      const m = t.match(/^(\d+)?(-)?(\d+)?$/)
+      if (!m || !(m[1] || m[3])) return null
+      const a = m[1] ? +m[1] : 1, b = m[2] ? (m[3] ? +m[3] : total) : a
+      for (let i = Math.max(1, Math.min(a, b)); i <= Math.min(total, Math.max(a, b)); i++) n.add(i - 1)
+    }
+    return n.size ? [...n].sort((a, b) => a - b) : null
   }
   const HOJA = '.outer_page' // cada página del visor de Scribd
 
@@ -166,6 +226,6 @@ var DOCUMENTOS = globalThis.DOCUMENTOS || (() => {
     throw new Error(FALLOS[motivo])
   }
 
-  return { deEnlace, abierto, HOJA, deDrive, extension, nombreServidor, nombreFinal, comprobar, ARCHIVO }
+  return { deEnlace, deHtml, contar, paginasIssuu, rango, abierto, HOJA, deDrive, extension, nombreServidor, nombreFinal, comprobar, ARCHIVO }
 })()
 if (typeof module !== 'undefined') module.exports = DOCUMENTOS

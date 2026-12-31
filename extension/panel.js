@@ -3,7 +3,9 @@ const $ = (s) => document.querySelector(s)
 const ETIQUETA = { imagen: 'Imagen', gif: 'GIF', video: 'Vídeo', documento: 'Documento' }
 // ?tab=<id> fija la pestaña (pruebas); en el panel lateral se sigue a la pestaña activa.
 const FIJA = Number(new URLSearchParams(location.search).get('tab')) || null
-let datos = null, filtro = 'pantalla', previo = 'todo', orden = 'pagina', dias = 0, calidad = localStorage.calidad || '1080', tocado = false, ultimo = 0, espera = null, tope = 240
+let datos = null, filtro = 'pantalla', previo = 'todo', orden = 'pagina', dias = 0, calidad = localStorage.calidad || 'max', entrega = localStorage.entrega || 'zip', tocado = false, ultimo = 0, espera = null, tope = 240
+// Hasta la 1.0 se bajaba a 1080p de fábrica: esa elección no la hizo nadie, así que pasa una vez a Máxima.
+if (!localStorage.maxima) { localStorage.maxima = 1; if (calidad === '1080') { calidad = 'max'; delete localStorage.calidad } }
 let tramo = null // duración: [más de, hasta] en segundos
 let umbral = null, perfil = null, soloNuevas = false // umbral: { vistas } o { veces } lo normal en esa cuenta
 const formatos = new Set() // vacío = todos
@@ -251,7 +253,10 @@ async function enSuSitio(caja, i) {
 
 /** Cómo se llama en su ficha: lo que dice la página o, si no, su archivo. */
 function tituloDe(i) {
-  if (i.tipo === 'documento') return conocidos.get(i.url)?.nombre || i.nombre || i.sitio
+  if (i.tipo === 'documento') {
+    const n = (conocidos.get(i.url)?.nombre || i.nombre || '').replace(DOCUMENTOS.ARCHIVO, '')
+    return i.rotulo || (/\s/.test(n) ? n : n.replace(/[-_+]+/g, ' ').trim()) || i.sitio
+  }
   const autor = i.autor || M.autorDe(i.publicacion || i.pagina)
   return i.titulo || (autor && `@${autor}`) || (i.stream || i.url.startsWith('data:') ? ETIQUETA[i.tipo] : M.nombreArchivo(i.url, i.tipo, 1).replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').trim())
 }
@@ -259,7 +264,7 @@ function tituloDe(i) {
 let ancla = null // desde dónde cuenta Mayús + clic
 function tarjeta(i) {
   const t = document.createElement('div')
-  t.className = 'tile'
+  t.className = i.tipo === 'documento' ? 'tile doc' : 'tile'
   const nombre = `${ETIQUETA[i.tipo]} ${i.stream ? i.pagina : M.nombreArchivo(i.url, i.tipo, 0)}`
   const directo = i.stream && enInstagram() && M.instagram(i.pagina) // si el motor falta o no puede, lo baja la sesión abierta
   t.title = directo ? `Vídeo de Instagram: ${i.pagina}` : i.stream ? `Al motor: ${i.pagina}` : i.url
@@ -289,12 +294,12 @@ function tarjeta(i) {
   uno.setAttribute('aria-label', 'Descargar solo esta')
   uno.onclick = () => bajar([i])
   const r = conocidos.get(i.url), mayor = r?.ancho > i.ancho && i.ancho ? r : null
-  if (mayor || r?.peso) medidas.textContent = [i.tipo === 'documento' && i.sitio, r.peso && mb(r.peso), mayor && r.ancho >= i.ancho * 1.5 && `${Math.round(r.ancho / i.ancho)} veces más ancha`].filter(Boolean).join(' · ')
+  if (mayor || r?.peso) medidas.textContent = [r.peso && mb(r.peso), i.tipo === 'documento' && i.sitio, mayor && r.ancho >= i.ancho * 1.5 && `${Math.round(r.ancho / i.ancho)} veces más ancha`].filter(Boolean).join(' · ')
   if (/^\d+×\d+$/.test(medidas.textContent)) medidas.classList.add('repetida') // en la ficha ya va en su línea
   const cara = Object.assign(document.createElement('span'), { className: 'cara' }), copia = i.ancho && i.alto && !i.stream ? `${i.ancho}×${i.alto}` : ''
   if (mayor) cara.append(Object.assign(document.createElement('s'), { textContent: copia }), Object.assign(document.createElement('em'), { textContent: `${r.ancho}×${r.alto}` }))
   else cara.textContent = i.tipo === 'documento' ? '' : copia // la duración ya va sobre la miniatura
-  info.append(Object.assign(document.createElement('span'), { className: 'nombre', textContent: tituloDe(i) }), cara, tipo, medidas, uno)
+  info.append(Object.assign(document.createElement('span'), { className: 'nombre', textContent: tituloDe(i), title: i.tipo === 'documento' ? nombreDoc(i) : '' }), cara, tipo, medidas, uno)
 
   const dato = datoDe(i)
   if (dato) t.append(Object.assign(document.createElement('span'), { className: 'dato', textContent: dato }))
@@ -343,10 +348,10 @@ function pintar() {
   if (portadas.length === 1 && sueltos.length === 1) sueltos[0].poster = portadas[0].url
   $('#grid-foco').replaceChildren(...foco.map(ficha))
   $('#grid-resto').replaceChildren(...resto.slice(0, tope).map(ficha))
-  $('#titulo-resto').textContent = filtro === 'elegidos' ? 'Elegidos' : orden !== 'pagina' ? ORDENES.find(([k]) => k === orden)[1] : filtro === 'pantalla' && resto.length ? 'También en pantalla' : foco.length || filtro === 'pantalla' ? 'Resto de la página' : 'Toda la página'
+  $('#titulo-resto').textContent = filtro === 'documento' && lista.length ? resumenDocs(lista) : filtro === 'elegidos' ? 'Elegidos' : orden !== 'pagina' ? ORDENES.find(([k]) => k === orden)[1] : filtro === 'pantalla' && resto.length ? 'También en pantalla' : foco.length || filtro === 'pantalla' ? 'Resto de la página' : 'Toda la página'
   $('#sec-foco').hidden = !foco.length
   $('#sec-resto').hidden = false
-  const solo = !lista.length && filtro === 'pantalla' && !!datos.documento // nada más a la vista: el documento ocupa su sitio
+  const solo = !lista.length && ['pantalla', 'documento'].includes(filtro) && !!datos.documento // nada más a la vista: el documento ocupa su sitio
   $('#abierto').hidden = !solo
   document.body.classList.toggle('solo-documento', solo && !elegidos.size)
   $('#vacio').hidden = !!lista.length || solo
@@ -354,19 +359,46 @@ function pintar() {
   $('#cuenta').textContent = `${datos.items.length} en la página`
   pintarFormatos()
   pintarControles()
+  pintarPestanas()
   pintarInicio()
   contar()
 }
+/** «4 documentos · 12,3 MB»; el peso, solo cuando se sabe el de todos. */
+function resumenDocs(lista) {
+  const pesos = lista.map((i) => conocidos.get(i.url)?.peso || 0)
+  return `${lista.length} documento${lista.length === 1 ? '' : 's'}${pesos.every(Boolean) ? ` · ${mb(pesos.reduce((a, b) => a + b, 0))}` : ''}`
+}
+/** Cuántos hay en cada pestaña, y la marca azul bajo la activa. */
+function pintarPestanas() {
+  for (const b of $('#filtros').children) {
+    const f = b.dataset.f, n = datos.items.filter((i) => (!i.portada || f === 'imagen') && (f === 'todo' || (f === 'pantalla' ? enPantalla(i) : i.tipo === f))).length + (f === 'documento' && datos.documento ? 1 : 0)
+    b.dataset.n = n > 9999 ? corta.format(n) : n
+    b.classList.toggle('sin-nada', !n)
+  }
+  marcarPestana()
+}
+function marcarPestana() {
+  const nav = $('#filtros'), b = nav.querySelector('.is-active')
+  nav.classList.toggle('sin-marca', !b)
+  if (b) { nav.style.setProperty('--x', `${b.offsetLeft}px`); nav.style.setProperty('--ancho', `${b.offsetWidth}px`) }
+}
+new ResizeObserver(marcarPestana).observe($('#filtros'))
+document.fonts.ready.then(marcarPestana)
 
 function contar() {
+  const vistos = datos ? visibles() : [], puestos = vistos.filter((i) => elegidos.has(i.url)).length, todos = !!puestos && puestos === vistos.length
+  $('#btn-todos').setAttribute('aria-pressed', todos ? 'true' : puestos ? 'mixed' : 'false')
+  $('#btn-todos-txt').textContent = todos ? 'Quitar todo' : 'Elegir todo'
+  $('#btn-todos').disabled = !vistos.length
   $('#eleccion').hidden = !elegidos.size || !datos
   $('#btn-ver').textContent = filtro === 'elegidos' ? 'Ver todo' : elegidos.size === 1 ? 'Ver 1 elegido' : `Ver ${elegidos.size} elegidos`
   $('#btn-ver').setAttribute('aria-pressed', filtro === 'elegidos')
   if (bajando) return
   // Lo elegido se va leyendo mientras se elige; con listas largas, solo el principio.
   if (tocado) datos?.items.filter((i) => i.stream && elegidos.has(i.url)).slice(0, 12).forEach(adelantar)
-  $('#btn-bajar').textContent = `Descargar (${elegidos.size})`
-  $('#btn-bajar').disabled = !elegidos.size || !datos
+  // Sin nada elegido, un clic baja todo lo de la pestaña.
+  $('#btn-bajar').textContent = elegidos.size || !vistos.length ? `Descargar (${elegidos.size})` : `Descargar todo (${vistos.length})`
+  $('#btn-bajar').disabled = !datos || !(elegidos.size || vistos.length)
 }
 
 const FALTA_MOTOR = M.tienda ? 'este vídeo necesita el motor, un programa aparte: está en eyver.top/p/serapeo' : 'este vídeo pide el motor: actívalo en Ajustes → Motor de vídeo'
@@ -494,7 +526,7 @@ function carpetaDe(archivos, comun) {
 }
 
 const PARALELAS = 16
-const mb = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`
+const mb = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(b / 1024))} KB`
 const SIN_DATOS_MS = 30000, MAX_EN_ZIP = 500 * 1048576 // más grande: lo baja Chrome aparte, sin pasar por la memoria del panel
 const MAX_POR_ZIP = 1024 * 1048576, BLOQUE = 8 * 1048576
 let bajando = false, ocultar = null
@@ -606,17 +638,46 @@ let nombres = 'url'
 const nombrePagina = (d) => M.nombrePagina(d.pagina, d.titulo, nombres)
 const guardar = (url, filename) => chrome.downloads.download({ url, filename, conflictAction: 'uniquify' })
 
-async function uno(i, carpeta, p) {
+async function uno(i, carpeta, p, signal, n = 1) {
   const esDoc = i.tipo === 'documento'
   if (esDoc && !conocidos.get(i.url)) conocidos.set(i.url, await DOCUMENTOS.comprobar(fuentes(i), (u) => M.esRedLocal(u, datos.host)))
   const real = !esDoc && i.respaldos?.length && !conocidos.get(i.url) ? await M.disponible(fuentes(i)) : null
-  const d = await seguir(await guardar(real?.url || fuentes(i).at(-1), `${carpeta}/${nombreDe(i, 1, real?.mime)}`), p)
+  if (signal?.aborted) throw new Error('cancelada')
+  const id = await guardar(real?.url || fuentes(i).at(-1), `${carpeta}/${nombreDe(i, n, real?.mime)}`), parar = () => chrome.downloads.cancel(id).catch(() => {})
+  signal?.addEventListener('abort', parar)
+  if (signal?.aborted) parar()
+  const d = await seguir(id, p)
+  signal?.removeEventListener('abort', parar)
+  if (signal?.aborted && d.state !== 'complete') throw new Error('cancelada')
   if (d.state !== 'complete') throw new Error(d.error || 'interrumpida')
   return `Guardado en Descargas/${carpeta}/${d.filename.split(/[\\/]/).pop()}.`
 }
 
+/** Varios archivos, cada uno por su lado y sin descomprimir nada después. El ZIP tarda algo menos: 1,6 s frente a 2,4 s con doce de 3 MB. */
+async function sueltos(lista, carpeta, p, deQuien, signal) {
+  const recibido = lista.map(() => 0), tamano = lista.map(() => 0), bien = [], mal = []
+  const sumar = (xs) => xs.reduce((a, b) => a + b, 0)
+  let siguiente = 0
+  const avisar = () => p.avance(sumar(recibido), tamano.every(Boolean) ? sumar(tamano) : 0, bien.length + mal.length)
+  const trabajador = async () => {
+    while (siguiente < lista.length && !signal.aborted) {
+      const n = siguiente++, i = lista[n]
+      try {
+        await uno(i, [carpeta, deQuien(i)].filter(Boolean).join('/'), { avance: (b, t) => { recibido[n] = b; tamano[n] = t; avisar() } }, signal, n + 1)
+        bien.push(i)
+      } catch { mal.push(i) }
+      avisar()
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(PARALELAS, lista.length) }, trabajador))
+  if (signal.aborted) throw new Error('cancelada')
+  if (!bien.length) throw new Error('no se pudo bajar nada')
+  return { aviso: `${bien.length} archivo${bien.length === 1 ? '' : 's'} en Descargas/${carpeta}.${notaPerdidos(mal)}`, bien }
+}
+const notaPerdidos = (xs) => (xs.length ? ` ${xs.length} no se ${xs.length === 1 ? 'pudo' : 'pudieron'} bajar: ${xs.slice(0, 2).map((i) => i.nombre || tituloDe(i)).join(', ')}${xs.length > 2 ? '…' : ''}.${xs.some((i) => i.tipo === 'documento') ? ' Ábrelo en su página: puede pedir que inicies sesión.' : ''}` : '')
+
 /** Varios archivos: se bajan en paralelo dentro del panel y salen en un solo ZIP. */
-async function varios(lista, carpeta, p, base, deQuien = () => '') {
+async function varios(lista, carpeta, p, base, deQuien = () => '', signal = null) {
   // Un solo autor: el ZIP va a su carpeta. Varios: uno solo, con una carpeta por autor dentro.
   const suyos = new Set(lista.map(deQuien)), dentro = (i) => (suyos.size > 1 && deQuien(i) ? `${deQuien(i)}/` : '')
   if (suyos.size === 1 && deQuien(lista[0])) carpeta += `/${deQuien(lista[0])}`
@@ -659,11 +720,13 @@ async function varios(lista, carpeta, p, base, deQuien = () => '') {
     throw error
   }
   async function trabajador() {
-    while (siguiente < lista.length) {
+    while (siguiente < lista.length && !signal?.aborted) {
       const n = siguiente++, i = lista[n]
       // Un servidor que deja de mandar datos no puede colgar el panel: 30 s callado y se aborta.
       const corte = new AbortController()
       let reloj = setTimeout(() => corte.abort(), SIN_DATOS_MS), disco
+      const parar = () => corte.abort()
+      signal?.addEventListener('abort', parar)
       try {
         const r = await abrir(i, corte.signal)
         tamano[n] = Number(r.headers.get('content-length')) || 0
@@ -691,12 +754,17 @@ async function varios(lista, carpeta, p, base, deQuien = () => '') {
         recibido[n] = 0
         fallidos.push(i)
         if (e.message === 'redirigido a la red interna') internos.add(i) // eso no se reintenta aparte
-      } finally { clearTimeout(reloj); corte.abort() }
+      } finally { clearTimeout(reloj); signal?.removeEventListener('abort', parar); corte.abort() }
       hechos++
       avisar()
     }
   }
   await Promise.all(Array.from({ length: Math.min(PARALELAS, lista.length) }, trabajador))
+  if (signal?.aborted) {
+    await volcado.catch(() => {})
+    await ZIP.borrar(archivos.filter(Boolean).map((a) => a.datos))
+    throw new Error('cancelada')
+  }
 
   volcar(true)
   await volcado
@@ -709,7 +777,7 @@ async function varios(lista, carpeta, p, base, deQuien = () => '') {
   if (!guardados && !sueltos) throw new Error('no se pudo bajar nada')
   if (sueltos) texto += ` ${sueltos} más, fuera del ZIP.`
   const perdidos = lista.filter((i) => !bien.includes(i))
-  if (perdidos.length) texto += ` ${perdidos.length} no se ${perdidos.length === 1 ? 'pudo' : 'pudieron'} bajar: ${perdidos.slice(0, 2).map((i) => i.nombre || tituloDe(i)).join(', ')}${perdidos.length > 2 ? '…' : ''}.${perdidos.some((i) => i.tipo === 'documento') ? ' Ábrelo en su página: puede pedir que inicies sesión.' : ''}`
+  texto += notaPerdidos(perdidos)
   return { aviso: texto.trim(), bien }
 }
 
@@ -753,16 +821,19 @@ async function bajar(items, audio = calidad === 'audio') {
       p.fin(!perdidos.length, avisos.join(' ') || 'Lo baja Chrome…')
     }
     if (directos.length) {
-      const p = barra(directos, directos.length > 1 ? `Comprimiendo ${directos.length} archivos en un ZIP` : 'Descargando')
+      const enZip = entrega !== 'sueltos', p = barra(directos, directos.length > 1 ? `${enZip ? 'Comprimiendo' : 'Bajando'} ${directos.length} archivos${enZip ? ' en un ZIP' : ''}` : 'Descargando')
+      const corte = new AbortController(), deQuien = (i) => autores.get(i) || ''
       let ok = true, aviso
+      $('#btn-cancelar').hidden = false
+      $('#btn-cancelar').onclick = () => corte.abort()
       try {
-        const r = directos.length === 1 ? { aviso: await uno(directos[0], [carpeta, autores.get(directos[0])].filter(Boolean).join('/'), p), bien: directos } : await varios(directos, carpeta, p, base, (i) => autores.get(i) || '')
+        const r = directos.length === 1 ? { aviso: await uno(directos[0], [carpeta, deQuien(directos[0])].filter(Boolean).join('/'), p, corte.signal), bien: directos } : enZip ? await varios(directos, carpeta, p, base, deQuien, corte.signal) : await sueltos(directos, carpeta, p, deQuien, corte.signal)
         aviso = r.aviso
         bien.push(...r.bien)
       } catch (e) {
         ok = false
-        aviso = `La descarga falló (${e.message}).`
-      }
+        aviso = e.message === 'cancelada' ? 'Descarga cancelada.' : `La descarga falló (${e.message}).`
+      } finally { $('#btn-cancelar').hidden = true }
       avisos.push(aviso)
       p.fin(ok, aviso)
     }
@@ -783,11 +854,11 @@ async function bajarEnlaces(enlaces) {
   const sitio = (u) => new URL(u).hostname.replace(/^www\./, ''), deEnlace = (u) => (porAutor ? M.carpetaAutor(M.autorDe(u)) : '')
   const audio = calidad === 'audio', errores = new Map(), bien = [] // enlace → motivo
   const p = barra(enlaces.map((url) => ({ stream: true, tipo: 'video', url, pagina: url, poster: M.miniaturaYouTube(url) })), `Bajando ${enlaces.length} enlace${enlaces.length === 1 ? '' : 's'}`)
-  let videos = 0, sueltos = 0, soloVideo = 0
+  let videos = 0, sueltos = 0, soloVideo = 0, tapadas = false
   try {
     // Un enlace que no es de una red puede ser el propio archivo: se pregunta por su original.
     enlaces.filter(M.vetada).forEach((u) => errores.set(u, M.motivo(u)))
-    const archivos = new Map(), cola = enlaces.filter((u) => !M.plataforma(u) && !errores.has(u))
+    const archivos = new Map(), docs = enlaces.filter((u) => !errores.has(u) && !M.plataforma(u) && (DOCUMENTOS.deEnlace(u)?.modo || /^Google|^Dropbox$|^SharePoint$|^arXiv$/.test(DOCUMENTOS.deEnlace(u)?.sitio))), cola = enlaces.filter((u) => !M.plataforma(u) && !errores.has(u) && !docs.includes(u))
     const mirar = async () => {
       for (let u; (u = cola.shift());) {
         const real = await M.disponible(M.originales(u))
@@ -795,7 +866,9 @@ async function bajarEnlaces(enlaces) {
       }
     }
     await Promise.all(Array.from({ length: PARALELAS }, mirar))
-    const alMotor = enlaces.filter((u) => !archivos.has(u) && !errores.has(u))
+    // Uno detrás de otro: cada uno ya baja sus páginas a la vez, y Scribd necesita estar a la vista.
+    for (const u of docs) { try { tapadas ||= / fuera\.$/.test(await porEnlace(u, p)); sueltos++; bien.push({ tipo: 'documento', url: u, pagina: u }) } catch (e) { errores.set(u, e.message) } }
+    const alMotor = enlaces.filter((u) => !archivos.has(u) && !errores.has(u) && !docs.includes(u))
     if (alMotor.length) {
       const r = await motor(alMotor.map((url) => ({
         url, pagina: url, manifiestos: [], sitio: sitio(url), varios: !!M.plataforma(url), ...comoSale(audio), porAutor, autor: deEnlace(url), sinAdultos: M.sinAdultos,
@@ -830,6 +903,7 @@ async function bajarEnlaces(enlaces) {
   const total = videos + sueltos, avisos = [`${total} archivo${total === 1 ? '' : 's'} en Descargas/Serapeo.`]
   if (errores.size) avisos.push(`${errores.size === 1 ? '1 no se pudo bajar y sigue' : `${errores.size} no se pudieron bajar y siguen`} en la lista: ${[...new Set(errores.values())].slice(0, 3).join('; ')}.`)
   if (soloVideo) avisos.push(`Si ${soloVideo === 1 ? 'esa publicación lleva' : 'esas publicaciones llevan'} también fotos, abre tu sesión de Instagram y repite.`)
+  if (tapadas) avisos.push('Las páginas que el sitio tapa quedaron fuera.')
   anotarBajados(bien)
   p.fin(!errores.size, avisos.join(' '))
   estado(avisos.join(' '))
@@ -845,68 +919,153 @@ function pintarDocumento() {
   const [ext] = formatoElegido(d), nombre = ext.toUpperCase()
   $('#documento-titulo').textContent = d.nombre || 'Documento'
   $('#documento-sitio').textContent = [d.sitio, d.paginas && `${d.paginas} páginas`].filter(Boolean).join(' · ')
-  $('#documento-btn').textContent = d.veto ? 'No se puede descargar' : `Descargar ${nombre || 'original'}`
-  $('#documento-btn').title = d.veto || ''
-  $('#documento-btn').disabled = !!d.veto || bajando
+  if (d.base && !d.paginas) { // Issuu no siempre dice cuántas son
+    $('#documento-btn').textContent = 'Contando páginas…'
+    $('#documento-btn').disabled = $('#documento-formato').hidden = $('#documento-paginas').hidden = true
+    contarPaginas(d).then((lleno) => { if (datos?.documento !== d) return; if (lleno) { datos.documento = lleno; pintarDocumento() } else $('#documento-btn').textContent = 'No se pudieron contar las páginas' })
+    return
+  }
+  // Al pasar a otro documento, sus páginas empiezan sin elegir.
+  const elegir = $('#documento-paginas'), campo = elegir.querySelector('input')
+  if (elegir.dataset.de !== d.clave) { elegir.dataset.de = d.clave; campo.value = '' }
+  elegir.hidden = !d.modo || d.paginas < 2
+  const cuales = d.modo && paginasPedidas(d), parte = cuales && cuales.length < d.paginas
+  campo.setAttribute('aria-invalid', d.modo && !cuales ? 'true' : 'false')
+  $('#documento-paginas-nota').textContent = d.modo && !cuales ? `Entre 1 y ${d.paginas}, como 1-5, 8` : parte ? `${cuales.length} de ${d.paginas}` : ''
+  $('#documento-btn').textContent = `Descargar ${nombre || 'original'}`
+  $('#documento-btn').disabled = !!(d.modo && !cuales) || bajando
   $('#documento-formato').textContent = nombre
   $('#documento-formato').hidden = d.formatos.length < 2
   $('#abierto-ext').textContent = nombre || DOCUMENTOS.extension(d.nombre).toUpperCase() || 'DOC'
   $('#abierto-titulo').textContent = d.nombre || 'Documento'
-  $('#abierto-nota').textContent = d.veto || (d.modo ? 'Serapeo arma el PDF con las páginas que el visor te enseña.' : d.formatos.length > 1 ? 'El original, en el formato que elijas.' : 'El archivo original, tal como se subió.')
+  $('#abierto-nota').textContent = (d.modo === 'laminas' ? 'Las láminas en su mayor tamaño: PDF para leer, PPTX para presentar o ZIP con las imágenes.' : d.modo ? 'Las páginas que el visor te enseña: PDF con su texto, ZIP de imágenes o solo el texto.' : d.formatos.length > 1 ? 'El original, en el formato que elijas.' : 'El archivo original, tal como se subió.')
 }
 $('#documento-formato').onclick = (e) => desplegar(e.currentTarget, datos.documento.formatos.map(([x]) => [x, x.toUpperCase(), x === formatoElegido(datos.documento)[0]]), (x) => { localStorage.formatoDoc = x; pintarDocumento() })
 $('#documento-btn').onclick = () => bajarDocumento(datos.documento)
 
-/** Una imagen de la red como hoja JPEG de un PDF. */
-async function hojaDe(u, signal) {
-  const r = await fetch(u, { signal, headers: { accept: 'image/jpeg' } })
-  if (!r.ok) throw new Error(`una lámina no responde (${r.status})`)
-  const b = await r.blob(), m = await createImageBitmap(b), hoja = { ancho: m.width, alto: m.height, dpr: 2, jpeg: b }
-  if (b.type !== 'image/jpeg') { const c = new OffscreenCanvas(m.width, m.height); c.getContext('2d').drawImage(m, 0, 0); hoja.jpeg = await c.convertToBlob({ type: 'image/jpeg', quality: 0.92 }) }
-  m.close()
-  return hoja
+const cuentas = new Map() // la página se relee cada pocos segundos: se cuenta una vez
+/** El mismo documento con sus páginas contadas; null si no se pudo. */
+async function contarPaginas(d) {
+  if (!cuentas.has(d.base)) cuentas.set(d.base, DOCUMENTOS.contar(async (n) => { for (const u of DOCUMENTOS.paginasIssuu(d, n).laminas[n - 1]) if ((await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(15000) })).ok) return true; return false }).catch(() => 0))
+  const n = await cuentas.get(d.base)
+  if (!n) cuentas.delete(d.base)
+  return n ? DOCUMENTOS.paginasIssuu(d, n) : null
 }
-/** Las páginas que enseña el visor, juntas en un PDF. Lo que el sitio tapa queda fuera, y se dice. */
-async function armarPdf(d, p) {
+/** Las páginas pedidas, desde 0; null si lo escrito no se entiende. */
+const paginasPedidas = (d) => DOCUMENTOS.rango($('#documento-paginas input').value, d.paginas)
+$('#documento-paginas input').oninput = () => pintarDocumento()
+$('#documento-paginas input').onkeydown = (e) => { if (e.key === 'Enter' && !$('#documento-btn').disabled) $('#documento-btn').click() }
+
+/** Una lámina de la red como JPEG con su medida. `us`: sus tamaños, de mayor a menor. */
+async function hojaDe(us, signal, num) {
+  let motivo
+  for (const u of us) {
+    for (let intento = 0; intento < 2; intento++) {
+      try {
+        const r = await fetch(u, { signal, headers: { accept: 'image/jpeg' } })
+        if (!r.ok) { motivo = new Error(`la lámina ${num} no responde (${r.status})`); if (r.status < 500 && r.status !== 429) break; await new Promise((x) => setTimeout(x, 400)); continue }
+        const b = await r.blob(), bytes = new Uint8Array(await b.arrayBuffer()), m = CAPTURA.medirJpeg(bytes)
+        if (m?.colores === 3) return { ancho: m.ancho, alto: m.alto, dpr: 2, jpeg: new Blob([bytes], { type: 'image/jpeg' }), num }
+        const i = await createImageBitmap(b), c = new OffscreenCanvas(i.width, i.height), x = c.getContext('2d') // WebP, gris o CMYK: se pasa a un JPEG corriente
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0); i.close()
+        return { ancho: c.width, alto: c.height, dpr: 2, jpeg: await c.convertToBlob({ type: 'image/jpeg', quality: 0.92 }), num }
+      } catch (e) { if (signal.aborted) throw e; motivo = e }
+    }
+  }
+  throw motivo
+}
+/** Las páginas o láminas de un documento que hay que armar: { hojas, tapadas }. */
+async function juntarHojas(d, cuales, p, tab, soloTexto) {
   const corte = new AbortController()
   $('#btn-cancelar').hidden = false
   $('#btn-cancelar').onclick = () => corte.abort()
   try {
-    if (d.modo === 'paginas') return await CAPTURA.hojas(await pestana(), DOCUMENTOS.HOJA, { sigue: () => !corte.signal.aborted, avisar: (n, de) => p.avance(0, 0, n, de) })
-    const hojas = Array(d.laminas.length)
+    if (d.modo === 'paginas') return await CAPTURA.hojas(tab || await pestana(), DOCUMENTOS.HOJA, { cuales, soloTexto, sigue: () => !corte.signal.aborted, avisar: (n, de) => p.avance(0, 0, n, de) })
+    const hojas = Array(cuales.length)
     let siguiente = 0, hechas = 0
-    const uno = async () => { while (siguiente < hojas.length) { const n = siguiente++; hojas[n] = await hojaDe(d.laminas[n], corte.signal); p.avance(0, 0, ++hechas, hojas.length) } }
-    await Promise.all(Array.from({ length: 8 }, uno)).catch((e) => { corte.abort(); throw e })
-    return { pdf: await CAPTURA.pdf(hojas), hojas: hojas.length, tapadas: 0 }
-  } catch (e) { throw corte.signal.aborted && e.name === 'AbortError' ? new Error('cancelada') : e } finally { $('#btn-cancelar').hidden = true }
+    const uno = async () => { while (siguiente < hojas.length) { const n = siguiente++; hojas[n] = await hojaDe(d.laminas[cuales[n]], corte.signal, cuales[n] + 1); p.avance(0, 0, ++hechas, hojas.length) } }
+    await Promise.all(Array.from({ length: 24 }, uno)).catch((e) => { if (!corte.signal.aborted) corte.abort(); else if (e.name === 'AbortError') throw new Error('cancelada'); throw e })
+    return { hojas, tapadas: 0 }
+  } finally { $('#btn-cancelar').hidden = true }
 }
-async function bajarDocumento(d) {
-  if (bajando || enMarcha || !d || d.veto) return
+/** El texto de una página en su orden: de arriba abajo y, en la misma línea, de izquierda a derecha. */
+function textoDe({ texto = [] }) {
+  const lineas = []
+  for (const t of [...texto].sort((a, b) => a.y - b.y)) { const l = lineas.at(-1); l && t.y - l.y < Math.min(l.h, t.h) * 0.6 ? l.xs.push(t) : lineas.push({ y: t.y, h: t.h, xs: [t] }) }
+  return lineas.map((l) => l.xs.sort((a, b) => a.x - b.x).map((t) => t.t).join(' ')).join('\n')
+}
+/** Un documento armado en el formato pedido: { blob, tapadas }. */
+async function armar(d, ext, cuales, p, tab) {
+  const { hojas, tapadas } = await juntarHojas(d, cuales, p, tab, ext === 'txt'), cifras = String(d.paginas).length
+  if (ext === 'pdf') return { blob: await CAPTURA.pdf(hojas), tapadas }
+  if (ext === 'txt') {
+    const t = hojas.map((h) => `— ${h.num} —\n${textoDe(h)}`).join('\n\n')
+    if (!hojas.some((h) => h.texto?.length)) throw new Error('estas páginas son imágenes, sin texto que copiar: elige PDF')
+    return { blob: new Blob([t], { type: 'text/plain' }), tapadas }
+  }
+  for (const h of hojas) h.crc = ZIP.crc32(0, new Uint8Array(await h.jpeg.arrayBuffer()))
+  if (ext === 'pptx') return { blob: PPTX.crear(hojas, d.nombre), tapadas }
+  return { blob: ZIP.crear(hojas.map((h) => ({ nombre: `${String(h.num).padStart(Math.max(2, cifras), '0')}.jpg`, crc: h.crc, datos: h.jpeg }))), tapadas }
+}
+const notaTapadas = (n) => (n ? ` ${n === 1 ? '1 página que el sitio tapa quedó' : `${n} páginas que el sitio tapa quedaron`} fuera.` : '')
+/** Baja un documento, armado o tal cual, y devuelve la frase del final. Lanza el motivo si no se pudo. */
+async function traerDocumento(d, { ext, direcciones, cuales, p, host, tab }) {
+  const carpeta = `Serapeo/${host.replace(/^www\./, '') || 'documentos'}`
+  let url, nombre, nota = ''
+  if (d.modo) {
+    const r = await armar(d, ext, cuales, p, tab)
+    url = URL.createObjectURL(r.blob)
+    nombre = DOCUMENTOS.nombreFinal(cuales.length < d.paginas ? `${d.nombre} (${cuales.length} de ${d.paginas})` : d.nombre, '', ext, M.limpio)
+    nota = notaTapadas(r.tapadas)
+  } else {
+    const r = await DOCUMENTOS.comprobar(direcciones, (u) => M.esRedLocal(u, host))
+    url = r.url; nombre = DOCUMENTOS.nombreFinal(r.nombre || d.nombre, r.mime, r.nombre ? '' : ext, M.limpio)
+  }
+  try {
+    const f = await seguir(await guardar(url, `${carpeta}/${nombre}`), p)
+    if (f.state !== 'complete') throw new Error(f.error || 'interrumpida')
+    return `Guardado en Descargas/${carpeta}/${f.filename.split(/[\\/]/).pop()}.${nota}`
+  } finally { if (d.modo) URL.revokeObjectURL(url) }
+}
+async function bajarDocumento(d, pedido) {
+  if (bajando || enMarcha || !d) return
+  if (d.base && !d.paginas && !(d = await contarPaginas(d))) return estado('No se pudieron contar las páginas: repite en un momento.')
+  const [ext, direcciones] = d.formatos.find(([x]) => x && x === pedido) || formatoElegido(d), cuales = d.modo && paginasPedidas(d)
+  if (d.modo && !cuales) return estado(`Escribe páginas entre 1 y ${d.paginas}, como 1-5, 8.`)
   bajando = true
-  const [ext, direcciones] = formatoElegido(d), host = datos.host, carpeta = `Serapeo/${host.replace(/^www\./, '') || 'documentos'}`
   const p = barra([{ tipo: 'documento', ext, url: d.clave, nombre: d.nombre, sitio: d.sitio }], 'Descargando documento')
   let texto, ok = true
   $('#documento-btn').disabled = true
-  try {
-    let url, nombre, propia = false, nota = ''
-    if (d.modo) {
-      const r = await armarPdf(d, p)
-      url = URL.createObjectURL(r.pdf); propia = true
-      nombre = DOCUMENTOS.nombreFinal(d.nombre, '', 'pdf', M.limpio)
-      nota = r.tapadas ? ` ${r.tapadas === 1 ? '1 página que el sitio tapa quedó' : `${r.tapadas} páginas que el sitio tapa quedaron`} fuera.` : ''
-    } else {
-      const r = await DOCUMENTOS.comprobar(direcciones, (u) => M.esRedLocal(u, host))
-      url = r.url; nombre = DOCUMENTOS.nombreFinal(r.nombre || d.nombre, r.mime, r.nombre ? '' : ext, M.limpio)
-    }
-    try {
-      const f = await seguir(await guardar(url, `${carpeta}/${nombre}`), p)
-      if (f.state !== 'complete') throw new Error(f.error || 'interrumpida')
-      texto = `Guardado en Descargas/${carpeta}/${f.filename.split(/[\\/]/).pop()}.${nota}`
-    } finally { if (propia) URL.revokeObjectURL(url) }
-  } catch (e) { ok = false; texto = e.message === 'cancelada' ? 'Descarga cancelada.' : `No se pudo descargar: ${e.message}.` } finally { bajando = false }
+  try { texto = await traerDocumento(d, { ext, direcciones, cuales, p, host: datos.host }) } catch (e) { ok = false; texto = e.message === 'cancelada' ? 'Descarga cancelada.' : `No se pudo descargar: ${e.message}.` } finally { bajando = false }
   p.fin(ok, texto)
   estado(texto)
   if (datos) pintarDocumento()
+}
+/** Un documento por su enlace, sin tenerlo abierto. SlideShare se lee de su HTML; Scribd carga sus páginas al verlas, así que se abre un momento y se cierra. */
+async function porEnlace(u, p) {
+  const host = new URL(u).hostname, sin = DOCUMENTOS.deEnlace(u)
+  if (!sin.modo) { const [ext, direcciones] = formatoElegido(sin); return traerDocumento(sin, { ext, direcciones, p, host }) }
+  let d = null, tab = null
+  if (sin.modo !== 'paginas') d = await fetch(u, { credentials: 'include', signal: AbortSignal.timeout(20000) }).then(async (r) => (r.ok ? DOCUMENTOS.deHtml(u, await r.text()) : null)).catch(() => null)
+  const antes = d ? null : (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]
+  try {
+    if (!d) {
+      tab = await chrome.tabs.create({ url: u, active: true })
+      let lista = 0 // cuándo terminó de cargar: si 6 s después no hay documento, no lo habrá
+      for (const t = Date.now(); !d && Date.now() - t < 20000 && !(lista && Date.now() - lista > 6000);) {
+        await new Promise((r) => setTimeout(r, 200))
+        if (!lista && (await chrome.tabs.get(tab.id)).status === 'complete') lista = Date.now()
+        const [r] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['medios.js', 'documentos.js'] }).then(() => chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => (document.readyState === 'loading' ? null : DOCUMENTOS.abierto()) })).catch(() => [])
+        d = r?.result
+      }
+      if (!d) throw new Error('la página no enseña ningún documento')
+      tab = await chrome.tabs.get(tab.id)
+    }
+    if (d.base && !d.paginas) d = await contarPaginas(d)
+    if (!d) throw new Error('no se pudieron contar sus páginas')
+    const [ext, direcciones] = formatoElegido(d)
+    return await traerDocumento(d, { ext, direcciones, cuales: d.modo && DOCUMENTOS.rango('', d.paginas), p, host, tab })
+  } finally { if (tab) { await chrome.tabs.remove(tab.id).catch(() => {}); if (antes) await chrome.tabs.update(antes.id, { active: true }).catch(() => {}) } }
 }
 /** El botón de la página pide aquí lo que hay que armar: el fondo no puede. */
 async function atenderPedido() {
@@ -914,7 +1073,7 @@ async function atenderPedido() {
   if (!x || Date.now() - x.cuando > 20000 || x.tab !== (await pestana())?.id) return
   await chrome.storage.session.remove('documentoPedido')
   for (let n = 0; n < 40 && datos?.documento?.clave !== x.clave; n++) await new Promise((r) => setTimeout(r, 150))
-  if (datos?.documento?.clave === x.clave) bajarDocumento(datos.documento)
+  if (datos?.documento?.clave === x.clave) bajarDocumento(datos.documento, x.ext)
 }
 chrome.storage.session.onChanged.addListener((c) => { if (c.documentoPedido?.newValue) atenderPedido() })
 atenderPedido()
@@ -953,8 +1112,9 @@ formar(!!localStorage.cuadricula)
 function filtrar(f) {
   filtro = f
   tope = 240
-  for (const x of $('#filtros').children) x.classList.toggle('is-active', x.dataset.f === f)
+  for (const x of $('#filtros').children) { x.classList.toggle('is-active', x.dataset.f === f); x.setAttribute('aria-pressed', x.dataset.f === f) }
   pintar()
+  if (f === 'documento') identificar() // cuánto pesa cada uno
 }
 $('#filtros').onclick = (e) => {
   const b = e.target.closest('button[data-f]')
@@ -983,12 +1143,14 @@ let identificando = 0
 async function identificar() {
   // También el original de lo que está a la vista: su ficha dice cuánto más grande es.
   const mio = ++identificando, conOriginal = datos.items.filter((i) => enPantalla(i) && i.tipo === 'imagen' && (i.respaldos?.length || (i.vista && i.vista !== i.url)) && !conocidos.has(i.url)).slice(0, 40)
-  const cola = [...new Set([...conOriginal, ...datos.items.filter((i) => !i.stream && !formatoDe(i))])]
+  // Los de Google se generan al pedirlos: preguntarles el peso haría trabajar al servidor para nada.
+  const sinPeso = filtro === 'documento' ? datos.items.filter((i) => i.tipo === 'documento' && !conocidos.has(i.url) && !/^Google/.test(i.sitio)).slice(0, 60) : []
+  const cola = [...new Set([...conOriginal, ...sinPeso, ...datos.items.filter((i) => !i.stream && !formatoDe(i))])]
   if (!cola.length) return
   let pintado = Date.now()
   const uno = async () => {
     for (let i; (i = cola.shift()) && mio === identificando;) {
-      if (!conocidos.has(i.url)) conocidos.set(i.url, i.tipo === 'documento' ? await DOCUMENTOS.comprobar(fuentes(i)).catch(() => null) : conOriginal.includes(i) ? await M.mirarOriginal(fuentes(i)) : await M.disponible([i.url, ...(i.respaldos || [])]))
+      if (!conocidos.has(i.url)) conocidos.set(i.url, i.tipo === 'documento' ? await DOCUMENTOS.comprobar(fuentes(i), (u) => M.esRedLocal(u, datos.host)).catch(() => null) : conOriginal.includes(i) ? await M.mirarOriginal(fuentes(i)) : await M.disponible([i.url, ...(i.respaldos || [])]))
       if (Date.now() - pintado > 900 && datos) { pintado = Date.now(); pintarFormatos() }
     }
   }
@@ -1043,6 +1205,11 @@ function pintarControles() {
   $('#btn-afinar').textContent = activos ? `Filtrar · ${activos}` : 'Filtrar'
   $('#btn-afinar').classList.toggle('is-on', !!activos)
   $('#calidad').textContent = CALIDADES.find(([q]) => q === calidad)?.[1] || 'Máxima'
+  // Las fotos, los GIF y los documentos ya salen en su original: ahí se elige cómo se guardan.
+  const conVideo = filtro === 'elegidos' ? datos.items.some((i) => i.tipo === 'video' && elegidos.has(i.url)) : !['imagen', 'gif', 'documento'].includes(filtro)
+  $('#calidad').hidden = !conVideo
+  $('#entrega').hidden = conVideo
+  $('#entrega').textContent = entrega === 'sueltos' ? 'Sueltos' : 'En un ZIP'
   $('#btn-recorrer').hidden = filtro === 'elegidos'
   $('#btn-recorrer').textContent = datos.recorriendo ? `Parar · ${datos.cuantas}` : 'Cargar más'
   $('#btn-recorrer').classList.toggle('desplegar', !datos.recorriendo)
@@ -1132,6 +1299,20 @@ function elegir(que) {
   else if (que !== 'nada') { filtro = que; poner(visibles()) }
   filtrar(filtro)
 }
+/** Todo lo de la pestaña, con sus filtros. Se suma a lo elegido en las otras; si ya estaba todo, lo quita. */
+function elegirTodo() {
+  if (!datos) return
+  const xs = visibles(), quitar = xs.every((i) => elegidos.has(i.url))
+  tocado = true
+  for (const i of xs) quitar ? elegidos.delete(i.url) : elegidos.add(i.url)
+  pintar()
+}
+$('#btn-todos').onclick = elegirTodo
+document.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() !== 'a' || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.target.closest('input:not([type="checkbox"], [type="radio"]), textarea, [popover]')) return
+  e.preventDefault()
+  elegirTodo()
+})
 $('#btn-elegir').onclick = (e) => datos && desplegar(e.currentTarget, [
   ['foco', 'Lo abierto', false, !datos.items.some((i) => i.foco)], ['todo', 'Todo'], ['imagen', 'Fotos'], ['video', 'Vídeos'], ['documento', 'Documentos', false, !datos.items.some((i) => i.tipo === 'documento')],
   ['10', 'Los 10 primeros'], ['50', 'Los 50 primeros'], ['nada', 'Nada'],
@@ -1201,6 +1382,7 @@ $('#umbral').onsubmit = (e) => {
   ponerUmbral({ vistas })
 }
 $('#calidad').onclick = (e) => desplegar(e.currentTarget, CALIDADES.map(([q, t]) => [q, t, q === calidad]), (q) => { localStorage.calidad = calidad = q; if (datos) { pintarControles(); escanear(true) } })
+$('#entrega').onclick = (e) => desplegar(e.currentTarget, [['zip', 'Todo en un ZIP', entrega === 'zip'], ['sueltos', 'Sueltos, sin comprimir', entrega === 'sueltos']], (v) => { localStorage.entrega = entrega = v; if (datos) pintarControles() })
 
 // ── Lo elegido: verlo, quitarlo o guardarlo en una carpeta ──
 $('#btn-ver').onclick = () => {
@@ -1285,7 +1467,7 @@ $('#btn-recorrer').onclick = (e) => {
 new IntersectionObserver(([e]) => { if (e.isIntersecting && datos && visibles().length > tope) { tope += 240; pintar() } }, { root: $('#lista'), rootMargin: '600px' }).observe($('#mas'))
 
 $('#btn-bajar').onclick = () => {
-  const lista = M.clasificar(datos.items.filter((i) => elegidos.has(i.url)), orden)
+  const lista = M.clasificar(elegidos.size ? datos.items.filter((i) => elegidos.has(i.url)) : visibles(), orden)
   const cifras = Math.max(3, String(lista.length).length)
   bajar(lista.map((i, n) => (orden === 'pagina' ? i : { ...i, puesto: `${String(n + 1).padStart(cifras, '0')}-` })))
 }

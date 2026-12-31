@@ -12,7 +12,8 @@
   --sombra: 0 0 0 1px rgb(11 19 51 / .07), 0 16px 48px -8px rgb(11 19 51 / .24);
   --texto: Archivo, system-ui, sans-serif;
   --sale: cubic-bezier(.23, 1, .32, 1);
+  --hoja: 13%; /* cuánto azul lleva la hoja de un documento */
 }
 @media (prefers-color-scheme: dark) {
-  :root { --tinta: #eef1ff; --gris: #a3abcb; --papel: #0a0f24; --bloque: #1a2140; --alto: #121833; --linea: #262e50; --punto: #3b57ff; --punto-vivo: #5670ff; --enlace: #a9baff; --mal: #ff8a80; --activo: #eef1ff; --sobre-activo: #0b1333; --sombra: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 48px -8px rgb(0 0 0 / .7); }
+  :root { --hoja: 30%; --tinta: #eef1ff; --gris: #a3abcb; --papel: #0a0f24; --bloque: #1a2140; --alto: #121833; --linea: #262e50; --punto: #3b57ff; --punto-vivo: #5670ff; --enlace: #a9baff; --mal: #ff8a80; --activo: #eef1ff; --sobre-activo: #0b1333; --sombra: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 48px -8px rgb(0 0 0 / .7); }
 }

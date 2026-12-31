@@ -63,7 +63,7 @@ try {
   await panel.click('#menu [data-v="video"]')
   await panel.click('#btn-bajar')
   await panel.waitForFunction(() => /1 vídeo en/.test(document.querySelector('#estado').textContent))
-  assert.deepEqual((({ url, pagina, calidad }) => ({ url, pagina, calidad }))(await ultimo()), { url: 'https://cdn.ajeno.net/dentro.mp4', pagina: 'https://reproductor.ajeno.net/', calidad: '1080' }, 'se pide como lo pidió su reproductor')
+  assert.deepEqual((({ url, pagina, calidad }) => ({ url, pagina, calidad }))(await ultimo()), { url: 'https://cdn.ajeno.net/dentro.mp4', pagina: 'https://reproductor.ajeno.net/', calidad: 'max' }, 'se pide como lo pidió su reproductor')
 
   await abrir('/cerrado', () => datos.items.some((i) => i.url.endsWith('/cerrado.mp4')) && !datos.items.some((i) => i.url.endsWith('/dentro.mp4')))
 

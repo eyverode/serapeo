@@ -68,10 +68,10 @@ Serapeo es una extensión de Chrome con **panel lateral**. Se abre con el icono 
 - **Fichas**: cada archivo dice qué enseñaba la página, tachado, y qué original hay detrás, con su peso: ~~330×385~~ **2369×2762**. El botón de la cuadrícula cambia a miniaturas grandes.
 - **Cargar más → Toda la página**: Serapeo baja hasta el final por ti, o recuerda lo que va pasando mientras bajas tú, aunque la web lo quite del documento. Después, **Descargar** guarda el lote.
 - **Reels, Shorts y vídeos** (*Cargar más*): en un perfil, en su pestaña de reels o en la sección de reels de la red, carga los últimos 50, 100, 200 o 500, o la página entera. Después ordena por vistas, likes, fecha o duración, y quédate con un tramo en *Duración*. En Instagram, TikTok, YouTube, X, Facebook, Threads y Pinterest.
-- **Filtros**: En pantalla · Todo · Fotos · GIF · Vídeo · Documentos. **Filtrar** abre el orden, la fecha, las vistas, la duración y un botón por cada formato que haya en la página (JPG, PNG, WebP, SVG, MP4…). Elige uno o varios. Lo oculto solo sale en *Todo*.
+- **Filtros**: En pantalla · Todo · Fotos · GIF · Vídeo · Documentos. **Filtrar** abre el orden, la fecha, las vistas, la duración y un botón por cada formato que haya en la página (JPG, PNG, WebP, SVG, MP4…). Elige uno o varios. Lo oculto solo sale en *Todo*. Cada pestaña dice cuántos hay.
 - **Orden**: más vistas, likes, comentarios, compartidos o guardados, por encima de lo normal en ese autor, recientes, antiguos o más grandes. **Fecha** deja solo un periodo. Solo se pueden elegir los órdenes de los que la página da datos. Con un orden puesto, los archivos se numeran por su puesto.
 - **Vista previa en grande**: pasa el cursor por una miniatura, aquí o en **Guardados**, para verla entera y en grande. Si lleva a un vídeo, se reproduce ese vídeo, sin sonido y hasta 720p. El vídeo que tienes abierto se ve en el propio panel. Si un sitio no lo permite, queda la miniatura. Cuando el enlace es una página y no el archivo, hace falta el motor.
-- **Selección**: marca el círculo de las miniaturas que quieras y pulsa **Descargar (N)**; la **↓** de una miniatura baja solo esa. **Elegir** marca de un clic lo abierto, todo, solo los vídeos, solo las imágenes o nada. **Mayús + clic** en otro círculo hace lo mismo con todo lo que hay en medio.
+- **Selección**: marca el círculo de las miniaturas que quieras y pulsa **Descargar (N)**; la **↓** de una miniatura baja solo esa. **Elegir** marca de un clic lo abierto, todo, solo los vídeos, solo las imágenes o nada. **Mayús + clic** en otro círculo hace lo mismo con todo lo que hay en medio. **Elegir todo** (o `Ctrl+A`) marca la pestaña entera, y sin nada marcado el botón pasa a **Descargar todo (N)**. En *Fotos*, *GIF* y *Documentos* eliges si llegan en un ZIP o sueltos.
 - **Lo elegido**: **Ver elegidos** deja a la vista solo lo marcado para que quites lo que sobra, **Quitar todos** lo vacía y **Guardar en** lo lleva a una carpeta, nueva o existente, para descargarlo después por temas. Lo que ya descargaste o guardaste lleva un icono, también en otras visitas.
 - **Encontrarlo en la página**: pulsa una miniatura y la página va hasta ese archivo y lo señala, aunque la web ya lo hubiera quitado. El botón de la flecha vuelve al inicio.
 - **Actualizar**: el panel se relee solo al cambiar de pestaña, al cambiar la URL y cuando el ratón vuelve al panel. **↻** lo fuerza.
@@ -81,17 +81,18 @@ Serapeo es una extensión de Chrome con **panel lateral**. Se abre con el icono 
 - **Reconoce el que tienes abierto.** En un archivo de Google Docs, Hojas de cálculo o Presentaciones, uno de Drive, un visor de Scribd o SlideShare, Dropbox, SharePoint, arXiv, un archivo en GitHub o un PDF, sale un botón **Descargar** abajo a la derecha de la página y al pie del panel. Se aparta de los avisos de cookies, y la × lo esconde en ese documento.
 - **Google Docs, Hojas de cálculo y Presentaciones** bajan en el formato que elijas: PDF, DOCX, ODT, EPUB, TXT, Markdown, RTF, XLSX, CSV, ODS o PPTX, según el archivo. Recuerda el último.
 - **Carpetas de Drive**: la pestaña *Documentos* lista lo que enseña la carpeta, y bajas los que marques, juntos en un ZIP.
-- **Scribd**: arma un PDF con cada página que el visor te enseña, con texto que se busca y se copia. Las que el sitio tapa se quedan fuera, y dice cuántas. En una prueba real, un manual de 59 páginas tardó 51 segundos y pesó 3,7 MB.
-- **SlideShare**: todas las láminas, a su tamaño grande, en un PDF. Una presentación de 85 láminas tardó 21 segundos.
+- **Scribd**: cada página que el visor te enseña, en un PDF con texto que se busca y se copia, en un ZIP de imágenes o solo el texto. Elige páginas, como `1-5, 8`, o llévatelas todas. Las que el sitio tapa se quedan fuera, y dice cuántas.
+- **SlideShare e Issuu**: cada lámina o página en el mayor tamaño que enseña el sitio, en PDF, PPTX o un ZIP de imágenes. En el PPTX cada lámina es una imagen: su texto no se edita.
+- **Academia**: el PDF que subió su autor. El sitio pide tener la sesión abierta.
 - **Cualquier página con enlaces a archivos**: PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, CSV, ZIP y más salen en *Documentos*. Si un enlace resulta ser una página de inicio de sesión, no la guarda como si fuera el documento: el panel dice cuál falló.
-- **Límites que respeta**: si el dueño desactivó la descarga en Drive o SlideShare, Serapeo no se la salta.
+- **Límites que respeta**: si el dueño desactivó la descarga en Drive, o un sitio tapa una página, Serapeo no se lo salta. En SlideShare guarda las láminas que ya ves, no el archivo del autor.
 
 **Descargar**
 - **Originales**: si la página enseña una copia reducida, como `foto?format=webp&w=400`, Serapeo pide el original (`foto`). Si el original no responde, baja la copia de la página. La miniatura muestra el formato real.
 - **Imágenes, GIF y vídeos directos** se guardan en `Descargas/Serapeo/<sitio>/`. Varios archivos a la vez llegan en un solo ZIP. En las imágenes se usa el candidato más grande del `srcset`. Entre los GIF van los mp4 que X usa como GIF.
-- **Pegar enlaces** (el icono de la cadena): pega todos los que quieras, de cualquier web. Bajan hasta ocho vídeos a la vez en la calidad elegida y el resto espera su turno. Los repetidos cuentan una vez y los que fallan se quedan en el cuadro para reintentarlos. En Instagram, las fotos y las cuentas privadas necesitan tu sesión abierta.
+- **Pegar enlaces** (el icono de la cadena): pega todos los que quieras, de cualquier web. Bajan hasta ocho vídeos a la vez en la calidad elegida y el resto espera su turno. Los repetidos cuentan una vez y los que fallan se quedan en el cuadro para reintentarlos. En Instagram, las fotos y las cuentas privadas necesitan tu sesión abierta. También valen los enlaces a documentos: Scribd, SlideShare, Issuu, Academia, Google Docs, Drive y arXiv.
 - **Vídeos** de cualquier web, sea o no una red social: van al motor incluido (yt-dlp + ffmpeg), que el navegador arranca y cierra solo. Sirve para archivos directos, streaming HLS y DASH, reproductores incrustados de otra web y páginas de YouTube, Instagram, TikTok, X, Facebook, Vimeo, Twitch, Reddit, Pinterest, Threads, Dailymotion y las demás que conoce yt-dlp. Cada vídeo baja en hasta 16 trozos a la vez, que se reparten cuando bajan varios (ocho como mucho), y se une al final. El motor lee por adelantado el vídeo abierto y los que marcas, así que **Descargar** empieza al momento. **Instagram** llega a 1080p sin iniciar sesión; lo que el motor no pueda leer sale de la sesión abierta en tu navegador.
-- **Calidad**: 1080p de partida, que baja mucho más rápido que 4K, o la que elijas: la mejor disponible o un límite de 4K a 360p. Se recuerda. Si el sitio ofrece AV1, con un límite se usa ese: la misma resolución con la mitad de peso o menos. *Máxima* prefiere H.264, que también se abre en equipos antiguos.
+- **Calidad**: *Máxima* de partida, lo mejor que tenga el sitio. Un límite, de 4K a 360p, pesa menos y baja antes. Se recuerda. Si el sitio ofrece AV1, con un límite se usa ese: la misma resolución con la mitad de peso o menos. *Máxima* prefiere H.264, que también se abre en equipos antiguos.
 - **Solo audio**: si el vídeo abierto tiene sonido, un segundo botón guarda solo el audio, copiado tal cual (casi siempre M4A) y sin bajar la imagen cuando el sitio los sirve aparte. Elige *Solo audio* en el menú de calidad para hacerlo con varios vídeos o con enlaces pegados.
 - **Bajar ya el vídeo abierto** (activado de serie; apagado en la edición de la Chrome Web Store): con el panel abierto, el motor va bajando el vídeo que estás viendo, con pocas conexiones para que la página siga reproduciéndolo. Al pulsar **Descargar** solo esperas lo que falte. Se tira si abres otro vídeo, descargas otra cosa o cierras el panel, y se corta a los 400 MB si nadie lo pide. Gasta datos aunque luego no guardes el vídeo; se apaga en *Ajustes → Velocidad*.
 
@@ -183,6 +184,7 @@ Para actualizar, cambia los archivos de la carpeta por los del ZIP nuevo y pulsa
 | **Guardar lo que está abierto** | Pulsa `Alt+Shift+A`. La foto o el vídeo abierto ya está marcado: pulsa **Descargar**. |
 | **Guardar el documento que tienes abierto** | Pulsa el botón **Descargar**, abajo a la derecha de la página. ▾ cambia el formato. |
 | **Guardar una página entera** | **Cargar más → Toda la página** y después **Descargar**. |
+| **Guardar todos los documentos de una página** | **Documentos** y después **Descargar todo**. |
 | **Sacar los mejores reels de un perfil** | Abre su pestaña de reels, carga entre 50 y 500 en **Cargar más** y ordena por vistas en **Orden**. |
 | **Descargar una lista de enlaces** | El icono de la cadena, **Pegar enlaces**, y pégalos todos. |
 | **Guardar solo el sonido** | **Solo audio**, junto al botón de descarga o en el menú de calidad. |
@@ -216,7 +218,7 @@ No hay claves ni cuentas en este repositorio: la extensión no usa servidor prop
 <details>
 <summary><b>Pruebas</b></summary>
 
-Pruebas de las funciones puras: `node --test test/`. Motor: `python test/test_motor.py`. De punta a punta, con la extensión real en Chromium y descargas reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/e2e.mjs`, `node test/e2e-documentos.mjs` y `node test/e2e-lote.mjs`. En diez webs reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/sitios.mjs`. Capturas: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/capturas.mjs`. Las imágenes del README se regeneran con `node docs/fuente/generar.mjs`.
+Pruebas de las funciones puras: `node --test test/`. Motor: `python test/test_motor.py`. De punta a punta, con la extensión real en Chromium y descargas reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/e2e.mjs`, `node test/e2e-documentos.mjs`, `node test/e2e-elegir.mjs` y `node test/e2e-lote.mjs`. En diez webs reales: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/sitios.mjs`. Capturas: `PLAYWRIGHT_DIR=<carpeta con playwright> node test/capturas.mjs`. Las imágenes del README se regeneran con `node docs/fuente/generar.mjs`.
 
 </details>
 
@@ -258,6 +260,7 @@ Pruebas de las funciones puras: `node --test test/`. Motor: `python test/test_mo
 | `extension/cosecha.js` | vive en cada página: recuerda lo que se carga al bajar y lee las cifras de cada tarjeta |
 | `extension/interceptor.js`, `extension/cifras.js` | en seis redes, leen vistas, likes, fechas y archivos originales de las respuestas que la web ya recibió |
 | `extension/zip.js` | junta varias descargas en un solo ZIP, sin librerías |
+| `extension/captura.js`, `extension/jpeg.js`, `extension/pptx.js` | capturan una página o las hojas de un visor, las comprimen en varios hilos y arman el PDF o el PPTX |
 | `extension/recolector.js` | se inyecta en la página: localiza lo abierto y reúne todos los medios |
 | `extension/fonts/` | Archivo, con su licencia |
 | `extension/iconos/` | `serapeo.svg` y los iconos PNG |
@@ -285,7 +288,7 @@ El Serapeo era el templo de Alejandría que guardaba una de sus bibliotecas. Cue
 - El motor de vídeo se instala una vez, en tu carpeta de usuario, en Linux, macOS o Windows. Chrome no deja que una extensión ejecute programas, así que ese paso lo das tú: la extensión descarga el instalador y abre la página que lo explica. Mientras falte, las imágenes y los GIF bajan igual y los vídeos que pidas esperan a que esté. Probado en Linux; en macOS y Windows, aún no.
 - No se pueden bajar vídeos con DRM (Netflix, Disney+…), emisiones en directo ni vídeos que exigen iniciar sesión en el sitio (salvo Instagram). Vimeo ya pide cuenta en muchos vídeos.
 - El PDF de un visor de Scribd se hace con la imagen de cada página más su texto. Se lee y se busca bien, aunque no es el archivo que subió el autor. Las páginas que un sitio tapa a quien no paga nunca se destapan.
-- Google Docs, Drive, Scribd, SlideShare y arXiv se comprobaron en vivo, sin iniciar sesión, en diciembre de 2026. Dropbox, SharePoint y los archivos privados de Drive, no.
+- Google Docs, Drive, Scribd, SlideShare y arXiv se comprobaron en vivo, sin iniciar sesión, en diciembre de 2026. Dropbox, SharePoint y los archivos privados de Drive, no. Issuu, Academia y las descargas rápidas de Scribd y SlideShare solo se probaron con páginas simuladas.
 - Chrome no deja leer algunas páginas: ajustes, la tienda, PDF y la pestaña nueva. El panel lo dice.
 - Serapeo no puede listar lo que la página nunca carga: si un muro se corta y pide iniciar sesión, acaba ahí. Los likes ocultos no se conocen y van al final.
 - Las cifras de Instagram, TikTok, X, Facebook y Pinterest se probaron con páginas simuladas, no con una cuenta abierta. YouTube, Cosmos, Dribbble, las imágenes de Pinterest y Wikimedia Commons se comprobaron en vivo en diciembre de 2026.
