@@ -106,10 +106,7 @@ Serapeo — расширение для Chrome с **боковой панель�
 
 ## Демо
 
-<p align="center">
-  <a href="https://eyver.top/serapeo/#pelicula"><img src="docs/film-en.jpg" alt="Смотреть фильм" width="100%"></a>
-  <br><a href="https://eyver.top/serapeo/#pelicula">▶ Смотреть фильм</a>
-</p>
+https://github.com/user-attachments/assets/07dac7c2-fdaa-4313-870c-8a2f9e2364b3
 
 <sub>26 с, на английском. Видео начинается без звука: включите его. С субтитрами на девяти языках — на [сайте](https://eyver.top/serapeo/#pelicula).</sub>
 

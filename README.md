@@ -106,10 +106,7 @@ Serapeo is a Chrome extension with a **side panel**. Open it with the icon or `A
 
 ## Demo
 
-<p align="center">
-  <a href="https://eyver.top/serapeo/#pelicula"><img src="docs/film-en.jpg" alt="Watch the film" width="100%"></a>
-  <br><a href="https://eyver.top/serapeo/#pelicula">▶ Watch the film</a>
-</p>
+https://github.com/user-attachments/assets/07dac7c2-fdaa-4313-870c-8a2f9e2364b3
 
 <sub>26 seconds. It starts muted: turn the sound on. With subtitles in nine languages, on [the website](https://eyver.top/serapeo/#pelicula).</sub>
 

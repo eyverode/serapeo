@@ -106,10 +106,7 @@ Serapeo 是一个带 **侧边栏** 的 Chrome 扩展。点击图标或按 `Alt+S
 
 ## 演示
 
-<p align="center">
-  <a href="https://eyver.top/serapeo/#pelicula"><img src="docs/film-en.jpg" alt="观看影片" width="100%"></a>
-  <br><a href="https://eyver.top/serapeo/#pelicula">▶ 观看影片</a>
-</p>
+https://github.com/user-attachments/assets/07dac7c2-fdaa-4313-870c-8a2f9e2364b3
 
 <sub>时长 26 秒，英语配音。默认静音播放，请打开声音。[网站上](https://eyver.top/serapeo/#pelicula)有九种语言的字幕。</sub>
 

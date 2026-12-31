@@ -106,10 +106,7 @@ Serapeo es una extensión de Chrome con **panel lateral**. Se abre con el icono 
 
 ## Demo
 
-<p align="center">
-  <a href="https://eyver.top/serapeo/#pelicula"><img src="docs/film-en.jpg" alt="Ver la película" width="100%"></a>
-  <br><a href="https://eyver.top/serapeo/#pelicula">▶ Ver la película</a>
-</p>
+https://github.com/user-attachments/assets/07dac7c2-fdaa-4313-870c-8a2f9e2364b3
 
 <sub>26 segundos, en inglés. Empieza sin sonido: actívalo. Con subtítulos en nueve idiomas, en [la web](https://eyver.top/serapeo/#pelicula).</sub>
 

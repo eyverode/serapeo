@@ -106,10 +106,7 @@ Serapeo는 **사이드 패널**이 있는 Chrome 확장 프로그램입니다. �
 
 ## 데모
 
-<p align="center">
-  <a href="https://eyver.top/serapeo/#pelicula"><img src="docs/film-en.jpg" alt="영상 보기" width="100%"></a>
-  <br><a href="https://eyver.top/serapeo/#pelicula">▶ 영상 보기</a>
-</p>
+https://github.com/user-attachments/assets/07dac7c2-fdaa-4313-870c-8a2f9e2364b3
 
 <sub>26초, 영어 음성. 처음에는 음소거 상태이니 소리를 켜세요. 9개 언어 자막은 [웹사이트](https://eyver.top/serapeo/#pelicula)에서 볼 수 있습니다.</sub>
 
